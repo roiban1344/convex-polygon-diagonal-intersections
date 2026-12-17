@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""Draws the figures of the README and the paper from data/witnesses.json.  Needs numpy, scipy and matplotlib.
+
+    python3 scripts/figures.py            writes figures/{small,octagon,nonagon,slots,order}.{png,pdf}
+"""
+import json
+import sys
+from itertools import combinations
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.lines import Line2D
+from scipy.optimize import least_squares
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "figures"
+INK, LINE, GREY, RED = "#24292f", "#c9ced6", "#8b949e", "#cf222e"
+MARK = {3: ("#2a78d6", "^", 70), 4: ("#eb6834", "s", 62)}
+plt.rcParams.update({"font.family": "DejaVu Sans", "mathtext.fontset": "cm", "pdf.fonttype": 42})
+
+
+def load():
+    W = json.loads((ROOT / "data" / "witnesses.json").read_text())
+    out = {}
+    for n, D in W.items():
+        for I, X in D.items():
+            if isinstance(X, dict):
+                val = lambda s: (lambda a, b: float(a) / float(b))(*(s.split("/") + ["1"])[:2])
+                lo, hi = map(val, X["interval"])
+                r = [z.real for z in np.roots([val(c) for c in X["polynomial"]][::-1]) if abs(z.imag) < 1e-9 and lo <= z.real <= hi]
+                X = [[sum(val(c) * r[0] ** k for k, c in enumerate(e)) for e in p] for p in X["vertices"]]
+            out[int(n), int(I)] = np.array(X, float)
+    return out
+
+
+def symmetric(X):
+    """Is the polygon invariant under x -> -x (up to a translation)?"""
+    Y = X - [(X[:, 0].max() + X[:, 0].min()) / 2, 0]
+    S = {tuple(np.round(p, 9)) for p in Y}
+    return all((round(-a, 9) + 0.0, b) in S for a, b in S)
+
+
+def regular(n, phase=None):
+    a = np.pi / 2 + (np.pi / n if phase is None else phase) + 2 * np.pi * np.arange(n) / n
+    return np.c_[np.cos(a), np.sin(a)]
+
+
+def near_regular(X):
+    """Move the polygon close to a regular one by a projective map (this does not change which diagonals meet)."""
+    n = len(X)
+    X = (X - X.mean(0)) / np.sqrt(((X - X.mean(0)) ** 2).sum(1).mean())
+    ph = np.angle(np.exp(1j * (np.arctan2(X[:, 1], X[:, 0]) - 2 * np.pi * np.arange(n) / n)).mean())
+    R = np.c_[np.cos(ph + 2 * np.pi * np.arange(n) / n), np.sin(ph + 2 * np.pi * np.arange(n) / n)]
+
+    def image(h):
+        Y = np.c_[X, np.ones(n)] @ np.append(h, 1).reshape(3, 3).T
+        return Y[:, :2] / Y[:, 2:]
+
+    Y = image(least_squares(lambda h: (image(h) - R).ravel(), np.eye(3).ravel()[:8]).x)
+    area = [np.linalg.det(np.c_[Y[list(t)], np.ones(3)]) for t in combinations(range(n), 3)]
+    return Y if min(area) > 0 else X
+
+
+def upright(X):
+    """Turn a polygon with a mirror axis through a vertex or an edge so that the axis is vertical."""
+    n, best = len(X), None
+    Y = X - X.mean(0)
+    for t in range(n):
+        for sh in (0, 1):
+            m = [(2 * t + sh - i) % n for i in range(n)]
+            mid = (Y + Y[m]) / 2
+            u = np.linalg.svd(mid)[2][0]
+            M = 2 * np.outer(u, u) - np.eye(2)
+            e = np.abs(Y @ M - Y[m]).max()
+            if best is None or e < best[0]:
+                best = (e, u)
+    if best[0] > 1e-9:
+        return None
+    u = best[1]
+    return Y @ np.array([[u[1], u[0]], [-u[0], u[1]]])
+
+
+def prepare(n, I, X):
+    if (n, I) in ((3, 0), (4, 1), (5, 5), (6, 13)):
+        X = regular(n)
+        if n == 6:
+            X = regular(6, 0)
+        if n == 3 or n == 5:
+            X = regular(n, 0)
+    elif symmetric(X):
+        X = X / np.ptp(X, axis=0)
+    else:
+        Y = upright(X)
+        X = near_regular(X) if Y is None else Y
+    X = X - (X.max(0) + X.min(0)) / 2
+    return X / np.abs(X).max()
+
+
+def points(X):
+    P = []
+    for a, b, c, d in combinations(range(len(X)), 4):
+        u, v, w = X[c] - X[a], X[d] - X[b], X[b] - X[a]
+        P.append(X[a] + (w[0] * v[1] - w[1] * v[0]) / (u[0] * v[1] - u[1] * v[0]) * u)
+    out, left = [], np.array(P).reshape(-1, 2)
+    while len(left):
+        same = np.abs(left - left[0]).sum(1) < 1e-7
+        out.append((left[0], round((1 + (1 + 8 * same.sum()) ** 0.5) / 2)))
+        left = left[~same]
+    return out
+
+
+def cell(ax, X, I, size=1.0, font=13):
+    P, n = points(X), len(X)
+    assert len(P) == I, (n, I, len(P))
+    for i, j in combinations(range(n), 2):
+        if 1 < j - i < n - 1:
+            ax.plot(*X[[i, j]].T, color=LINE, lw=0.8 * size, zorder=1)
+    ax.fill(*X.T, fc="none", ec=INK, lw=1.7 * size, zorder=2)
+    for k, (c, m, s) in {2: (GREY, "o", 5), **MARK}.items():
+        q = np.array([p for p, kk in P if kk == k])
+        if len(q):
+            ax.scatter(*q.T, s=s * size ** 2, color=c, marker=m, ec="white" if k > 2 else "none", lw=size if k > 2 else 0, zorder=2 + k)
+    frame(ax, I, font, INK)
+
+
+def cross(ax, I, size=1.0, font=13):
+    for s in (1, -1):
+        ax.plot([-0.42, 0.42], [-0.42 * s, 0.42 * s], color=RED, lw=3 * size, alpha=0.75, solid_capstyle="round")
+    frame(ax, I, font, "#9aa0a8", weight="normal")
+
+
+def frame(ax, I, font, color, weight="bold"):
+    ax.set_xlim(-1.08, 1.08)
+    ax.set_ylim(-1.08, 1.08)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_title(str(I), fontsize=font, color=color, fontweight=weight, pad=3)
+
+
+def legend(fig, x, y, ks, font):
+    h = [Line2D([], [], ls="", marker="o", color=GREY, ms=4)]
+    h += [Line2D([], [], ls="", marker=MARK[k][1], color=MARK[k][0], mec="white", ms=10) for k in ks]
+    h += [Line2D([], [], ls="", marker="x", color=RED, mew=2.5, ms=9)]
+    fig.legend(h, ["2 diagonals"] + [f"{k} diagonals" for k in ks] + ["impossible"], loc="center", bbox_to_anchor=(x, y),
+               frameon=False, fontsize=font, labelspacing=0.7)
+
+
+def save(fig, name):
+    fig.savefig(OUT / f"{name}.png", dpi=110, facecolor="white")
+    fig.savefig(OUT / f"{name}.pdf")
+    plt.close(fig)
+
+
+def small(W):
+    w0, h0 = 13.4, 5.0
+    fig = plt.figure(figsize=(w0, h0))
+
+    def put(x, y, n, I):
+        ax = fig.add_axes([x / w0, y / h0, 1.62 / w0, 1.62 / h0])
+        cell(ax, prepare(n, I, W[n, I]), I) if (n, I) in W else cross(ax, I)
+
+    def rule(*c):
+        fig.add_artist(Line2D([c[0] / w0, c[2] / w0], [c[1] / h0, c[3] / h0], color="#d0d7de", lw=1.4))
+
+    x = 0.15
+    for n, values in ((3, [0]), (4, [1]), (5, [5]), (6, [13, 14, 15])):
+        fig.text((x + 0.05) / w0, 4.78 / h0, f"$n={n}$", fontsize=15, color="#57606a", va="center")
+        for I in values:
+            put(x, 2.75, n, I)
+            x += 1.8
+        if n < 6:
+            rule(x + 0.02, 2.73, x + 0.02, 4.9)
+            x += 0.2
+    rule(0.1, 2.5, w0 - 0.1, 2.5)
+    fig.text(0.2 / w0, 2.27 / h0, "$n=7$", fontsize=15, color="#57606a", va="center")
+    for k in range(7):
+        put(0.15 + 1.87 * k, 0.2, 7, 29 + k)
+    legend(fig, (w0 - 1) / w0, 3.5 / h0, (3,), 10)
+    save(fig, "small")
+
+
+def grid(W, n, first, last, rows, cols, figsize, margins, size, font, at, name):
+    fig, axs = plt.subplots(rows, cols, figsize=figsize)
+    for k, ax in enumerate(axs.ravel()):
+        I = first + k
+        if I > last:
+            ax.axis("off")
+        elif (n, I) in W:
+            cell(ax, prepare(n, I, W[n, I]), I, size, font)
+        else:
+            cross(ax, I, size, font)
+    fig.subplots_adjust(*margins)
+    legend(fig, *at, (3, 4), 12)
+    save(fig, name)
+
+
+def line(ax, p, q, **kw):
+    ax.plot([p[0], q[0]], [p[1], q[1]], **kw)
+
+
+def meet(X, a, b, c, d):
+    u, v, w = X[b] - X[a], X[d] - X[c], X[c] - X[a]
+    return X[a] + (w[0] * v[1] - w[1] * v[0]) / (u[0] * v[1] - u[1] * v[0]) * u
+
+
+def order():
+    """Two points on a common diagonal of a nonagon whose other diagonals demand opposite orders."""
+    X = regular(9, 0)
+    fig, axs = plt.subplots(1, 2, figsize=(8.2, 4.1))
+    for ax, (d, e) in zip(axs, (((0, 3), (3, 7)), ((2, 5), (2, 6)))):
+        ax.fill(*X.T, fc="none", ec=LINE, lw=1.2)
+        line(ax, X[1], X[4], color=INK, lw=2)
+        line(ax, X[d[0]], X[d[1]], color=MARK[3][0], lw=1.8)
+        line(ax, X[e[0]], X[e[1]], color=MARK[4][0], lw=1.8)
+        for dd, name, col in ((d, "$X$", MARK[3][0]), (e, "$Y$", MARK[4][0])):
+            p = meet(X, 1, 4, *dd)
+            ax.scatter(*p, s=45, color=col, zorder=5, ec="white")
+            ax.annotate(name, p, textcoords="offset points", xytext=(7, 6), fontsize=13, color=col)
+        for i in range(9):
+            ax.annotate(str(i), X[i] * 1.13, ha="center", va="center", fontsize=11)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.set_xlim(-1.25, 1.25)
+        ax.set_ylim(-1.2, 1.25)
+    fig.tight_layout()
+    save(fig, "order")
+
+
+def slots(W):
+    X = regular(8)
+    fig, axs = plt.subplots(1, 2, figsize=(8.6, 4.3))
+    ax = axs[0]
+    ax.fill(*X.T, fc="none", ec=INK, lw=1.5)
+    for i in range(4):
+        line(ax, X[i], X[i + 4], color=MARK[3][0], lw=1.6)
+    for i in range(8):
+        line(ax, X[i], X[(i + 3) % 8], color=MARK[4][0], lw=1)
+        p = meet(X, i, (i + 3) % 8, (i + 1) % 8, (i + 4) % 8)
+        ax.scatter(*p, s=16, color=INK, zorder=4)
+        ax.annotate(f"$X_{i}$", p * 1.3, ha="center", va="center", fontsize=9, bbox=dict(fc="white", ec="none", pad=0.2, alpha=0.9))
+        ax.annotate(f"$v_{i}$", X[i] * 1.12, ha="center", va="center", fontsize=11)
+    ax.scatter(0, 0, s=45, marker="s", color=MARK[4][0], zorder=5, ec="white")
+    ax.annotate("$O$", (0.07, -0.12), fontsize=11)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    cell(axs[1], prepare(8, 55, W[8, 55]), 55, 1.1, 13)
+    fig.tight_layout()
+    save(fig, "slots")
+
+
+if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True)
+    W = load()
+    small(W)
+    grid(W, 8, 49, 70, 4, 6, (12, 8.9), (0.01, 0.01, 0.99, 0.96, 0.04, 0.16), 1.0, 14, (0.84, 0.115), "octagon")
+    grid(W, 9, 84, 126, 5, 9, (16, 9.6), (0.01, 0.01, 0.99, 0.965, 0.04, 0.15), 0.82, 13, (0.89, 0.09), "nonagon")
+    order()
+    slots(W)
+    sys.exit(0)

@@ -1,0 +1,16 @@
+# Claims
+
+*Theorem*: a complete proof is in the paper. *Theorem (computer-assisted)*: the proof contains a finite exact computation, repeated by `verify/run_all.py`, which prints the ID. *Numerical*: observed in floating-point computations.
+
+| ID | Claim | Status | Evidence |
+|---|---|---|---|
+| C1 | For every n, C(n,4) − 1 and C(n,4) − 3 do not occur. For n ≥ 9 every other value from C(n,4) − 30 to C(n,4) occurs. | Theorem; the second part uses C4 | paper, Theorem 1.1 |
+| C2 | S(3), …, S(7) are {0}, {1}, {5}, {13, 15}, {29, 31, 33, 35}. | Theorem (known: Letsko and Voronina) | paper, §3; `verify` C2 |
+| C3 | S(8) = {49, 52–66, 68, 70}. | Theorem (computer-assisted) | paper, §4 (two proofs of the main step, one by hand); `verify` C3 |
+| C4 | S(9) = {94, 96–122, 124, 126}. | Theorem (computer-assisted) | paper, §5; `verify` C4, C6 |
+| C5 | The bound that uses only "two lines meet at most once" is 13, 29, 49, 84 for n = 6, 7, 8, 9. It is attained for n ≤ 8 and not for n = 9. | Theorem (computer-assisted) | paper, Theorem 1.4; `verify` C5 |
+| C6 | All rows of the table of rules hold in every convex octagon or nonagon. | Theorem (computer-assisted) | paper, §2.6–2.8, Appendix B; `verify` C6 |
+| C7 | Of the eight triple points of the regular octagon, any five force the other three in every convex octagon. Near the regular octagon the values 53, 55, 56, 58 do not occur. | Theorem (computer-assisted) | paper, §4.2; `verify` C7 |
+| C8 | The lattice points of x² + y² = 25 give all values for n = 6, 7, eleven values for n = 8 and sixteen for n = 9. | Theorem (computer-assisted) | paper, §6.1; `verify` C8 |
+| C9 | The coordinates of the nonagons given for 96 and 97 cannot be expressed by radicals. | Theorem | paper, §6.4 |
+| C10 | Values obtained from vertices of regular polygons. | Numerical | paper, §6.3 |

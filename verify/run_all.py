@@ -51,7 +51,8 @@ def irreducible_mod_2(c):
 
 
 def witnesses():
-    W = json.loads((DATA / "witnesses.json").read_text())
+    """Returns the sets of multiple points of all realizations, for use in `controls`."""
+    W, patterns = json.loads((DATA / "witnesses.json").read_text()), {}
     for n, S in SPECTRUM.items():
         good = set()
         for I, X in W[str(n)].items():
@@ -63,7 +64,9 @@ def witnesses():
             found, count = multiple_points(X)
             if len(X) == n and is_convex(X) and count == int(I) == comb(n, 4) - sum(map(saving, found)):
                 good.add(int(I))
+                patterns[n, int(I)] = found
         check("C2 C3 C4", good == S, f"n = {n}: {len(good)} values realized by exact coordinates")
+    return patterns
 
 
 def cheap_bounds(quick):
@@ -101,6 +104,59 @@ def rules(quick):
         check("C4", found is None, f"n = 9: no set with {len(four)} points on four diagonals {'(' + ', '.join('without ' + str(next(v for v in range(9) if v not in p)) for p in four) + ') ' if four else ''}and at least {need} on three ({nodes} nodes)")
 
 
+def circle():
+    """The convex n-gons whose vertices are lattice points of the circle x^2 + y^2 = 25."""
+    C = [(5, 0), (4, 3), (3, 4), (0, 5), (-3, 4), (-4, 3), (-5, 0), (-4, -3), (-3, -4), (0, -5), (3, -4), (4, -3)]
+    paper = {6: {13, 15}, 7: {29, 31, 33, 35}, 8: {56, 57, 58, 60, 61, 62, 64, 65, 66, 68, 70},
+             9: {98, *range(100, 105), *range(106, 109), *range(110, 115), 116, 121}}
+    for n, S in paper.items():
+        check("C8", {multiple_points(T)[1] for T in combinations(C, n)} == S, f"n = {n}: lattice points of x^2 + y^2 = 25 give {len(S)} values")
+
+
+def closure_of_eight():
+    """The eight triple points X_k of the regular octagon: any five of them force the other three."""
+    R = Rules(8, [r for r in map(json.loads, (DATA / "rules.jsonl").open()) if r["n"] == 8])
+    X = [R.id[tuple(sorted((k + d) % 8 for d in (0, 1, 2, 3, 4, 6)))] for k in range(8)]
+    ok = 0
+    for T in combinations(X, 5):
+        have, old = sum(1 << i for i in T), 0
+        while have != old:
+            old = have
+            for L in R.then:
+                for m, q in L:
+                    if not m & ~have:
+                        have |= 1 << q
+        ok += all(have >> i & 1 for i in X)
+    check("C7", ok == 56, f"n = 8: {ok} of 56 choices of five of the eight points X_k force the other three")
+
+
+def controls(patterns):
+    """The table must not exclude anything that exists, and damaged certificates must be rejected."""
+    rows = [json.loads(x) for x in (DATA / "rules.jsonl").open()]
+    R = {8: Rules(8, [r for r in rows if r["n"] == 8]), 9: Rules(9, rows)}
+    good = [allowed(R[n], T) for (n, _), T in patterns.items() if n >= 8]
+    check("C6", all(good), f"control: the {len(good)} realized octagons and nonagons violate no row of the table")
+    caught = tried = 0
+    for r in rows[::7]:
+        c, P = json.loads(json.dumps(r["certificate"])), [tuple(p) for p in r["if"]]
+        if r["kind"] == "inequality":
+            c["inequalities"][0][3] += 1
+        else:
+            node = c["root"]
+            while not node.get("clean") and node.get("children"):
+                node = node["children"][0]
+            if not node.get("clean"):
+                continue
+            node["clean"][0]["c"] = str(int(node["clean"][0]["c"]) * 2)
+        tried += 1
+        try:
+            fine = check_inequality(P, c) if r["kind"] == "inequality" else Tree(r["n"], c).check(P, tuple(r["then"]) if r["then"] else None)
+        except AssertionError:
+            fine = False
+        caught += not fine
+    check("C6", caught == tried > 50, f"control: {caught} of {tried} deliberately damaged certificates are rejected")
+
+
 def allowed(R, points):
     """Does the complete set of multiple points satisfy all rules?"""
     have = 0
@@ -118,7 +174,10 @@ def hashes():
 if __name__ == "__main__":
     quick = "--quick" in sys.argv
     hashes()
-    witnesses()
+    patterns = witnesses()
+    closure_of_eight()
+    circle()
+    controls(patterns)
     cheap_bounds(quick)
     rules(quick)
     print("all checks agree" if not failed else f"FAILED: {sorted(set(failed))}")

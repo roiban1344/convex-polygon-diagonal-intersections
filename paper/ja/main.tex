@@ -1,0 +1,81 @@
+% 凸多角形の対角線の交点は何個になりうるか
+% 組版: LuaLaTeX（lualatex を 2〜3 回）。../../scripts/build-papers.sh を使う。
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable,multicol}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=2em}
+\setlist[enumerate]{label=(\arabic*)}
+\newtheoremstyle{jplain}{\topsep}{\topsep}{\normalfont}{}{\bfseries}{}{1em}{}
+\theoremstyle{jplain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{example}[theorem]{例}
+\newtheorem{problem}[theorem]{問題}
+\renewcommand{\proofname}{証明}
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\topsep6\p@\@plus6\p@\relax
+  \trivlist\item[\hskip\labelsep\bfseries #1]\ignorespaces}{\popQED\endtrivlist\@endpefalse}
+\makeatother
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb{R}}
+\renewcommand{\jsParagraphMark}{}
+\input{../numbers.tex}
+\title{凸多角形の対角線の交点は何個になりうるか}
+\author{roiban1344}
+\date{2026年12月}
+\emergencystretch=3em
+\begin{document}
+\maketitle
+\begin{abstract}
+凸 $n$ 角形の対角線をすべて引くと、内部の交点は多くても $\binom n4$ 個できる。3 本以上の対角線が 1 点で交わると、交点は減る。本稿では、交点の個数として現れる値の全体 $S(n)$ を調べる。まず、どの $n$ でも $\binom n4-1$ と $\binom n4-3$ は現れないこと、$n\ge9$ では $\binom n4$ から 30 だけ小さい値までの範囲で、現れないのはこの 2 つだけであることを示す。次に、8 角形では $49$, $52$--$66$, $68$, $70$ の 18 通り、9 角形では $94$, $96$--$122$, $124$, $126$ の 30 通りの値がちょうど現れることを示す。交点の個数には、2 直線が 2 点以上では交わらないことだけから決まる下界がある。この下界は $n\le8$ では達成されるが、$n=9$ では達成されない。
+
+ある個数の交点が現れないことを示すために、「これらの重なりは同時には起こらない」という規則の表を作り、表に反しない重なり方がないことを有限の探索で確かめる。表の各行には、独立に検算できる証明書がある。最後に、値を実現する多角形の座標を調べる。8 角形のほとんどの値は、座標の小さい左右対称な多角形で実現される。一方、9 角形には、冪根で書けない座標をもつ例がある。
+\end{abstract}
+\tableofcontents
+\input{sec1-2.tex}
+\input{sec3.tex}
+\input{sec4a.tex}
+\input{sec4b.tex}
+\input{sec5-7.tex}
+\appendix
+\section{実現する多角形の座標}\label{app:coords}
+それぞれの値を実現する多角形の頂点を、反時計回りに挙げる。太字は交点の個数、$[s_1,s_2]$ は 3 重点の個数と 4 重点の個数である。
+\input{../coordinates.tex}
+\section{規則の表}\label{app:rules}
+極を、除いた頂点で表す。8 角形では、3 重点の極は 2 頂点を除いたものなので、2 桁の数字で書く。4 重点の極は 8 頂点の全体であり、$*$ と書く。9 角形では、3 重点の極を、除いた 3 頂点を並べた 3 桁の数字で書く。4 重点の極は、除いた 1 頂点の数字で書く。たとえば 9 角形の $678$ は、極 $\{0,1,2,3,4,5\}$、すなわち $03\cap14\cap25$ を表す。行の先頭の記号は、データの中の行の番号である。9 角形の禁止は、N1 から N\numNtree{} までが方程式の場合分け（\S\ref{sec:tree}）、残りが不等式（\S\ref{sec:ineq}）による。
+
+\subsection*{8 角形の禁止}
+\input{../rules8f.tex}
+\subsection*{8 角形の含意}
+$A\Rightarrow q$ は、$A$ がすべて起これば $q$ の 3 本も 1 点を通ることを表す。
+\input{../rules8i.tex}
+\subsection*{9 角形の禁止}
+\input{../rules9.tex}
+\section{データと検算}\label{app:data}
+検算は次の 1 行で行える。
+\begin{center}
+\texttt{python3 verify/run\_all.py}
+\end{center}
+使うデータは次の 2 つである。右の値は SHA-256 のハッシュ値である。
+
+\smallskip
+{\footnotesize\noindent\input{../hashes.tex}}
+
+\smallskip
+\texttt{witnesses.json} は\ref{app:coords} の座標である。\texttt{rules.jsonl} は\ref{app:rules} の表のすべての行と、その証明書である。
+\begin{thebibliography}{9}
+\bibitem{PR} B.~Poonen and M.~Rubinstein, The number of intersection points made by the diagonals of a regular polygon, \emph{SIAM J. Discrete Math.} 11 (1998), 135--156.
+\bibitem{LV} V.~A.~Letsko and M.~A.~Voronina, Classification of convex polygons（ロシア語）, \emph{Grani poznaniya} 1(11) (2011).
+\bibitem{A230503} OEIS, A230503, \url{https://oeis.org/A230503}（2026 年 12 月閲覧）.
+\bibitem{A230281} OEIS, A230281, \url{https://oeis.org/A230281}（2026 年 12 月閲覧）.
+\bibitem{BRG} J.~Bokowski and J.~Richter, On the finding of final polynomials, \emph{European J. Combin.} 11 (1990), 21--34.
+\bibitem{OM} A.~Bj\"orner, M.~Las~Vergnas, B.~Sturmfels, N.~White and G.~M.~Ziegler, \emph{Oriented Matroids}, 2nd ed., Cambridge University Press, 1999.
+\end{thebibliography}
+\end{document}
