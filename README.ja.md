@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-**論文** · [日本語 PDF](paper/ja/main.pdf)
+**論文** · [日本語 PDF](paper/ja/main.pdf) · [English PDF](paper/en/main.pdf)
 
 <p align="center">
 <img src="figures/octagon.png" width="820" alt="凸8角形の交点の個数。49から70までの22個の値のうち、50, 51, 67, 69だけが現れない">

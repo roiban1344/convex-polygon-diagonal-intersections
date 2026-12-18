@@ -1,0 +1,201 @@
+\section{Nonagons}\label{sec:nine}
+
+\subsection{The remaining values}
+
+The pole of a quadruple point of a nonagon consists of the 9 vertices other than one vertex $j$. We denote this quadruple point by $O_j$.
+
+\begin{lemma}\label{lem:centres}
+$O_i$ and $O_j$ are compatible exactly when $i$ and $j$ are 3 or 4 apart on the boundary. Hence there are at most 3 quadruple points, and if there are 3, they are $O_0,O_3,O_6$ up to rotation.
+\end{lemma}
+
+\begin{proof}
+The diagonals through $O_0$ are $15,26,37,48$. Those through $O_1$ are $26,37,48,50$, with three in common. Those through $O_2$ are $37,48,50,61$, with two in common. For $O_3$ they are $48,50,61,72$, with one in common, and for $O_4$ they are $50,61,72,83$, with none in common. The rest follows by symmetry. At most 3 of the 9 boundary points can be chosen with any two at least 3 apart, and 3 such points are equally spaced.
+\end{proof}
+
+Checking pairwise compatible collections of candidate poles shows that the maximum defect is $42$ (computer-assisted). Hence $L(9)=84$. The 30 values in Figure~\ref{fig:nonagon} are realized by the coordinates in Appendix~\ref{app:coords}, and $123$ and $125$ do not occur by Theorem~\ref{thm:general}(1). The values $84,85,\dots,93$ and $95$ remain. By \eqref{eq:I} they can occur only in the following cases.
+
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+quadruple points $s_2$ & triple points $s_1$ & numbers of intersection points\\
+\midrule
+0 & at least 17 & 84, 86, 88, 90, 92\\
+1 & at least 13 & 85, 87, 89, 91, 93, 95\\
+2 & at least 12 & 84, 86, 88, 90, 92\\
+3 & at least 8 & 85, 87, 89, 91, 93, 95\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[computer-assisted]\label{thm:nonexist}
+A convex nonagon with $0,1,2,3$ quadruple points has at most $16,12,11,7$ triple points, respectively.
+\end{theorem}
+
+Theorem~\ref{thm:nonagon} follows from this theorem and the coordinates in the appendix.
+
+\subsection{The table of rules}
+
+The proof of Theorem~\ref{thm:nonexist} uses a table of $\numRows$ rows, broken down in Table~\ref{tab:rows}. All rows are listed in Appendix~\ref{app:rules}. The certificates take about $\numMB$ MB in total and are kept in the repository.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+kind of certificate & octagon rows & nonagon rows & total\\
+\midrule
+inequalities (\S\ref{sec:ineq}) & \numEineq & \numNineq & \numAineq\\
+case tree of equations (\S\ref{sec:tree}) & \numEtree & \numNtree & \numAtree\\
+case tree and positive sum (\S\ref{sec:positive}) & \numEpos & \numNpos & \numApos\\
+\midrule
+total & \numE & \numN & \numRows\\
+\bottomrule
+\end{tabular}
+\caption{Numbers of rows in the table of rules. Rows related by relabelling are counted once.}
+\label{tab:rows}
+\end{table}
+
+All nonagon rows are exclusions. The smallest exclude two multiple points, as in Example~\ref{ex:order}. The largest involve $\numMax$ multiple points.
+
+The octagon rows are applied to all nine octagons obtained from the nonagon by removing one vertex. When an endpoint of a quadruple point is removed, the remaining three diagonals form a triple point of the octagon (\S\ref{sec:addremove}).
+
+\subsection{The search}
+
+Once the table is available, what remains is a problem about finitely many combinations. Fix the quadruple points and choose candidate poles for triple points one at a time. After each choice:
+\begin{itemize}
+\item remove the candidates incompatible with it;
+\item if all poles of an exclusion but one have been chosen, remove the remaining one from the candidates;
+\item if all premises of an implication have been chosen, choose its conclusion as well; if the conclusion is no longer a candidate, abandon the branch.
+\end{itemize}
+Group the remaining candidates into classes of mutually exclusive candidates; at most one can be chosen from each class. If there are too few classes to reach the target number, abandon the branch as well. Moreover, among cases related by a rotation or reflection preserving the quadruple points, only one is examined.
+
+Table~\ref{tab:search} shows the results of the search. In no case does a collection of poles satisfying the conditions remain. By Proposition~\ref{prop:principle}, Theorem~\ref{thm:nonexist} is proved. \qed
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lcr}
+\toprule
+quadruple points & triple points & branches examined\\
+\midrule
+none & at least 17 & \nodesZero\\
+$O_0$ & at least 13 & \nodesOne\\
+$O_0,O_3$ & at least 12 & \nodesTwoA\\
+$O_0,O_4$ & at least 12 & \nodesTwoB\\
+$O_0,O_3,O_6$ & at least 8 & \nodesThree\\
+\bottomrule
+\end{tabular}
+\caption{The search for nonagons. By Lemma~\ref{lem:centres}, these five configurations of quadruple points are all, up to rotation and reflection.}
+\label{tab:search}
+\end{table}
+
+\paragraph{How to check the computation}
+All certificates in the table and the search can be checked by a short program that uses only the Python standard library. It takes a few minutes. Multiplication and division of polynomials and resultants are also computed within this program. Linear programming and computer algebra software were used to find the certificates, but they are not needed to check them.
+
+\section{Realizations seen through coordinates}\label{sec:coord}
+
+So far we have asked which numbers occur. In this section we look at the coordinates of polygons realizing them.
+
+\subsection{Twelve integer points on a circle}
+
+The circle $x^2+y^2=25$ contains 12 points with integer coordinates:
+\[
+(\pm5,0),\quad(0,\pm5),\quad(\pm3,\pm4),\quad(\pm4,\pm3) .
+\]
+The 12-gon with these vertices has many multiple points, and many values are realized just by choosing vertices among these 12 points.
+
+\begin{proposition}[computer-assisted]\label{prop:circle}
+The convex $n$-gons whose vertices are $n$ of the 12 points above have the following numbers of intersection points.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$n$ & numbers of intersection points\\
+\midrule
+6 & 13, 15\\
+7 & 29, 31, 33, 35\\
+8 & 56, 57, 58, 60, 61, 62, 64, 65, 66, 68, 70\\
+9 & 98, 100--104, 106--108, 110--114, 116, 121\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, all values in $S(6)$ and $S(7)$ come from these 12 points.
+\end{proposition}
+
+\begin{proof}
+We went through all choices of $n$ of the 12 points and counted the intersection points exactly.
+\end{proof}
+
+\subsection{Small integer coordinates}
+
+\begin{proposition}\label{prop:integer}
+Every value in $S(8)$ is realized by an octagon whose vertices all have integer coordinates. Every value in $S(9)$ except $\nonInt$ is realized by a nonagon whose vertices all have integer coordinates.
+\end{proposition}
+
+The coordinates are in Appendix~\ref{app:coords}. For octagons, the 17 values other than 55 are realized by polygons with coordinates of absolute value at most 14, many of them mirror-symmetric. For example, the octagon with vertices
+\[
+(0,0),\ (2,1),\ (3,3),\ (2,5),\ (0,6),\ (-2,5),\ (-3,3),\ (-2,1)
+\]
+has 49 intersection points, the same as the regular octagon. For nonagons, too, all examples with integer coordinates have coordinates of absolute value at most 13.
+
+These examples were found by going through symmetric polygons with integer coordinates, and polygons formed by some of their vertices, in order of increasing coordinates.
+
+\subsection{Choosing vertices of a regular polygon}
+
+Choosing $n$ vertices of a regular $m$-gon also gives a convex $n$-gon. For even $m\ge6$ the regular $m$-gon has multiple points~\cite{PR}, so this produces $n$-gons with positive defect.
+
+A numerical check of $m\le29$ gave the 10 values $49,57,60,61,62,64,65,66,68,70$ for octagons. For nonagons, all values from $101$ upward were obtained with $m\le18$, and no value below $101$ was obtained with $m\le25$. Regular polygons alone do not reach the small values.
+
+\subsection{Coordinates not written with integers}\label{sec:fields}
+
+For the nonagon values $94,96,97$, no example with integer coordinates is known. Here we describe the coordinates we used.
+
+The example for $94$ is due to Letsko: the vertices of the regular octagon together with one more point on its circumcircle. Its coordinates can be written using $\sqrt2$.
+
+The examples for $96$ and $97$ were found by solving the equations of the multiple points numerically. Here we explain how to write their coordinates exactly. There is exactly one projective transformation sending four vertices of the polygon to $(0,0),(1,0),(1,1),(0,1)$. Let $K(P)$ be the set of numbers obtained from the transformed vertex coordinates by the four arithmetic operations. $K(P)$ does not depend on the choice of the four vertices.
+
+In the two examples, every number in $K(P)$ is a polynomial with rational coefficients in one root $\alpha$ of the following equations.
+\begin{center}\small
+\begin{tabular}{cccl}
+\toprule
+intersections & triple & quadruple & equation for $\alpha$\\
+\midrule
+96 & 10 & 2 & $317x^5-849x^4+795x^3-301x^2+34x+3=0$\\
+97 & 12 & 1 & $527x^6-1820x^5+2242x^4-1101x^3+100x^2+64x-13=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The equations were guessed from numerical values. However, that the resulting coordinates give a convex nonagon with this number of intersection points was checked exactly by computing with polynomials in $\alpha$.
+
+\begin{theorem}\label{thm:galois}
+In these two examples, $\alpha$ cannot be expressed using the four arithmetic operations and radicals.
+\end{theorem}
+
+\begin{proof}
+Both polynomials have odd leading coefficients and are irreducible modulo 2. Hence they are irreducible over the rationals, and their Galois group $G$ acts transitively on the roots. By Dedekind's theorem, for a prime $p$ dividing neither the discriminant nor the leading coefficient, the degrees of the factors modulo $p$ are the cycle lengths of some element of $G$.
+
+The polynomial for 96 factors as $(4,1)$ modulo $p=3$ and as $(3,2)$ modulo $p=11$. The polynomial for 97 factors as $(5,1)$ modulo $p=13$ and as $(3,2,1)$ modulo $p=47$.
+
+Let $d$ be the degree. In both cases $G$ contains a $(d-1)$-cycle. Since $G$ is transitive, it is doubly transitive. The cube of an element of type $(3,2,\dots)$ is a transposition. A doubly transitive group containing a transposition is the full symmetric group $S_d$. Since $S_5$ and $S_6$ are not solvable, $\alpha$ cannot be expressed by radicals.
+\end{proof}
+
+Theorem~\ref{thm:galois} is a statement about the examples we found. Another nonagon with the same number of intersection points may have simpler coordinates. Indeed, for 99 intersection points there is an example whose coordinates are written with a root of a quintic equation, and another with integer coordinates of absolute value at most 6. Both have 11 triple points and one quadruple point.
+
+\section{Open questions}\label{sec:open}
+
+\begin{problem}
+Determine $S(10)$. By Proposition~\ref{prop:add} and $S(9)$, every value from $180$ to $210$ except $209$ and $207$ occurs. The decagon obtained from the regular 12-gon by removing two vertices with one vertex between them has 157 intersection points (G.~Zhou, \cite{A230281}), fewer than the 161 of the regular decagon. Is $157$ the minimum?
+\end{problem}
+
+\begin{problem}
+Does the ratio of the minimum of $S(n)$ to $\binom n4$ tend to $1$ as $n\to\infty$?
+\end{problem}
+
+\begin{problem}
+Apart from $1$ and $3$, the defects that do not occur are clustered near the maximum: $19,20$ for $n=8$, and $31$ and everything from $33$ on for $n=9$. Does this hold for every $n$?
+\end{problem}
+
+\begin{problem}
+Is there an octagon with small integer coordinates realizing 55? Is there a nonagon with integer coordinates realizing any of $\nonInt$?
+\end{problem}
+
+\begin{problem}
+Give a short proof of Theorem~\ref{thm:eight} that does not use coordinates.
+\end{problem}

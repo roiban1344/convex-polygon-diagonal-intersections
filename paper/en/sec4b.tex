@@ -1,0 +1,202 @@
+\begin{lemma}\label{lem:slots}
+Define 16 \emph{slots} $A_i$, $B_i$ ($i\in\mathbb Z/8$) as follows. Every triple point of the octagon occupies one of them.
+\begin{itemize}
+\item $A_i$: the diagonals $m_i$, $m_{i+1}$, $m_{i+2}$ pass through one point, that is, $X_i=X_{i+1}$. The pole consists of the 6 vertices other than $v_{i-2}$ and $v_{i-1}$.
+\item $B_i$: the diagonals $m_i$, $m_{i+1}$, $\ell_{i+2}$ pass through one point, that is, $X_i\in\ell_{i+2}$. The pole consists of the 6 vertices other than $v_{i-3}$ and $v_{i-1}$.
+\end{itemize}
+Moreover, $A_i$ is compatible with none of $A_{i-1}$, $A_{i+1}$, $B_i$, $B_{i+1}$. Hence, if the eight points $X_0,\dots,X_7$ are arranged in a cycle and $A_i$ is regarded as the edge joining the neighbours $X_i,X_{i+1}$, the occupied edges have no common endpoint. Also, $B_i$ can be occupied only if $X_i$ is not an endpoint of an occupied edge.
+\end{lemma}
+
+\begin{proof}
+Let $\{v_a,v_b\}$ be the two vertices omitted by the pole. If $b-a\equiv4$, the three diagonals of the pole are all long diagonals, so the point is $O$; but four diagonals pass through $O$, so it is not a triple point. If $b-a\equiv\pm3$, the pole contains two long diagonals. They meet only at $O$, so the triple point coincides with $O$, and then five diagonals would pass through $O$, a contradiction. The remaining differences $\pm1$ and $\pm2$ give $A_i$ and $B_i$.
+Finally, each listed pair shares two diagonals: $A_i$ and $A_{i+1}$ share $m_{i+1},m_{i+2}$; $A_i$ and $B_i$ share $m_i,m_{i+1}$; $A_i$ and $B_{i+1}$ share $m_{i+1},m_{i+2}$.
+\end{proof}
+
+A triple point occupying $A_i$ is called a point \emph{of type $A$}, and one occupying $B_i$ a point \emph{of type $B$}. The concurrence condition of slot $B_i$ is simply called \emph{the condition $B_i$} (and similarly for $A_i$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{../../figures/slots.pdf}
+\caption{Left: notation, drawn on the regular octagon. The long diagonals $\ell_j$ are blue and the diagonals $m_i=v_iv_{i+3}$ orange. In the regular octagon each $X_i$ lies on $\ell_{i+2}$, so there are eight points of type $B$. Right: an octagon with 55 intersection points. It has one quadruple point, one point of type $A$ and four points of type $B$.}
+\label{fig:slot}
+\end{figure}
+
+\paragraph{Coordinates with $O$ at the origin}
+Put $O$ at the origin and let $e_j$ be the unit vector in the direction of $v_j$. Then $e_{j+4}=-e_j$, and $e_0,e_1,e_2,e_3$ lie in some open half-plane in this counterclockwise order.
+Write $e_1=\alpha e_0+\beta e_2$ and $e_3=-\gamma e_0+\delta e_2$ with $\alpha,\beta,\gamma,\delta>0$. The linear map $L$ defined by $L(e_0)=(1,0)/\alpha$ and $L(e_2)=(0,1)/\beta$ preserves orientation and sends
+$e_0,e_1,e_2,e_3$ to positive multiples of
+\[
+u_0=(1,0),\quad u_1=(1,1),\quad u_2=(0,1),\quad u_3=(-1,t),\qquad t=\frac{\delta\alpha}{\gamma\beta}>0 .
+\]
+From now on we replace $P$ by $L(P)$; a linear map does not change the poles. The number $t$ and the cross-ratio of the four lines through $O$ determine each other.
+The cross-ratio is the only projective invariant of four concurrent lines; indeed, from the slopes $0,1,\infty,-t$ the cross-ratio $(\ell_0,\ell_2;\ell_1,\ell_3)$ is $-1/t$. So $t=1$ means exactly that $\ell_1$, $\ell_3$ separate $\ell_0$, $\ell_2$ harmonically. The regular octagon has $t=1$.
+Put $w_j=u_j$ for $0\le j\le3$ and $w_j=-u_{j-4}$ for $4\le j\le7$, and write the vertices as $v_j=w_j/\rho_j$ with $\rho_j>0$. We call $(t,\rho_0,\dots,\rho_7)$ the
+\emph{inverse-radius coordinates} of the octagon, and take $\hat v_j=(w_j,\rho_j)\in\mathbb R^3$ as homogeneous coordinates of $v_j$.
+A line not through $O$ can be written $\{x: f(x)=1\}$ with a linear functional $f$, and it passes through $v_j$ exactly when $f(w_j)=\rho_j$. In these coordinates the following hold.
+\begin{itemize}
+\item The \emph{orientation form} $\Delta_{ijk}(\rho)=\det(\hat v_i,\hat v_j,\hat v_k)$ is linear in $\rho$, as one sees by expanding along the row containing $\rho$.
+\item The homogeneous coordinates $\hat v_a\times\hat v_b$ of the line $v_av_b$ have components that are linear, linear and constant ($\det(w_a,w_b)$) in $\rho$. A concurrence condition is the determinant of the homogeneous coordinates of three lines, so it is
+of degree at most 2 in $\rho$. The condition $A_i$ is of this form.
+\item The condition $B_i$ is linear in $\rho$. Indeed, for a long diagonal $v_jv_{j+4}$ we have $w_{j+4}=-w_j$, so $\hat v_j\times\hat v_{j+4}$ is $\rho_j+\rho_{j+4}$ times a constant vector with third component 0.
+The remaining determinant is linear in $\rho$. For example, the determinant for $B_0$ (the lines $v_0v_3$, $v_1v_4$, $v_2v_6$ pass through one point) is the product of
+$\rho_0+\rho_3-t(\rho_1+\rho_4)$ and $-(\rho_2+\rho_6)$, so the condition $B_0$ is $\rho_0+\rho_3=t(\rho_1+\rho_4)$. The factor $\rho_j+\rho_{j+4}$ may be dropped because it is positive for a convex octagon (obvious when all $\rho_j>0$, and still true after a gauge transformation by the proof of Lemma~\ref{lem:convex}).
+\item The only freedom in choosing these coordinates is the transformation $\rho_j\mapsto \lambda\,(\rho_j+g(w_j))$ with $\lambda>0$ and $g\in(\mathbb R^2)^*$. We call it a \emph{gauge transformation}.
+It corresponds to a projective transformation fixing $O$ and the four lines, and acts on $\hat v_j$ by a matrix of determinant $\lambda>0$.
+\end{itemize}
+Computing as for $B_0$, the conditions $B_0,\dots,B_7$ say that the following linear forms vanish:
+\begin{align*}
+B_0&:\ \rho_0+\rho_3-t(\rho_1+\rho_4), & B_4&:\ t\rho_0-\rho_4+t\rho_5-\rho_7,\\
+B_1&:\ t\rho_1-(t+1)\rho_2+(t+1)\rho_4-\rho_5, & B_5&:\ (t+1)\rho_0-\rho_1+t\rho_5-(t+1)\rho_6,\\
+B_2&:\ \rho_2-\rho_3+\rho_5-t\rho_6, & B_6&:\ \rho_1-t\rho_2+\rho_6-\rho_7,\\
+B_3&:\ t\rho_3-(t+1)\rho_4+t(t+1)\rho_6-\rho_7, & B_7&:\ (t+1)\rho_0-t(t+1)\rho_2+\rho_3-t\rho_7.
+\end{align*}
+
+Write $\mathrm{orient}(p,q,r)=\det(q-p,r-p)$ for the orientation of points $p,q,r$; it is positive when $p,q,r$ are in counterclockwise order.
+
+\begin{lemma}\label{lem:convex}
+For $\rho\in\mathbb R^8$ (of arbitrary signs) the following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item A gauge transformation makes all $\rho_j$ positive, and then $v_j=w_j/\rho_j$ form a convex octagon in this order.
+\item All 56 forms $\Delta_{ijk}(\rho)$ with $0\le i<j<k\le7$ are positive.
+\end{enumerate}
+Moreover, condition (ii) is invariant under gauge transformations.
+\end{lemma}
+
+\begin{proof}
+A gauge transformation multiplies every $\Delta_{ijk}$ by $\lambda>0$, so (ii) is invariant.
+(i)$\Rightarrow$(ii): if all $\rho_j>0$, then $\Delta_{ijk}=\rho_i\rho_j\rho_k\,\mathrm{orient}(v_i,v_j,v_k)>0$.
+(ii)$\Rightarrow$(i): for $0\le j\le3$ we have $\Delta_{j,j+1,j+4}=(\rho_j+\rho_{j+4})\det(w_j,w_{j+1})$ with $\det(w_j,w_{j+1})>0$, so $\rho_j+\rho_{j+4}>0$.
+Next, positivity of all $\Delta_{ijk}$ means that $\hat v_0,\dots,\hat v_7$ realize the alternating oriented matroid of rank 3~\cite{OM}. Its circuits have alternating signs, so
+no nontrivial linear combination of the $\hat v_j$ with nonnegative coefficients vanishes. By Gordan's theorem there is a linear functional $h=(g,\lambda)$ with $h(\hat v_j)=g(w_j)+\lambda\rho_j>0$ for all $j$.
+Adding the inequalities for $j$ and $j+4$ gives $\lambda(\rho_j+\rho_{j+4})>0$, so $\lambda>0$. The gauge transformation by $g/\lambda$ then makes all $\rho_j$ positive, and
+$\mathrm{orient}(v_i,v_j,v_k)=\Delta_{ijk}/(\rho_i\rho_j\rho_k)>0$.
+\end{proof}
+
+\paragraph{Symmetric and antisymmetric parts}
+The half-turn $x\mapsto -x$ about $O$ maps $P$ to the convex octagon $-P$. Labelling the vertices of $-P$ as $v'_j=-v_{j+4}$, we have $v'_j=w_j/\rho_{j+4}$, so
+the inverse-radius coordinates of $-P$ are $(t,\rho_4,\dots,\rho_7,\rho_0,\dots,\rho_3)$, and the half-turn maps slot $B_i$ to $B_{i+4}$. For $j=0,1,2,3$ put
+\[
+\sigma_j=\rho_j+\rho_{j+4},\qquad d_j=\rho_j-\rho_{j+4} .
+\]
+A gauge transformation multiplies $\sigma_j$ by $\lambda$ and changes $d_j$ to $\lambda\,(d_j+2g(w_j))$. Since $w_0-w_1+w_2=0$ and $w_0+w_3-tw_2=0$,
+\[
+\alpha=d_0-d_1+d_2,\qquad \beta=d_0+d_3-t\,d_2
+\]
+are only multiplied by $\lambda$. For a convex octagon, as seen in the proof of Lemma~\ref{lem:convex}, $\Delta_{j,j+1,j+4}=\sigma_j\det(w_j,w_{j+1})>0$, so $\sigma_0,\dots,\sigma_3$ are all positive.
+
+\begin{lemma}\label{lem:split}
+Put
+\begin{align*}
+L_0&=(1-t)\sigma_0-t\sigma_1+\sigma_3, & K_0&=t\alpha+\beta,\\
+L_1&=(t+1)\sigma_0+(t-1)\sigma_1-(t+1)\sigma_2, & K_1&=-(t+1)\alpha,\\
+L_2&=\sigma_1+(1-t)\sigma_2-\sigma_3, & K_2&=\alpha-\beta,\\
+L_3&=-(t+1)\sigma_0+t(t+1)\sigma_2+(t-1)\sigma_3, & K_3&=(t+1)\beta .
+\end{align*}
+For $i=0,1,2,3$, the condition $B_i$ is equivalent to $L_i+K_i=0$, and the condition $B_{i+4}$ to $L_i-K_i=0$.
+\end{lemma}
+
+\begin{proof}
+Substitute $\rho_j=(\sigma_j+d_j)/2$ and $\rho_{j+4}=(\sigma_j-d_j)/2$ into the eight linear forms above. Twice the form for $B_i$ becomes $L_i+K_i$, and twice the form for $B_{i+4}$ becomes $\pm(L_i-K_i)$
+(with a minus sign for $B_4$ and $B_7$).
+\end{proof}
+
+That $L_i$ involves only the symmetric part $\sigma$ and $K_i$ only the antisymmetric part $d$ reflects the fact that the half-turn preserves $\sigma$, changes the sign of $d$, and swaps $B_i$ and $B_{i+4}$.
+
+\begin{lemma}\label{lem:alternate}
+Let $t>0$, $t\neq1$, and put $z_i=L_i(\sigma)$ for $i=0,1,2,3$. If $\sigma_0,\dots,\sigma_3$ are all positive, then some $z_i$ is positive and some $z_i$ is negative.
+\end{lemma}
+
+\begin{proof}
+The $4\times4$ matrix of $\sigma\mapsto z$ has determinant $-4t(t-1)^2\neq0$, and its inverse is given by
+\[
+\sigma=-\frac1{2t(t-1)}\,Az,\qquad
+A=\begin{pmatrix}
+2t & t & t(t+1) & t\\
+-(t+1) & -2t & -t(t+1) & -(t+1)\\
+t+1 & t & 2t & 1\\
+-t(t+1) & -t(t+1) & -t(t+1) & -2t
+\end{pmatrix} .
+\]
+For $t>0$, the entries of rows 1 and 3 of $A$ are all positive and those of rows 2 and 4 all negative. So if $z\neq0$ has all components $\ge0$ (or all $\le0$), then
+$\sigma_0$ and $\sigma_1$ have opposite signs. If $z=0$, then $\sigma=0$. Both contradict the assumption.
+\end{proof}
+
+\begin{proposition}\label{prop:B5}
+Consider a convex octagon with a quadruple point and at least five points of type $B$, and normalize its inverse-radius coordinates by a gauge transformation so that $\rho_0=\rho_4=1$ and $\rho_2=\rho_6$. Then $t=1$, $\rho_2=\rho_6=1$ and
+$\rho_1=\rho_3=\rho_5=\rho_7$; in particular all eight conditions $B_i$ hold. Hence an octagon with a quadruple point has at most four or exactly eight points of type $B$.
+\end{proposition}
+
+\begin{proof}
+Since $\rho_0+\rho_4>0$, this normalization is possible: use $g(w_0)$ and $g(w_2)$ to make $\rho_0=\rho_4$ and $\rho_2=\rho_6$, and $\lambda$ to make $\rho_0=1$.
+The eight slots split into the four pairs $\{B_i,B_{i+4}\}$, so by the pigeonhole principle at least one pair has both slots occupied; we call such a pair \emph{full}.
+For a full pair $\{B_i,B_{i+4}\}$, Lemma~\ref{lem:split} gives $L_i=K_i=0$.
+
+\emph{The case $t\neq1$.}
+Suppose there are two or more full pairs. For $t>0$, any two of $K_0,\dots,K_3$ are linearly independent as linear forms in $(\alpha,\beta)$, so $\alpha=\beta=0$ and all $K_j$ vanish.
+The fifth occupied slot makes one more $L_k$ vanish, so at least three of the $z_i=L_i(\sigma)$ are 0, contradicting Lemma~\ref{lem:alternate}.
+
+If there is exactly one full pair $\{B_i,B_{i+4}\}$, then each of the other three pairs has exactly one occupied slot. From $K_i=0$ we can write
+$(\alpha,\beta)=u\,(a_i,b_i)$ with $(a_i,b_i)=(1,-t),(0,1),(1,1),(1,0)$, and then $K_j=u\,\kappa^{(i)}_j$, where
+\begin{align*}
+\kappa^{(0)}&=(0,\,-(t+1),\,t+1,\,-t(t+1)), & \kappa^{(1)}&=(1,\,0,\,-1,\,t+1),\\
+\kappa^{(2)}&=(t+1,\,-(t+1),\,0,\,t+1), & \kappa^{(3)}&=(t,\,-(t+1),\,1,\,0) .
+\end{align*}
+For $j\neq i$, if the occupied slot is $B_j$ then $z_j=-u\kappa^{(i)}_j$, and if it is $B_{j+4}$ then $z_j=u\kappa^{(i)}_j$; also $z_i=0$.
+Hence $\sigma=-u\,A\zeta/(2t(t-1))$, where $\zeta_j=\pm\kappa^{(i)}_j$ with the sign determined by the occupied slot.
+Of the 32 resulting cases, Table~\ref{tab:B5} shows 16, with $A\zeta$ divided by a positive factor.
+The other 16 are obtained by replacing every singly occupied slot by its opposite, which reverses the sign of $A\zeta$.
+In every case the components of $A\zeta$ either alternate in sign as $(+,-,+,-)$ (up to an overall sign) or include two zeros. So the components of $\sigma$ are never all positive.
+
+\emph{The case $t=1$.} Put $p=\sigma_3-\sigma_1$, $q=2(\sigma_0-\sigma_2)$, $e=\alpha+\beta$, $f=\alpha-\beta$. Then $L_0=-L_2=p$, $L_1=-L_3=q$ and
+$K=(e,\,-(e+f),\,f,\,e-f)$. By Lemma~\ref{lem:split}, the eight conditions say that the following linear forms vanish:
+\begin{align*}
+&B_0:\ p+e, && B_4:\ p-e, && B_2:\ -p+f, && B_6:\ -p-f,\\
+&B_1:\ q-e-f, && B_5:\ q+e+f, && B_3:\ -q+e-f, && B_7:\ -q-e+f.
+\end{align*}
+The first four involve only $(p,e,f)$ and the last four only $(q,e,f)$. At least three of the five occupied slots lie in one half. If it is the first half, those three include
+$\{p+e,p-e\}$ or $\{-p+f,-p-f\}$, so $p=e=0$ or $p=f=0$, and the remaining one gives $p=e=f=0$. Then all forms in the second half become $\pm q$, and
+since at least one slot in the second half is occupied, $q=0$. The case of three or more in the second half gives $p=q=e=f=0$ in the same way. So all eight conditions hold, and
+$\sigma_0=\sigma_2$, $\sigma_1=\sigma_3$, $\alpha=\beta=0$. By the normalization $d_0=d_2=0$, so $\alpha=\beta=0$ gives $d_1=d_3=0$ and $\rho_j=\rho_{j+4}=\sigma_j/2$.
+Together with $\rho_0=1$ we get $\rho_0=\rho_2=\rho_4=\rho_6=1$ and $\rho_1=\rho_3=\rho_5=\rho_7$.
+
+Hence $t=1$, and the claim holds.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{The case of exactly one full pair $\{B_i,B_{i+4}\}$ in the proof of Proposition~\ref{prop:B5}: the five occupied slots and $A\zeta$ divided by a positive factor.}
+\label{tab:B5}
+\small
+\begin{tabular}{cll}
+\toprule
+$i$ & occupied slots & $A\zeta$ (up to a positive factor) \\
+\midrule
+0 & $B_0,B_4,B_5,B_6,B_7$ & $(0,\ 1,\ 0,\ t)$\\
+0 & $B_0,B_3,B_4,B_5,B_6$ & $(t,\ -t,\ 1,\ -t)$\\
+0 & $B_0,B_2,B_4,B_5,B_7$ & $(-(t+1),\ t+2,\ -2,\ 2t+1)$\\
+0 & $B_0,B_2,B_3,B_4,B_5$ & $(-1,\ 1,\ -1,\ 1)$\\
+\midrule
+1 & $B_1,B_4,B_5,B_6,B_7$ & $(t,\ -(t+1),\ 1,\ -t(t+1))$\\
+1 & $B_1,B_3,B_4,B_5,B_6$ & $(-t,\ t+1,\ -1,\ t+1)$\\
+1 & $B_1,B_2,B_4,B_5,B_7$ & $(t(t+2),\ -(t+1)^2,\ 2t+1,\ -2t(t+1))$\\
+1 & $B_1,B_2,B_3,B_4,B_5$ & $(1,\ 0,\ 1,\ 0)$\\
+\midrule
+2 & $B_2,B_4,B_5,B_6,B_7$ & $(t,\ -1,\ 1,\ -t)$\\
+2 & $B_2,B_3,B_4,B_5,B_6$ & $(0,\ 1,\ 0,\ 1)$\\
+2 & $B_1,B_2,B_4,B_6,B_7$ & $(2t,\ -(2t+1),\ t+1,\ -t(t+2))$\\
+2 & $B_1,B_2,B_3,B_4,B_6$ & $(1,\ -1,\ 1,\ -t)$\\
+\midrule
+3 & $B_3,B_4,B_5,B_6,B_7$ & $(t,\ 0,\ 1,\ 0)$\\
+3 & $B_2,B_3,B_4,B_5,B_7$ & $(-1,\ t+1,\ -1,\ t+1)$\\
+3 & $B_1,B_3,B_4,B_6,B_7$ & $(2t+1,\ -2(t+1),\ t+2,\ -(t+1)^2)$\\
+3 & $B_1,B_2,B_3,B_4,B_7$ & $(t,\ -(t+1),\ t,\ -t(t+1))$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{proof}[Proof of Proposition~\ref{prop:71} without the table]
+Let $a$ and $b$ be the numbers of points of type $A$ and type $B$. By Lemma~\ref{lem:slots}, the $a$ occupied edges have no common endpoint, so points of type $B$ can only sit at the remaining $8-2a$ points $X_i$. Hence $b\le 8-2a$.
+By Proposition~\ref{prop:B5}, $b\le4$ or $b=8$, and $b=8$ forces $a=0$. So if $a\ge1$ then $a+b\le a+\min(4,8-2a)\le6$, and
+if $a=0$ then $b\in\{0,\dots,4,8\}$.
+\end{proof}

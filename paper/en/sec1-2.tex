@@ -1,0 +1,387 @@
+\section{Introduction}
+
+\subsection{The problem}
+
+Draw all diagonals of a convex polygon. How many intersection points lie in its interior?
+
+Any 4 of the $n$ vertices determine exactly one pair of crossing diagonals. Hence there are at most $\binom n4$ intersection points. If three or more diagonals pass through one point, the number drops accordingly. In the regular hexagon, for example, the three diagonals joining opposite vertices meet at the centre, so there are 13 intersection points instead of $\binom64=15$.
+
+Let $S(n)$ be the set of all numbers of intersection points of convex $n$-gons. This paper studies $S(n)$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../../figures/small.pdf}
+\caption{The numbers of intersection points for $3\le n\le 7$. For $n=3,4,5$ there is only one value. The first split happens at $n=6$; no hexagon has 14 intersection points. Markers show how many diagonals pass through each point.}
+\label{fig:small}
+\end{figure}
+
+Figure~\ref{fig:small} shows the cases $n\le7$. For $n=3,4,5$ every convex $n$-gon has the same number of intersection points. For $n=6$ there are two values, 13 and 15, and 14 is impossible. For $n=7$ there are four values: 29, 31, 33 and 35.
+
+\subsection{Results}
+
+We begin with statements valid for every $n$. Recall that $\binom n4$ is an upper bound for the number of intersection points of an $n$-gon.
+
+\begin{theorem}\label{thm:general}
+\begin{enumerate}
+\item For every $n$, the values $\binom n4-1$ and $\binom n4-3$ are not in $S(n)$.
+\item For $n\ge9$, every value from $\binom n4-30$ to $\binom n4$ other than the two values in (1) is in $S(n)$. Moreover, $\binom n4-32\in S(n)$.
+\end{enumerate}
+\end{theorem}
+
+So for $n\ge9$ the top part of $S(n)$ looks the same for every $n$. Next we determine $S(n)$ completely for $n=8$ and $n=9$.
+
+\begin{theorem}\label{thm:octagon}
+$S(8)=\{49\}\cup\{52,53,\dots,66\}\cup\{68,70\}$. These are 18 values.
+\end{theorem}
+
+\begin{theorem}\label{thm:nonagon}
+$S(9)=\{94\}\cup\{96,97,\dots,122\}\cup\{124,126\}$. These are 30 values.
+\end{theorem}
+
+Figures~\ref{fig:octagon} and~\ref{fig:nonagon} show polygons realizing each value. Both figures start at the lower bound $L(n)$ described below and end at the upper bound $\binom n4$.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{../../figures/octagon.pdf}
+\caption{Numbers of intersection points of convex octagons. Of the 22 values from the lower bound $L(8)=49$ to the upper bound $\binom84=70$, only 50, 51, 67 and 69 do not occur. Vertex coordinates are given in Appendix~\ref{app:coords}.}
+\label{fig:octagon}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{../../figures/nonagon.pdf}
+\caption{Numbers of intersection points of convex nonagons. Of the 43 values from the lower bound $L(9)=84$ to the upper bound $\binom94=126$, 30 occur. Unlike for $n\le8$, the lower bound itself does not occur; the minimum is 94.}
+\label{fig:nonagon}
+\end{figure}
+
+There is only one line through two given points. This fact alone gives a lower bound on the number of intersection points, which we denote by $L(n)$ (defined in \S\ref{sec:cheap}). Computing $L(n)$ does not involve the shape of the polygon at all; it is a check of finitely many combinations.
+
+\begin{theorem}\label{thm:cheap}
+For $6\le n\le 9$, the values of $L(n)$ and of the minimum of $S(n)$ are as follows.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+$n$ & 6 & 7 & 8 & 9\\
+\midrule
+$L(n)$ & 13 & 29 & 49 & 84\\
+$\min S(n)$ & 13 & 29 & 49 & 94\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the lower bound $L(n)$ is attained for $n\le8$, and $n=9$ is the first case where it is not attained.
+\end{theorem}
+
+\subsection{What was known}
+
+Poonen and Rubinstein~\cite{PR} found the number of intersection points of the regular $n$-gon for every $n$. For general convex polygons, Letsko and Voronina~\cite{LV} determined $S(6)$ and $S(7)$. They listed 17 values for octagons and suggested that there are no others. The row for $S(8)$ in OEIS A230503~\cite{A230503} contains the same 17 values; 55 is not among them. Theorem~\ref{thm:octagon} shows that 55 occurs and that nothing else is missing.
+
+The minimum of $S(n)$ is OEIS A230281~\cite{A230281}. The values for $n=3,\dots,8$ are $0,1,5,13,29,49$, and the entry says ``Perhaps a(9)=94''. Theorem~\ref{thm:nonagon} confirms this guess.
+
+\subsection{Organization}
+
+In \S\ref{sec:theory} we describe a method for determining $S(n)$ for general $n$. To show that a polygon with a given number of intersection points \emph{exists}, it is enough to give one set of coordinates. The hard part is to show that none exists. In \S\ref{sec:principle} we explain what has to be computed to conclude non-existence, and what a \emph{certificate} guarantees.
+
+In \S\ref{sec:small}--\S\ref{sec:nine} we apply the method to $n\le7$, $n=8$ and $n=9$. The case $n\le7$ can be done by hand. For $n=8$ we also give a proof that uses almost no computer. For $n=9$ a computer is needed. In \S\ref{sec:coord} we change the point of view and study the coordinates of the realizing polygons rather than the numbers.
+
+Statements that rely on a computer are marked ``computer-assisted''. All computations are done exactly with integers and rationals. The verification programs and the data are available at
+\begin{center}
+\url{https://github.com/roiban1344/convex-polygon-diagonal-intersections}
+\end{center}
+
+\section{General $n$}\label{sec:theory}
+
+\subsection{Multiple points and the defect}\label{sec:defect}
+
+Throughout, the vertices of a convex $n$-gon are labelled $0,1,\dots,n-1$ counterclockwise. No three vertices are collinear. The diagonal joining vertices $a$ and $b$ is written $ab$.
+
+\begin{lemma}\label{lem:shape}
+Suppose $k\ge2$ diagonals pass through one interior point. Then their endpoints are $2k$ distinct vertices. If the endpoints are $u_1<u_2<\dots<u_{2k}$, the $k$ diagonals are $u_iu_{i+k}$ ($1\le i\le k$).
+\end{lemma}
+
+\begin{proof}
+Two diagonals with a common endpoint meet only at that vertex, so all endpoints are distinct. Two diagonals cross in the interior exactly when their endpoints alternate around the boundary. Let $u_j$ be the partner of $u_1$. Each of the other $k-1$ diagonals crosses $u_1u_j$, so it has one endpoint on each side of $u_1u_j$. Hence the two sides contain equally many endpoints, and $j=k+1$. The same argument applies to the other diagonals.
+\end{proof}
+
+An interior point through which exactly $k$ diagonals pass is called a \emph{$k$-fold point}. The points with $k\ge3$ are called \emph{multiple points}. By Lemma~\ref{lem:shape}, a multiple point is determined by the set of its $2k$ endpoints. We call this set the \emph{pole} of the point. For example, the point with pole $\{0,1,2,3,4,5\}$ is the intersection of the diagonals $03$, $14$ and $25$.
+
+Let $I(P)$ be the number of intersection points of an $n$-gon $P$, and call $D(P)=\binom n4-I(P)$ the \emph{defect} of $P$. The defect measures how far $I(P)$ falls below the upper bound.
+
+\begin{lemma}\label{lem:defect}
+$D(P)=\displaystyle\sum_X\Bigl(\binom{k(X)}2-1\Bigr)$, where $X$ runs over the multiple points and $k(X)$ is the number of diagonals through $X$.
+\end{lemma}
+
+\begin{proof}
+Sets of 4 vertices correspond one-to-one to pairs of crossing diagonals, so there are $\binom n4$ crossing pairs. At a $k$-fold point, $\binom k2$ pairs cross. Hence the sum of $\binom{k(X)}2$ over all intersection points $X$ is $\binom n4$. Subtract the number of intersection points $\sum_X1$. Points with $k=2$ contribute $0$.
+\end{proof}
+
+A triple point adds 2 to the defect, and a quadruple point adds 5. For $n\le9$ there are no 5-fold points, since a 5-fold point needs 10 endpoints. So if $s_1$ is the number of triple points and $s_2$ the number of quadruple points, then for $n\le9$
+\begin{equation}\label{eq:I}
+I(P)=\binom n4-2s_1-5s_2 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}(1)]
+Each multiple point contributes one of $2,5,9,14,\dots$. No sum of these numbers equals $1$ or $3$.
+\end{proof}
+
+\subsection{Adding and removing vertices}\label{sec:addremove}
+
+Polygons with different $n$ are related by adding or removing vertices.
+
+\begin{proposition}\label{prop:add}
+If there is a convex $n$-gon with defect $D$, then there is a convex $(n+1)$-gon with defect $D$.
+\end{proposition}
+
+\begin{proof}
+Choose an edge $uu'$ of $P$. Put a new vertex $v$ just outside this edge, so that $P$ and $v$ form a convex $(n+1)$-gon. The admissible positions of $v$ form an open set, so we can choose $v$ off the finitely many lines joining a vertex of $P$ to an intersection point of its diagonals.
+
+The new diagonals are the diagonals $vw$ from $v$ and the old edge $uu'$. By the choice of $v$, no $vw$ passes through an old intersection point. Two diagonals from $v$ meet only at $v$. The edge $uu'$ does not cross any old diagonal in the interior. So each intersection point on $uu'$ lies only on $uu'$ and one $vw$. Hence no multiple point is created or destroyed, and the number of diagonals through each multiple point is unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}(2)]
+By Theorem~\ref{thm:nonagon}, the defects $0$, $2$, $4,5,\dots,30$ and $32$ occur for nonagons. Applying Proposition~\ref{prop:add} repeatedly, these defects occur for every $n\ge9$.
+\end{proof}
+
+Now consider removing vertices. Whether three diagonals pass through one point depends only on their six endpoints. Hence:
+
+\begin{proposition}\label{prop:remove}
+Let $P$ be a convex $n$-gon, $W$ a subset of its vertices, and $P_W$ the convex polygon with vertex set $W$. Three diagonals joining vertices of $W$ pass through one point in $P$ if and only if they do so in $P_W$.
+\end{proposition}
+
+So a combination of concurrences that cannot happen in an $m$-gon cannot happen among any $m$ vertices of an $n$-gon with $n>m$ either. What we learn about small polygons can be used directly for larger ones. Note that removing a vertex can reduce the number of diagonals through a multiple point. For example, a quadruple point becomes a triple point when one of its endpoints is removed.
+
+\subsection{The cheap lower bound}\label{sec:cheap}
+
+There is only one line through two distinct points. Hence:
+
+\begin{lemma}\label{lem:compatible}
+If two multiple points lie on a common diagonal, there is only one such diagonal.
+\end{lemma}
+
+A set of $2k$ vertices with $k\ge3$ is called a \emph{candidate pole}. Two candidate poles are \emph{compatible} if the diagonals they determine have at most one diagonal in common. By Lemma~\ref{lem:compatible}, any two poles of multiple points of one polygon are compatible.
+
+Let $D_{\max}$ be the maximum of the total contribution $\sum(\binom k2-1)$ over all collections of pairwise compatible candidate poles, and put $L(n)=\binom n4-D_{\max}$. Then every convex $n$-gon has at least $L(n)$ intersection points. Finding $D_{\max}$ is a finite check over candidate poles and does not involve the shape of the polygon.
+
+For $n=6$ there is only one candidate, so $L(6)=15-2=13$. We find $L(7)=29$ by hand in \S\ref{sec:small}. The values $L(8)=49$ and $L(9)=84$ were computed by computer.
+
+\subsection{Order along a diagonal}\label{sec:order}
+
+Next we use convexity.
+
+\begin{lemma}\label{lem:order}
+Let $ab$ be a diagonal and let $wx$, $w'x'$ be two diagonals crossing $ab$, with $w,w'$ on one side of $ab$ and $x,x'$ on the other. Suppose that, going around the boundary from $a$, $w$ comes before $w'$ or $w=w'$, and that, going around from $a$ in the other direction, $x$ comes before $x'$ or $x=x'$. If $wx\ne w'x'$, then the intersection of $ab$ and $wx$ is closer to $a$ than the intersection of $ab$ and $w'x'$.
+\end{lemma}
+
+\begin{proof}
+By assumption, $w'$ and $x'$ lie on the same side of the line $wx$ as $b$, or on $wx$. The only points of $wx$ among them are a common endpoint, when $w'=w$ or $x'=x$. So the segment $w'x'$ lies on the side of $b$, except for a common endpoint. The intersection of $ab$ and $w'x'$ is in the interior of the polygon, so it is not a common endpoint. Hence this intersection lies on the $b$ side of $wx$.
+\end{proof}
+
+This lemma alone already produces pairs of multiple points that cannot occur together.
+
+\begin{example}\label{ex:order}
+In a nonagon, suppose $X=03\cap14\cap25$ and $Y=14\cap26\cap37$ are both triple points. Both lie on the diagonal $14$ (Figure~\ref{fig:order}). Comparing $03$ and $37$, $X$ is closer to vertex 1. Comparing $25$ and $26$, $Y$ is closer to vertex 1. This is a contradiction, so $X$ and $Y$ cannot occur together.
+\end{example}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{../../figures/order.pdf}
+\caption{Example~\ref{ex:order}. Left: comparing the diagonals $03$ and $37$, $X$ is closer to vertex 1. Right: comparing the diagonals $25$ and $26$, $Y$ is closer to vertex 1.}
+\label{fig:order}
+\end{figure}
+
+\subsection{What must be computed to show that a value does not occur}\label{sec:principle}
+
+We want to show that no $n$-gon has defect $d$. There are infinitely many polygons, so we cannot check them one by one. But there are only finitely many collections of poles of multiple points. So \emph{we examine collections of poles instead of polygons}.
+
+Suppose we know some facts of the form ``these multiple points cannot occur together'', as in Example~\ref{ex:order}, or of the form ``if these occur, then that occurs too''. A collection of such facts is called a \emph{table of rules}. Its rows are of two kinds.
+\begin{description}
+\item[Exclusion] For a collection $A$ of candidate poles: no convex $n$-gon has all of $A$.
+\item[Implication] For a collection $A$ of candidate poles and a triple $q$ of diagonals: in every convex $n$-gon that has all of $A$, the three diagonals of $q$ also pass through one point.
+\end{description}
+
+\begin{proposition}\label{prop:principle}
+Assume every row of the table is true for all convex $n$-gons. If there is no collection $T$ of candidate poles satisfying the following four conditions, then $\binom n4-d\notin S(n)$.
+\begin{enumerate}[label=(\alph*)]
+\item Any two members of $T$ are compatible.
+\item $T$ contains no exclusion of the table.
+\item If $T$ contains the premise $A$ of an implication, then the conclusion $q$ also holds in $T$.
+\item The total contribution $\sum(\binom k2-1)$ of $T$ equals $d$.
+\end{enumerate}
+Here ``contains'' and ``holds'' are understood with a quadruple point counting as its four triples of diagonals.
+\end{proposition}
+
+\begin{proof}
+Suppose a convex $n$-gon $P$ has defect $d$, and let $T$ be the set of poles of its multiple points. Then (a) follows from Lemma~\ref{lem:compatible}, (b) and (c) from the truth of the rows, and (d) from Lemma~\ref{lem:defect}. This contradicts the assumption.
+\end{proof}
+
+Thus the task splits into two parts.
+\begin{enumerate}[label=(\Roman*)]
+\item Each row of the table is true. This is a geometric statement.
+\item No $T$ satisfies (a)--(d). This is a statement about finitely many combinations and can be checked by exhaustive search.
+\end{enumerate}
+
+\paragraph{What a certificate guarantees}
+In this paper, a \emph{certificate} is evidence that one row in (I) is true. A certificate guarantees one row of the table and nothing more; it says nothing directly about numbers of intersection points. It contains every number and formula needed to check the row. There is no need to trust how it was found: one only has to redo the computation written in it.
+
+Relabelling the polygon by a rotation or a reflection does not affect the truth of a row. Also, by Proposition~\ref{prop:remove}, a row about octagons holds for any 8 vertices of a nonagon. So one certificate proves all relabelled copies of its row.
+
+Table~\ref{tab:roles} summarizes the kinds of evidence and their roles.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}p{0.17\textwidth}p{0.39\textwidth}p{0.36\textwidth}@{}}
+\toprule
+Evidence & What it guarantees & How to check it\\
+\midrule
+Coordinates & a polygon with that many intersection points \emph{exists} & check convexity and count the intersection points\\
+\addlinespace
+Certificate & one row of the table is true & redo the inequality or polynomial computation written in it\\
+\addlinespace
+Search & \emph{no} collection of poles consistent with the table has defect $d$ & follow every branch of the case analysis\\
+\bottomrule
+\end{tabular}
+\caption{Kinds of evidence and their roles. A proof of non-existence needs both certificates and a search.}
+\label{tab:roles}
+\end{table}
+
+\paragraph{What happens if the table lacks a row}
+The table need not contain every true row. If rows are missing, the search may find a $T$ satisfying (a)--(d). This only means that the value has not been ruled out yet; nothing is ever ruled out by mistake. In that case one either looks for a polygon realizing $T$, or finds a new exclusion contained in $T$ and adds it to the table. The table for $n=9$ was built by repeating this.
+
+Conversely, a $T$ consistent with the table need not be realized by any polygon. Existence can only be shown by coordinates.
+
+\subsection{Certificates for exclusions, 1: inequalities}\label{sec:ineq}
+
+There are three kinds of certificates: those showing a contradiction among inequalities, those showing a contradiction among equations, and those combining the two. Here we explain the first kind.
+
+Let $(x_i,y_i)$ be the coordinates of vertex $i$ and put
+\[
+[ijk]=\det\begin{pmatrix}1&x_i&y_i\\1&x_j&y_j\\1&x_k&y_k\end{pmatrix} .
+\]
+This is twice the signed area of the triangle $ijk$. Since the vertices are labelled counterclockwise, $[ijk]>0$ whenever $i<j<k$.
+
+\begin{lemma}\label{lem:concurrent}
+The diagonals $ab$, $cd$, $ef$ pass through one point if and only if $[abe][cdf]=[abf][cde]$.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be the intersection of the lines $ab$ and $cd$. The point $X$ lies on the line $ef$ exactly when the ratio of the signed distances of $e$ and $f$ from the line $ab$ equals the ratio of their signed distances from the line $cd$. This reads $[abe]:[abf]=[cde]:[cdf]$.
+\end{proof}
+
+The following identity holds for any five points (a Grassmann--Pl\"ucker relation):
+\begin{equation}\label{eq:GP}
+[abc][ade]-[abd][ace]+[abe][acd]=0.
+\end{equation}
+Rewrite each $[ijk]$ as a positive quantity with its indices in increasing order. Then \eqref{eq:GP} says that one product of positive numbers equals the sum of the other two. In particular, that product is larger than either of the other two.
+
+So multiple points give \emph{equations} between products of positive numbers, and convexity gives \emph{inequalities} between such products. If multiplying them together yields ``$1>1$'', we have a contradiction.
+
+\begin{example}\label{ex:ineq}
+In an octagon, the following four triple points cannot occur together:
+\[
+03\cap15\cap26,\qquad 04\cap15\cap36,\qquad 05\cap26\cap37,\qquad 05\cap36\cap47 .
+\]
+By Lemma~\ref{lem:concurrent} they give, in order,
+\begin{align*}
+[026][135]&=[015][236], & [036][145]&=[015][346],\\
+[057][236]&=[035][267], & [057][346]&=[045][367].
+\end{align*}
+The ratio of the first two equations and the ratio of the last two are both equal to $[236]:[346]$. Hence
+\[
+[026][135][045][367]=[035][267][036][145] .
+\]
+On the other hand, \eqref{eq:GP} gives $[035][145]>[045][135]$ and $[036][267]>[026][367]$. Multiplying these, the right-hand side is larger than the left-hand side, a contradiction.
+\end{example}
+
+In general, a certificate is a list of the inequalities used with their exponents, and of the equations used with their exponents. If every $[ijk]$ cancels when everything is multiplied together, we get $1>1$, a contradiction. To check this, add up the exponents of each $[ijk]$ and see that every sum is $0$. Only integer additions are needed.
+
+Taking logarithms turns the search for such combinations into a system of linear inequalities, so they can be found by linear programming. In the theory of oriented matroids this method is known as \emph{biquadratic final polynomials}~\cite{BRG}. The contradiction of Example~\ref{ex:order} can also be written in this form.
+
+\subsection{Certificates for exclusions, 2: case trees of equations}\label{sec:tree}
+
+The condition for a triple point is an equation. Solving several of them together may force three vertices of the polygon onto a line, which contradicts convexity.
+
+\begin{example}\label{ex:pappus}
+In a nonagon, the following four triple points cannot occur together:
+\[
+X=03\cap14\cap26,\qquad Y=03\cap15\cap27,\qquad Z=14\cap25\cap38,\qquad W=16\cap27\cap38 .
+\]
+The points $1,X,Z$ lie on the line $14$, and $2,W,Y$ lie on the line $27$. By Pappus's theorem, the intersection of $1W$ and $X2$, the intersection of $1Y$ and $Z2$, and the intersection of $XY$ and $ZW$ are collinear. The lines $1W$, $X2$, $1Y$, $Z2$, $XY$, $ZW$ are $16$, $26$, $15$, $25$, $03$, $38$ respectively. So the three intersection points are the vertices $6$, $5$ and $3$. No three vertices of a convex polygon are collinear, a contradiction.
+\end{example}
+
+In general we compute with coordinates. To prepare, we place the vertices one at a time. Let $p_i\in\R^3$ be homogeneous coordinates of vertex $i$, and let $p\times q$ denote the cross product. The line $ij$ is represented by $p_i\times p_j$, and the intersection of two lines by the cross product of their representations.
+
+By a projective transformation we may send four vertices to $(1,0,0)$, $(0,1,0)$, $(0,0,1)$ and $(1,1,1)$. The other vertices are placed one by one. When placing vertex $v$, collect the triple-point conditions that have $v$ as an endpoint and whose other endpoints are already placed. If a condition says that $vu$, $ab$, $cd$ pass through one point, then $v$ lies on the line through $u$ and $X=ab\cap cd$.
+
+\begin{lemma}\label{lem:construct}
+In a convex polygon the following hold for the conditions above.
+\begin{enumerate}
+\item $u\ne X$ and $v\ne X$. So the line $uX$ is well defined, and $p_v=p_u+sX$ for some number $s$ (up to a scalar).
+\item If there is also a condition for some $u'\ne u$, the lines $uX$ and $u'X'$ are distinct. So $v$ is determined as their intersection.
+\item If there is no condition for $v$, then $p_v=(a,b,1)$ for some $a,b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $X$ is an interior intersection of the diagonals $ab$ and $cd$, so it is not a vertex. Every point of the line $uX$ other than $X$ can be written as $p_u+sX$. (2) If the two lines coincided, $u,u',v$ would be collinear. (3) Points with third coordinate $0$ lie on the line through $(1,0,0)$ and $(0,1,0)$. If $v$ were on this line, three vertices would be collinear.
+\end{proof}
+
+In this way all vertex coordinates become polynomials in parameters such as $s$, $a$, $b$. Each $[ijk]=\det(p_i,p_j,p_k)$ is then a polynomial in the parameters. The conditions not used to place vertices remain as equations $g_1=0,\dots,g_r=0$ in the parameters. In a convex polygon no $[ijk]$ vanishes. We then split into cases by the following operations.
+\begin{enumerate}[label=(T\arabic*)]
+\item \textbf{Remove factors.} Factor $g=f_1f_2\cdots f_m$ and remove each factor $f_i$ that divides some $[ijk]$; since $[ijk]\ne0$, also $f_i\ne0$. If all factors are removed, this contradicts $g=0$.
+\item \textbf{Eliminate a linear variable.} If $g=ax+b$ with $a$, $b$ free of $x$, split into the cases $a\ne0$ and $a=0$. If $a\ne0$, substitute $x=-b/a$ and clear denominators; from then on $a\ne0$ may also be used. If $a=0$, replace $g=0$ by the two equations $a=0$ and $b=0$.
+\item \textbf{Split by factors.} If $g=f_1\cdots f_m$, split into the $m$ cases $f_1=0$, $\dots$, $f_m=0$.
+\item \textbf{Add a resultant.} If $g=h=0$, then the resultant $\mathrm{Res}_x(g,h)$ with respect to $x$ is also $0$; add this equation.
+\end{enumerate}
+If every case ends in a contradiction, the original triple points cannot occur together. It is also a contradiction if some $[ijk]$ becomes identically $0$ after a substitution.
+
+The certificate is this case analysis written as a tree. It records the factorization at each step and which $[ijk]$ each removed factor divides. To check it, expand the product of the factors and compare it with the original polynomial, and check that the divisions are exact. There is no need to check that the factors are irreducible.
+
+\paragraph{Certificates for implications}
+An implication ``if $A$ occurs, then the three diagonals of $q$ pass through one point'' is proved in the same way. Assume that the three diagonals of $q$ do not pass through one point, that is, add from the start the assumption that the determinant of the three lines is nonzero. It suffices that every case ends in a contradiction under this assumption.
+
+\begin{example}\label{ex:eight}
+In an octagon put $X_k=(k,k{+}3)\cap(k{+}1,k{+}4)\cap(k{+}2,k{+}6)$ for $k=0,\dots,7$, with indices modulo 8; here $(i,j)$ denotes a diagonal. In the regular octagon all eight $X_k$ are triple points. In every convex octagon, \emph{if any five of the eight occur, the remaining three occur too}. This follows from the implications in the table of \S\ref{sec:eight}.
+\end{example}
+
+\subsection{Certificates for exclusions, 3: sums of positive terms}\label{sec:positive}
+
+Sometimes the case analysis (T1)--(T4) produces no contradiction: the equations have solutions, but none of them is convex. Then we use convexity once more.
+
+\begin{lemma}\label{lem:sign}
+Let the homogeneous coordinates of the vertices of a convex polygon be scaled arbitrarily. Consider products of several $[ijk]$ with $i<j<k$. If the vertices appearing in two such products agree, counted with multiplicity, then the two products have the same sign and neither is $0$.
+\end{lemma}
+
+\begin{proof}
+If $p_i$ is $\lambda_i$ times $(1,x_i,y_i)$, then $\det(p_i,p_j,p_k)=\lambda_i\lambda_j\lambda_k[ijk]$ with $[ijk]>0$. So the sign of a product is the sign of the product of the $\lambda_i$ that appear. A projective transformation multiplies every determinant by the same number, and the two products have the same number of factors, so they are multiplied by the same number.
+\end{proof}
+
+Hence, if we take several products in which the vertices appear in the same way and add them with positive coefficients, the sum is not $0$. If such a sum is identically $0$ in a remaining case, we have a contradiction.
+
+\begin{example}
+In an octagon, assume the six triple points with poles
+\[
+\{0,1,2,3,4,5\},\ \{0,1,2,3,5,7\},\ \{0,1,2,4,6,7\},\ \{0,1,3,4,5,7\},\ \{0,1,3,5,6,7\},\ \{0,2,4,5,6,7\} .
+\]
+Then
+\[
+[013][024][456]+[045][046][123]=0 .
+\]
+In both products, vertices $0$ and $4$ appear twice and $1,2,3,5,6$ once. So in a convex polygon this sum is not $0$.
+\end{example}
+
+\subsection{Showing existence}\label{sec:exist}
+
+That a polygon with a given number of intersection points exists is shown by listing its vertex coordinates. If the coordinates are rational, or algebraic numbers as in \S\ref{sec:coord}, the intersection points can be computed exactly and coincidences decided exactly.
+
+When searching for coordinates, the following is useful. A projective transformation that sends a line missing the polygon to infinity maps a convex polygon to a convex polygon and preserves concurrence of lines. So it preserves the number of intersection points, and we may change the polygon into one that is easier to look at or has simpler coordinates.
+
+\subsection{Summary: a procedure for determining $S(n)$}\label{sec:procedure}
+
+Putting this together gives the following procedure.
+\begin{enumerate}[label=\textbf{Step \arabic*.},leftmargin=4.2em]
+\item Compute the cheap lower bound $L(n)$. The values to examine are those from $L(n)$ to $\binom n4$; $\binom n4-1$ and $\binom n4-3$ can be dropped.
+\item By Proposition~\ref{prop:add}, every defect of an $(n-1)$-gon also occurs for $n$-gons.
+\item For the remaining values, search for coordinates.
+\item For values without coordinates, show non-existence by a table of rules and a search. All tables up to $(n-1)$-gons may be used. If the search leaves something, search for coordinates or add a new row to the table.
+\end{enumerate}
+
+In principle this procedure terminates for every $n$. There are finitely many collections of poles, and whether a convex polygon realizes a given collection is a question of whether a system of real polynomial equations and inequalities has a solution, which is decidable in finitely many steps by Tarski's theorem. In practice the computation becomes hard quickly as $n$ grows.

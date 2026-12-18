@@ -1,0 +1,66 @@
+\section{Octagons}\label{sec:eight}
+
+\subsection{The remaining values}
+
+The pole of a quadruple point of an octagon is the set of all 8 vertices, so there is at most one quadruple point. A candidate pole for a triple point is determined by the two vertices it omits, so there are $\binom82=28$ of them.
+
+\begin{lemma}[computer-assisted]\label{lem:clique}
+At most 9 candidate poles for triple points can be chosen pairwise compatible. Moreover, $L(8)=49$.
+\end{lemma}
+
+\begin{proof}
+Check all pairwise compatible collections of the 28 candidates and the one candidate for a quadruple point. With triple points only, the maximum is 9. Including the quadruple point, the maximum defect is $21$, attained by one quadruple point and 8 triple points. Hence $L(8)=70-21=49$.
+\end{proof}
+
+Of the values from $49$ to $70$, $67$ and $69$ do not occur by Theorem~\ref{thm:general}(1). Of the rest, only $50$ and $51$ lack coordinates. By \eqref{eq:I}, they correspond to the following cases.
+\begin{itemize}
+\item 50 intersection points (defect $20$): no quadruple point and 10 triple points.
+\item 51 intersection points (defect $19$): one quadruple point and 7 triple points.
+\end{itemize}
+The first case is impossible by Lemma~\ref{lem:clique}. Only the second remains. We prove the following proposition in two ways.
+
+\begin{proposition}\label{prop:71}
+A convex octagon with a quadruple point has $0,1,\dots,6$ or $8$ triple points. In particular, it never has exactly 7.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:octagon}]
+By the above and Proposition~\ref{prop:71}, the values $50,51,67,69$ do not occur. The remaining 18 values from $49$ to $70$ are realized by the coordinates in Appendix~\ref{app:coords}.
+\end{proof}
+
+\subsection{Proof 1: using the table of rules}\label{sec:eighttable}
+
+The table of rules for octagons is given in Appendix~\ref{app:rules}. It has $\numE$ rows: $\numEf$ exclusions and $\numEi$ implications.
+
+There are 16 candidate poles for triple points that are compatible with the pole of the quadruple point. There are 16 ways to choose 7 of them pairwise compatible, and each of these 16 choices violates the table. So there are never exactly 7 triple points. Eight is the maximum number of pairwise compatible candidates. This proves Proposition~\ref{prop:71}.
+
+This proof is a small model of the method used for nonagons in \S\ref{sec:nine}.
+
+The table also gives the fact stated in Example~\ref{ex:eight}.
+
+\begin{theorem}[computer-assisted]\label{thm:eight}
+Let $X_k$ ($k=0,\dots,7$) be the triple points of Example~\ref{ex:eight}. If five of the eight $X_k$ occur in a convex octagon, then all eight occur.
+\end{theorem}
+
+\begin{proof}
+There are 56 ways to choose five of the eight. In each case the implications of the table give the remaining three.
+\end{proof}
+
+Counting equations alone, the eight conditions look unrelated. In fact five of them determine the other three. Such hidden relations cause unexpected gaps in the numbers of multiple points; that 8 triple points are possible but 7 are not is one example.
+
+Theorem~\ref{thm:eight} also tells us something about octagons close to the regular one.
+
+\begin{corollary}\label{cor:near}
+A convex octagon sufficiently close to the regular octagon does not have $53$, $55$, $56$ or $58$ intersection points.
+\end{corollary}
+
+\begin{proof}
+Three diagonals that do not pass through one point in the regular octagon still do not after a small perturbation. The multiple points of the regular octagon are the eight $X_k$ and the centre. So the multiple points of a nearby octagon are among the $X_k$ or are points through which three or more of the long diagonals $04,15,26,37$ pass. There are only four long diagonals, so there is at most one point of the latter kind.
+
+Let $b$ be the number of $X_k$ that occur. By Theorem~\ref{thm:eight}, $b\in\{0,1,2,3,4,8\}$. If there is a quadruple point, the number of intersection points is $65-2b$, one of $65,63,61,59,57,49$. If there is none, there are $b$ or $b+1$ triple points, and the number of intersection points is one of $70,68,66,64,62,60,54,52$. Neither list contains $53,55,56,58$.
+\end{proof}
+
+\subsection{Proof 2: a proof without the table}\label{sec:eighthand}
+
+Proposition~\ref{prop:71} also has a proof that can be checked by hand. It uses the fact that many conditions become linear when the quadruple point is put at the origin. Below we write $v_i$ for vertex $i$, with indices modulo 8.
+
+Let $O$ be the quadruple point. Let $\ell_j=v_jv_{j+4}$ be the four \emph{long diagonals} through $O$, with $\ell_{j+4}=\ell_j$. Let $m_i=v_iv_{i+3}$ be the eight diagonals joining vertices three apart, and put $X_i=m_i\cap m_{i+1}$ (Figure~\ref{fig:slot}).

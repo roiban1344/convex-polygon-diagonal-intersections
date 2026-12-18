@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md)
 
-**Paper** · [日本語 PDF](paper/ja/main.pdf)
+**Paper** · [English PDF](paper/en/main.pdf) · [日本語 PDF](paper/ja/main.pdf)
 
 <p align="center">
 <img src="figures/octagon.png" width="820" alt="Numbers of intersection points for convex octagons: of the 22 values from 49 to 70, only 50, 51, 67 and 69 do not occur">

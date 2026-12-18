@@ -1,0 +1,77 @@
+% How many intersection points can the diagonals of a convex polygon have?
+% Typeset with LuaLaTeX (2-3 runs); use ../../scripts/build-papers.sh.
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable,multicol}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=2em}
+\setlist[enumerate]{label=(\arabic*)}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\alpharoot}[2]{Here $\alpha$ is the root of the equation in \S\ref{sec:fields} between $#1$ and $#2$. }
+\input{../numbers.tex}
+\title{How many intersection points can the diagonals of a convex polygon have?}
+\author{roiban1344}
+\date{December 2026}
+\emergencystretch=3em
+\renewcommand{\floatpagefraction}{0.35}
+\begin{document}
+\maketitle
+\begin{abstract}
+If all diagonals of a convex $n$-gon are drawn, they meet in at most $\binom n4$ interior points. When three or more diagonals pass through one point, the number of intersection points drops. We study the set $S(n)$ of all numbers of interior intersection points of convex $n$-gons. First we show that $\binom n4-1$ and $\binom n4-3$ never occur, and that for $n\ge9$ these two are the only values between $\binom n4-30$ and $\binom n4$ that do not occur. Next we show that exactly 18 values occur for octagons, namely $49$, $52$--$66$, $68$, $70$, and exactly 30 values occur for nonagons, namely $94$, $96$--$122$, $124$, $126$. There is a lower bound on the number of intersection points that follows only from the fact that two lines meet in at most one point. This bound is attained for $n\le8$ but not for $n=9$.
+
+To show that a number does not occur, we build a table of rules of the form ``these concurrences cannot happen together'' and check by a finite search that no arrangement of concurrences is consistent with the table. Each row of the table comes with a certificate that can be checked independently. Finally, we look at coordinates of polygons that realize the values. Most values for octagons are realized by mirror-symmetric polygons with small integer coordinates, while some nonagons in our list have coordinates that cannot be written with radicals.
+\end{abstract}
+\tableofcontents
+\input{sec1-2.tex}
+\input{sec3.tex}
+\input{sec4a.tex}
+\input{sec4b.tex}
+\input{sec5-7.tex}
+\appendix
+\section{Coordinates of realizing polygons}\label{app:coords}
+For each value we list the vertices of a polygon realizing it, in counterclockwise order. The bold number is the number of intersection points, and $[s_1,s_2]$ gives the numbers of triple points and of quadruple points.
+\input{../coordinates.tex}
+\section{The table of rules}\label{app:rules}
+A pole is written by the vertices it omits. For octagons a triple-point pole omits two vertices, so it is written as a two-digit number; the pole of a quadruple point is the set of all eight vertices and is written $*$. For nonagons a triple-point pole is written as the three-digit number of the three omitted vertices, and a quadruple-point pole as the single omitted vertex. For example, $678$ for a nonagon is the pole $\{0,1,2,3,4,5\}$, that is, $03\cap14\cap25$. The label at the start of a row is its number in the data. The nonagon exclusions N1 to N\numNtree{} are proved by case trees of equations (\S\ref{sec:tree}), and the rest by inequalities (\S\ref{sec:ineq}).
+
+\subsection*{Octagon exclusions}
+\input{../rules8f.tex}
+\subsection*{Octagon implications}
+$A\Rightarrow q$ means: if all of $A$ occur, then the three diagonals of $q$ also pass through one point.
+\input{../rules8i.tex}
+\subsection*{Nonagon exclusions}
+\input{../rules9.tex}
+\section{Data and verification}\label{app:data}
+Everything can be checked with one command:
+\begin{center}
+\texttt{python3 verify/run\_all.py}
+\end{center}
+It reads the following two files, listed with their SHA-256 hashes.
+
+\smallskip
+{\footnotesize\noindent\input{../hashes.tex}}
+
+\smallskip
+\texttt{witnesses.json} contains the coordinates of Appendix~\ref{app:coords}, and \texttt{rules.jsonl} contains every row of the table in Appendix~\ref{app:rules} together with its certificate.
+\begin{thebibliography}{9}
+\bibitem{PR} B.~Poonen and M.~Rubinstein, The number of intersection points made by the diagonals of a regular polygon, \emph{SIAM J. Discrete Math.} 11 (1998), 135--156.
+\bibitem{LV} V.~A.~Letsko and M.~A.~Voronina, Classification of convex polygons (in Russian), \emph{Grani poznaniya} 1(11) (2011).
+\bibitem{A230503} OEIS, A230503, \url{https://oeis.org/A230503} (accessed December 2026).
+\bibitem{A230281} OEIS, A230281, \url{https://oeis.org/A230281} (accessed December 2026).
+\bibitem{BRG} J.~Bokowski and J.~Richter, On the finding of final polynomials, \emph{European J. Combin.} 11 (1990), 21--34.
+\bibitem{OM} A.~Bj\"orner, M.~Las~Vergnas, B.~Sturmfels, N.~White and G.~M.~Ziegler, \emph{Oriented Matroids}, 2nd ed., Cambridge University Press, 1999.
+\end{thebibliography}
+\end{document}

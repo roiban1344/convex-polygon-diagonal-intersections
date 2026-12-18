@@ -42,7 +42,7 @@ def number_field_element(c):
         if x:
             mono = {0: "", 1: "\\alpha"}.get(k, f"\\alpha^{{{k}}}")
             a = abs(x)
-            coef = "" if a == 1 and k else str(a.numerator) if a.denominator == 1 else f"\\frac{{{a.numerator}}}{{{a.denominator}}}"
+            coef = "" if a == 1 and k else str(a.numerator) if a.denominator == 1 else f"({a.numerator}/{a.denominator})" if k else f"{a.numerator}/{a.denominator}"
             out.append(("-" if x < 0 else "+" if out else "") + coef + mono)
     return "".join(out) or "0"
 
@@ -59,8 +59,7 @@ def coordinates():
                     pts = "\\ ".join("$\\bigl(" + ",\\,".join(number_field_element(e) for e in p).replace("\\alpha", "\\sqrt2") + "\\bigr)$" for p in X["vertices"])
                 else:
                     lo, hi = X["interval"]
-                    pts = (f"$\\alpha$ は \\S\\ref{{sec:fields}} の方程式の、${lo}$ と ${hi}$ の間の解。" if LANG == "ja" else
-                           f"$\\alpha$ is the root of the equation in \\S\\ref{{sec:fields}} between ${lo}$ and ${hi}$. ")
+                    pts = f"\\alpharoot{{{lo}}}{{{hi}}}"  # defined in paper/<lang>/main.tex
                     pts += "\\ ".join("$\\bigl(" + ",\\,".join(number_field_element(e) for e in p) + "\\bigr)$" for p in X["vertices"])
             else:
                 found, _ = multiple_points([tuple(p) for p in X])
@@ -89,7 +88,6 @@ def numbers():
     print(m)
 
 
-LANG = "ja"
 if __name__ == "__main__":
     numbers()
     coordinates()

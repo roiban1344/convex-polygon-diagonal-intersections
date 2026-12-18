@@ -1,0 +1,19 @@
+\section{$n\le7$}\label{sec:small}
+
+For $n\le7$, the cheap lower bound and coordinates are enough. The result is due to Letsko and Voronina~\cite{LV}.
+
+\begin{proposition}\label{prop:small}
+$S(3)=\{0\}$, $S(4)=\{1\}$, $S(5)=\{5\}$, $S(6)=\{13,15\}$ and $S(7)=\{29,31,33,35\}$.
+\end{proposition}
+
+\begin{proof}
+A pole of a multiple point needs at least 6 vertices. So for $n\le5$ there are no multiple points and there are $\binom n4$ intersection points.
+
+For $n=6$ the only candidate pole is the set of all 6 vertices. So the defect is $0$ or $2$.
+
+For $n=7$ there are not enough vertices for a quadruple point, which needs 8, so all multiple points are triple points. A candidate pole is determined by the one vertex it omits. The candidate omitting vertex $0$ has diagonals $14,25,36$. The candidate omitting vertex $1$ has diagonals $25,36,40$ and shares two of them, $25$ and $36$. The candidate omitting vertex $2$ has diagonals $36,40,51$ and shares only $36$. The candidate omitting vertex $3$ has diagonals $40,51,62$ and shares none. By symmetry, two candidates are compatible exactly when the omitted vertices are not adjacent on the boundary. At most 3 of the 7 vertices can be chosen with no two adjacent. Hence there are at most 3 triple points, and the defect is one of $0,2,4,6$.
+
+Conversely, all these values occur (Figure~\ref{fig:small}; coordinates in Appendix~\ref{app:coords}).
+\end{proof}
+
+The proof also gives $L(6)=13$ and $L(7)=29$.
