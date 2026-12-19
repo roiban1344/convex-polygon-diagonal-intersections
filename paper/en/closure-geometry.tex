@@ -1,0 +1,90 @@
+\subsection{A projective-geometric proof of the closure theorem}\label{sec:closuregeometry}
+
+Theorem~\ref{thm:eight} also has a proof by hand. Four auxiliary points outside the polygon are crucial. Write $i$ for vertex $i$, and allow each line $ij$ to extend in the projective plane. In addition to $X_i$ define the concurrence condition
+\[
+E_i:\quad (i,i+4),\ (i+1,i+3),\ (i+5,i+7)\quad\text{are concurrent}.
+\]
+Here $E_{i+4}=E_i$. Whenever a condition holds, we also use $X_i$ or $E_i$ for the corresponding point.
+
+The $X_i$ are interior points. Any two distinct $X_i$ conditions share at most one diagonal, so their concurrence points cannot coincide: at least five diagonals would then concur, which is impossible in an octagon. The $E_i$ are exterior points or points at infinity, since the short diagonals $(i+1,i+3)$ and $(i+5,i+7)$ do not cross as segments. Two distinct $E_i$ cannot coincide, because their long diagonals intersect in the interior. Thus all the vertices and all the established points $X_i,E_j$ are distinct.
+
+\begin{lemma}\label{lem:closuregeometry}
+For either of the following sets of four concurrence conditions, any three imply the fourth. Indices for $X$ are taken modulo 8 and indices for $E$ modulo 4.
+\begin{align*}
+(P_i)\ &\{X_i,X_{i+1},X_{i+2},E_{i+3}\},\\
+(D_i)\ &\{E_i,E_{i+2},X_i,X_{i+4}\}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+By rotation it suffices to prove $P_0$ and $D_0$.
+
+\emph{Pappus's theorem.} For two triples $(A_1,A_2,A_3)$ and $(B_1,B_2,B_3)$ of collinear points, the intersections $P_{ij}=A_iB_j\cap A_jB_i$ are collinear. Apply it to the following rows.
+\begin{center}
+\small\input{../closure-pappus.tex}
+\end{center}
+In the first row $X_0,X_1,X_2$ imply that $02\cap37$ lies on $46$, giving $E_3$. In the second row $E_3,X_2$ imply that $03\cap26$, vertex 4 and $25\cap37$ are collinear. If either intersection is on $14$, so is the other. Hence $X_0$ implies $X_1$ and conversely in the presence of $E_3,X_2$. The third row gives $X_2$ from $E_3,X_0,X_1$, since $04\cap25$ lies on $36$. This proves $P_0$.
+
+The six points on the base lines in each row are distinct by the preceding observations. Every cross-join listed is a vertex line different from the two base lines. In particular none of the six points can lie on both base lines. The two known intersections used to determine the conclusion line are distinct, so all applications are nondegenerate.
+
+\emph{Desargues's theorem.} If the lines joining corresponding vertices of two triangles $(A_1,A_2,A_3)$ and $(B_1,B_2,B_3)$ concur at $O$, the intersections $Q_{ij}=A_iA_j\cap B_iB_j$ are collinear. Use the following rows.
+\begin{center}
+\small\input{../closure-desargues.tex}
+\end{center}
+In the first row $E_0,X_0,X_4$ force $26\cap35$ onto $17$, giving $E_2$. The second row gives $E_0$ from $E_2,X_0,X_4$, since $04\cap13$ lies on $57$. The third row gives $X_4$ from $E_0,E_2,X_0$, since $47\cap26$ lies on $05$. Rotation by four exchanges $X_0$ and $X_4$, proving $D_0$.
+
+The three lines joining corresponding vertices are $04,03,05$ in the first row, $03,26,14$ in the second, and $14,17,13$ in the third. They are distinct and pass through the given centre. Each triangle has three distinct side lines, so the triangles are nondegenerate. Desargues's theorem therefore applies.
+\end{proof}
+
+The lemma suffices for four of the five symmetry classes in Theorem~\ref{thm:eight}. The following table records the steps from the assumed set $J$ to all eight $X_i$. Each entry names the rule used and the new concurrence derived.
+\begin{center}
+\small\input{../closure-geometric-steps.tex}
+\end{center}
+
+\paragraph{The remaining symmetry class}
+For $J=\{0,1,3,4,6\}$ we use the vertex order particular to a convex octagon. Rotate the indices by four so that $X_0,X_2,X_4,X_5,X_7$ are assumed. It suffices to derive $X_6$: the resulting six conditions contain a five-element set of one of the four classes already treated (for example $\{0,2,4,5,6\}$ is a rotation of $\{0,1,2,4,6\}$).
+
+Apply a projective transformation sending edge line $01$ to infinity. Vertices 0 and 1 become the horizontal and vertical points at infinity; normalize vertices 2 and 3 to $(0,0),(1,1)$. All the remaining vertices are finite. Convexity implies that the $y$-coordinates of vertices 2 through 7 strictly increase. Explicitly, the scale factors normalizing their homogeneous coordinates to $(x_i,y_i,1)$ all have the same sign, so $\det(v_0,v_i,v_j)=y_i-y_j$ has constant sign for $2\le i<j\le7$. The sign is negative because $y_2=0,y_3=1$.
+
+Since $X_0$ lies on $03,14,26$ and $X_7$ lies on $03,15,27$, vertices 4,5,6,7 have coordinates
+\[
+(a,b),\quad(c,d),\quad(af,f),\quad(ch,h),\qquad 1<b<d<f<h.
+\]
+Thus $X_2=(cb/d,b)$, $X_4=(ad,d)$ and $X_5=(af,d)$. Their incidences with $36,47,37$, respectively, give the following ratios of similar triangles:
+\begin{align*}
+(cb-d)(f-1)&=d(b-1)(af-1),\\
+(ch-a)(d-b)&=a(d-1)(h-b),\\
+(ch-1)(d-1)&=(af-1)(h-1).
+\end{align*}
+We seek $bc=af$, which makes $04,16,27$ concurrent at $(af,b)$.
+
+Put $L=(d-1)h-d(b-1)$. The three equations are homogeneous in $(a,c,1)$, so the matrix
+\[
+M=\begin{pmatrix}
+-df(b-1)&b(f-1)&d(b-f)\\
+-L&h(d-b)&0\\
+-f(h-1)&h(d-1)&h-d
+\end{pmatrix}
+\]
+has determinant zero. With $H=(d-f)(df-1)+(h-f)\{d(d-f)-(d-1)\}$, expansion along the second row gives
+\begin{align*}
+0=\det M&=L\{-bH+fh(d-b)(d-1)\}\\
+&\quad+h(d-b)\{fH-f(d-1)L\}\\
+&=\{fh(d-b)-bL\}H.
+\end{align*}
+Since $h>f>d>1$, both terms in $H$ are strictly negative. Hence $fh(d-b)=bL$. The second incidence condition gives $ch(d-b)=aL$, so comparing the two equations yields $bc=af$. Thus $X_6$ holds, completing the fifth symmetry class and the proof of Theorem~\ref{thm:eight}.\qed
+
+For the first four classes the propagation of concurrences follows entirely from the two classical incidence theorems. In the final class the order imposed by convexity is used in addition. Together they give a proof by hand independent of the proof using the table of rules.
+
+In fact the conclusion for the final symmetry class fails without convexity. Consider the following projective points (homogeneous coordinates):
+\[
+\begin{gathered}
+(1,0,0),\ (0,1,0),\ (0,0,1),\ (1,1,1),\\
+(1,-2,2),\ (-3,1,3),\ (2,4,3),\ (1,-1,3).
+\end{gathered}
+\]
+The minimum absolute determinant of triples of vertices, grouped by their first index $i=0,\ldots,5$, is respectively $1,1,1,4,9,66$. Hence no three vertices are collinear. The affine coordinates of $X_0,X_2,X_4,X_5,X_7$ are respectively
+\[
+(1/2,1),\ (3,-1),\ (1/6,1/3),\ (2/3,1/3),\ (-1,1),
+\]
+so all five conditions hold. However, $04\cap16=(2/3,-1)$ is not on $27$ (the line $x=-y$), so $X_6$ fails. The example shows that the assumed incidences and noncollinearity of the vertices alone do not imply closure in the final symmetry class. Convexity is essential.

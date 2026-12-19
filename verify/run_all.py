@@ -133,6 +133,46 @@ def closure_of_eight():
     check("C7", ok == 56, f"n = 8: {ok} of 56 choices of five of the eight points X_k force the other three")
 
 
+
+def geometric_closure_controls():
+    """Check the finite propagation steps and the nonconvex counterexample in Section 4.3."""
+    rules = [{i, (i + 1) % 8, (i + 2) % 8, 8 + (i + 3) % 4} for i in range(8)]
+    rules += [{i, i + 4, 8 + i, 8 + (i + 2) % 4} for i in range(4)]
+    direct = 0
+    for initial in combinations(range(8), 5):
+        have = set(initial)
+        while True:
+            old = set(have)
+            for rule in rules:
+                if len(rule & have) >= 3:
+                    have.update(rule)
+            if old == have:
+                break
+        direct += set(range(8)) <= have
+    check("C7", direct == 48, "Pappus and Desargues propagation alone covers 48 of the 56 choices")
+
+    pts = [(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 1),
+           (1, -2, 2), (-3, 1, 3), (2, 4, 3), (1, -1, 3)]
+
+    def cross(a, b):
+        return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+    def determinant(a, b, c):
+        return sum(x * y for x, y in zip(a, cross(b, c)))
+
+    def line(i, j):
+        return cross(pts[i % 8], pts[j % 8])
+
+    def occurs(k):
+        return determinant(line(k, k + 3), line(k + 1, k + 4), line(k + 2, k + 6)) == 0
+
+    minima = [min(abs(determinant(pts[i], pts[j], pts[k]))
+                  for j, k in combinations(range(i + 1, 8), 2)) for i in range(6)]
+    check("C7", minima == [1, 1, 1, 4, 9, 66]
+          and all(occurs(k) for k in (0, 2, 4, 5, 7)) and not occurs(6),
+          "the exceptional projective configuration has five concurrences but not eight")
+
+
 def controls(patterns):
     """The table must not exclude anything that exists, and damaged certificates must be rejected."""
     rows = [json.loads(x) for x in (DATA / "rules.jsonl").open()]
@@ -179,6 +219,7 @@ if __name__ == "__main__":
     hashes()
     patterns = witnesses()
     closure_of_eight()
+    geometric_closure_controls()
     circle()
     eight, nine_18, nine_25 = regular_spectra()
     expected_nine = set(range(101, 123)) | {124, 126}

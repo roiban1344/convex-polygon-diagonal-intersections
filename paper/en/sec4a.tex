@@ -35,11 +35,11 @@ This proof is a small model of the method used for nonagons in \S\ref{sec:nine}.
 
 The table also gives the fact stated in Example~\ref{ex:eight}.
 
-\begin{theorem}[computer-assisted]\label{thm:eight}
+\begin{theorem}\label{thm:eight}
 Let $X_k$ ($k=0,\dots,7$) be the triple points of Example~\ref{ex:eight}. If five of the eight $X_k$ occur in a convex octagon, then all eight occur.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}[Proof using the table of rules (computer-assisted)]
 The 56 choices of five of the eight indices fall into the following five classes under rotations and reflections. Here $J$ is the set of indices of the initially assumed $X_k$. The classes are distinct and their sizes sum to $8+16+16+8+8=56$, exhausting all choices.
 \begin{center}
 \small\input{../closure-table.tex}
@@ -50,6 +50,8 @@ For example, in the first row, E34 in omitted-vertex notation is $57,46,35,24,13
 
 Counting equations alone, the eight conditions look unrelated. In fact five of them determine the other three. Such hidden relations cause unexpected gaps in the numbers of multiple points; that 8 triple points are possible but 7 are not is one example.
 
+\input{closure-geometry.tex}
+
 Theorem~\ref{thm:eight} also tells us something about octagons close to the regular one.
 
 \begin{corollary}\label{cor:near}
@@ -57,7 +59,7 @@ A convex octagon sufficiently close to the regular octagon does not have $53$, $
 \end{corollary}
 
 \begin{proof}
-Three diagonals that do not pass through one point in the regular octagon still do not after a small perturbation. The multiple points of the regular octagon are the eight $X_k$ and the centre. So the multiple points of a nearby octagon are among the $X_k$ or are points through which three or more of the long diagonals $04,15,26,37$ pass. There are only four long diagonals, so there is at most one point of the latter kind.
+Three diagonals that do not pass through one point in the regular octagon still do not after a small perturbation. By symmetry the regular octagon has the eight $X_k$ and its quadruple centre, and the bound in the proof of Lemma~\ref{lem:clique} shows that these are all the multiple points. So the multiple points of a nearby octagon are among the $X_k$ or are points through which three or more of the long diagonals $04,15,26,37$ pass. There are only four long diagonals, so there is at most one point of the latter kind.
 
 Let $b$ be the number of $X_k$ that occur. By Theorem~\ref{thm:eight}, $b\in\{0,1,2,3,4,8\}$. If there is a quadruple point, the number of intersection points is $65-2b$, one of $65,63,61,59,57,49$. If there is none, there are $b$ or $b+1$ triple points, and the number of intersection points is one of $70,68,66,64,62,60,54,52$. Neither list contains $53,55,56,58$.
 \end{proof}

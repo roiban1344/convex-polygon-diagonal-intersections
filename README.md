@@ -56,7 +56,7 @@ The five triple points and the centre of this octagon can be represented by the 
 
 Here is the surprising property of an octagon: **any five of the eight type-$B$ concurrence conditions force the other three**. With a quadruple point, this rule and the constraints of the cycle exclude exactly seven triple points, so $70-5-2\cdot7=51$ is impossible. The arrangement above realizes $70-5-2\cdot5=55$.
 
-Section 4 of the paper gives a counting proof of the upper bound on triple points, a table showing how five conditions force eight, and the exact rational coordinates and multiple points of the witness for 55.
+Section 4 of the paper gives a counting proof of the upper bound on triple points, a proof by hand of how five conditions force eight using Pappus, Desargues, and convex order, and the exact rational coordinates and multiple points of the witness for 55. A projective counterexample shows why convexity is essential in the exceptional case.
 
 ### Nonagons
 
