@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws the figures of the README and the paper from data/witnesses.json.  Needs numpy, scipy and matplotlib.
 
-    python3 scripts/figures.py            writes figures/{small,octagon,nonagon,slots,order,fiftyfive,gallery,composition}.{png,pdf}
+    python3 scripts/figures.py            writes figures/{small,octagon,nonagon,slots,order,fiftyfive,gallery,composition,closure-geometry,closure-order}.{png,pdf}
 """
 import json
 import sys
@@ -375,6 +375,148 @@ def composition(W):
     save(fig, "composition")
 
 
+def closure_geometry(W):
+    """First rows of the Pappus and Desargues tables, using the witness for 49."""
+    # The projective map sends E_0, E_2 and E_3 to finite exterior points.
+    V = W[8, 49]
+    V = (V - V.mean(axis=0)) / 3
+    V = V / (1 - 0.4 * V.sum(axis=1))[:, None]
+    X = {i: meet(V, i, (i + 3) % 8, (i + 1) % 8, (i + 4) % 8) for i in (0, 1, 2, 4)}
+    E = {i: meet(V, (i + 1) % 8, (i + 3) % 8, (i + 5) % 8, (i + 7) % 8) for i in (0, 2, 3)}
+    for i, point in X.items():
+        assert abs(np.linalg.det([V[(i + 6) % 8] - V[(i + 2) % 8], point - V[(i + 2) % 8]])) < 1e-9
+    for i, point in E.items():
+        assert abs(np.linalg.det([V[i + 4] - V[i], point - V[i]])) < 1e-9
+
+    blue, teal, amber = MARK[3][0], '#287d75', MARK[4][0]
+    fig, (pappus, desargues) = plt.subplots(1, 2, figsize=(11.8, 5.8))
+
+    def span(ax, a, b, crossing, **kw):
+        """Draw a side and its continuation as far as its marked crossing."""
+        direction = b - a
+        t = np.dot(crossing - a, direction) / np.dot(direction, direction)
+        lo, hi = min(0, t), max(1, t)
+        line(ax, a + lo * direction, a + hi * direction, **kw)
+
+    def label(ax, name, xy, offset, color=INK, size=13):
+        ax.annotate(name, xy, xytext=offset, textcoords='offset points', ha='center', va='center',
+                    fontsize=size, color=color, zorder=12,
+                    bbox=dict(fc='white', ec='none', alpha=0.94, pad=0.25))
+
+    def vertices(ax, accented):
+        ax.fill(*V.T, fc='none', ec=LINE, lw=1.25, zorder=0)
+        centre = V.mean(axis=0)
+        for i, pt in enumerate(V):
+            offset = (pt - centre) / np.linalg.norm(pt - centre) * 11
+            ax.scatter(*pt, s=26, fc='white' if i in accented else INK,
+                       ec=amber if i in accented else 'white', lw=1.4 if i in accented else 0.6, zorder=9)
+            label(ax, str(i), pt, offset, amber if i in accented else INK, 12)
+        ax.set_aspect('equal')
+        ax.axis('off')
+
+    # Pappus: two bases, six cross-joins, and their three collinear crossings.
+    vertices(pappus, {4, 6})
+    for a, b in ((0, 4), (1, 4), (3, 6), (2, 6)):
+        line(pappus, V[a], V[b], color=GREY, lw=1.15, zorder=2)
+    for a, b in ((0, 2), (3, 7)):
+        span(pappus, V[a], V[b], E[3], color=GREY, lw=1.15, zorder=2)
+    line(pappus, V[0], V[3], color=blue, lw=2.2, zorder=3)
+    line(pappus, V[2], V[5], color=teal, lw=2.2, zorder=3)
+    span(pappus, V[4], V[6], E[3], color=amber, lw=2, zorder=4)
+    for i, offset in ((0, (2, -13)), (1, (14, 6)), (2, (-14, 6))):
+        pappus.scatter(*X[i], s=47, color=blue, ec='white', lw=0.8, zorder=10)
+        label(pappus, rf'$X_{i}$', X[i], offset, blue)
+    pappus.scatter(*E[3], s=75, fc='white', ec=amber, lw=2, zorder=10)
+    label(pappus, '$E_3$', E[3], (-10, -12), amber, 15)
+    pappus.set_xlim(-1.52, 1.97)
+    pappus.set_ylim(-1.52, 1.97)
+    pappus.set_title('Pappus', fontsize=15, color=INK, fontfamily='DejaVu Serif', pad=10)
+    pappus.text(0.5, -0.035, r'$X_0,\ X_1,\ X_2\ \Longrightarrow\ E_3$', transform=pappus.transAxes,
+                ha='center', va='top', fontsize=16, color=INK)
+
+    # Desargues: the two triangles are in perspective from vertex 0.
+    vertices(desargues, {1, 7})
+    span(desargues, V[0], V[4], E[0], color=LINE, lw=1.35, ls='--', zorder=1)
+    for end in (3, 5):
+        line(desargues, V[0], V[end], color=LINE, lw=1.35, ls='--', zorder=1)
+    A = (V[4], X[0], X[4])
+    B = (E[0], V[3], V[5])
+    for (i, j), q in zip(((0, 1), (0, 2), (1, 2)), (V[1], V[7], E[2])):
+        for triangle, color in ((A, blue), (B, teal)):
+            span(desargues, triangle[i], triangle[j], q, color=color, lw=0.9, alpha=0.7, ls=':', zorder=2)
+            line(desargues, triangle[i], triangle[j], color=color, lw=1.8, zorder=3)
+    span(desargues, V[1], V[7], E[2], color=amber, lw=2, zorder=5)
+    for i, offset in ((0, (8, 9)), (4, (-7, -13))):
+        desargues.scatter(*X[i], s=50, color=blue, ec='white', lw=0.8, zorder=10)
+        label(desargues, rf'$X_{i}$', X[i], offset, blue)
+    desargues.scatter(*E[0], s=66, fc='white', ec=teal, lw=1.7, zorder=10)
+    label(desargues, '$E_0$', E[0], (16, 1), teal)
+    desargues.scatter(*E[2], s=75, fc='white', ec=amber, lw=2, zorder=10)
+    label(desargues, '$E_2$', E[2], (0, -14), amber, 15)
+    desargues.set_xlim(-2.80, 1.97)
+    desargues.set_ylim(-2.80, 1.97)
+    desargues.set_title('Desargues', fontsize=15, color=INK, fontfamily='DejaVu Serif', pad=10)
+    desargues.text(0.5, -0.035, r'$E_0,\ X_0,\ X_4\ \Longrightarrow\ E_2$', transform=desargues.transAxes,
+                   ha='center', va='top', fontsize=16, color=INK)
+    fig.subplots_adjust(left=0.035, right=0.965, bottom=0.14, top=0.90, wspace=0.12)
+    save(fig, 'closure-geometry')
+
+
+def closure_order(W):
+    """The affine chart in the exceptional orbit, again drawn from the witness for 49."""
+    H = np.c_[W[8, 49], np.ones(8)]
+    frame = np.linalg.inv(H[:3].T)
+    transform = np.diag(1 / (frame @ H[3])) @ frame
+    P = H @ transform.T
+    assert np.allclose(P[:2, 2], 0)
+    V = P[2:, :2] / P[2:, 2:]
+    a, b = V[2]
+    c, d = V[3]
+    af, f = V[4]
+    ch, h = V[5]
+    assert 1 < b < d < f < h and np.isclose(c * b, af) and np.isclose(a * f, af) and np.isclose(c * h, ch)
+    fig, ax = plt.subplots(figsize=(9.8, 5.4))
+    blue, amber = MARK[3][0], MARK[4][0]
+    # Lines through vertices 0 and 1 become horizontal and vertical, respectively.
+    for y, text in ((0, '$0$'), (1, '$1$'), (b, '$b$'), (d, '$d$'), (f, '$f$'), (h, '$h$')):
+        ax.axhline(y, color=LINE, lw=0.75, ls=':' if y not in (0, 1, d) else '-', zorder=0)
+        ax.text(-0.065, y, text, ha='right', va='center', fontsize=13, color=INK,
+                bbox=dict(fc='white', ec='none', pad=0.5), zorder=6)
+    for x, text in ((a, '$a$'), (c, '$c$'), (af, '$af$')):
+        ax.axvline(x, color=LINE, lw=0.75, zorder=0)
+        ax.text(x, -0.12, text, ha='center', va='top', fontsize=13, color=INK,
+                bbox=dict(fc='white', ec='none', pad=0.5), zorder=6)
+    for i, j in ((2, 5), (2, 6), (3, 6), (4, 7), (3, 7)):
+        line(ax, V[i - 2], V[j - 2], color=GREY, lw=1.0, zorder=1)
+    ax.plot(*V.T, color=INK, lw=2.1, zorder=3)
+    # The conclusion X_6 is the concurrence of 04, 16 and 27.
+    ax.axhline(b, color=amber, lw=1.8, zorder=2)
+    ax.axvline(af, color=amber, lw=1.8, zorder=2)
+    line(ax, V[0], V[5], color=amber, lw=1.8, zorder=2)
+    for m, pt in enumerate(V, 2):
+        ax.scatter(*pt, s=35, color=INK, ec='white', lw=0.7, zorder=6)
+        ax.annotate(str(m), pt, xytext=(0, 12), textcoords='offset points', fontsize=12, ha='center', va='center')
+    known = ((0, (a, 1), (6, -14)), (2, (c*b/d, b), (-6, 13)), (4, (a*d, d), (-13, 13)),
+             (5, (af, d), (15, -4)), (7, (c, 1), (0, -14)))
+    for k, pt, offset in known:
+        ax.scatter(*pt, s=42, color=blue, ec='white', lw=0.8, zorder=7)
+        ax.annotate(rf'$X_{k}$', pt, xytext=offset, textcoords='offset points', ha='center', va='center',
+                    fontsize=13, color=blue, bbox=dict(fc='white', ec='none', alpha=0.95, pad=0.2), zorder=8)
+    ax.scatter(af, b, s=73, fc='white', ec=amber, lw=2, zorder=8)
+    ax.annotate('$X_6$', (af, b), xytext=(15, 8), textcoords='offset points', ha='left', va='center',
+                fontsize=14, color=amber, bbox=dict(fc='white', ec='none', alpha=0.95, pad=0.2), zorder=9)
+    ax.text(4.13, b, '$04$', color=amber, fontsize=13, ha='left', va='bottom')
+    ax.text(af, 2.19, '$16$', color=amber, fontsize=13, ha='center', va='bottom')
+    ax.text(3.60, 1.80, '$27$', color=amber, fontsize=13, ha='left', va='top')
+    ax.set_xlim(-0.2, 4.47)
+    ax.set_ylim(-0.25, 2.35)
+    ax.set_aspect('equal')
+    ax.axis('off')
+    ax.set_title(r'$1<b<d<f<h\qquad bc=af$', fontsize=17, color=INK, pad=11)
+    fig.tight_layout(pad=1.1)
+    save(fig, 'closure-order')
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     W = load()
@@ -386,4 +528,6 @@ if __name__ == "__main__":
     fiftyfive(W)
     gallery(W)
     composition(W)
+    closure_geometry(W)
+    closure_order(W)
     sys.exit(0)

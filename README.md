@@ -58,6 +58,14 @@ Here is the surprising property of an octagon: **any five of the eight type-$B$ 
 
 Section 4 of the paper gives a counting proof of the upper bound on triple points, a proof by hand of how five conditions force eight using Pappus, Desargues, and convex order, and the exact rational coordinates and multiple points of the witness for 55. A projective counterexample shows why convexity is essential in the exceptional case.
 
+### Concurrence closure and classical projective geometry
+
+<p align="center">
+<img src="figures/closure-geometry.png" width="820" alt="Pappus's and Desargues's theorems applied to an octagon, deriving the exterior points E3 and E2 from known concurrences.">
+</p>
+
+Introducing exterior auxiliary points reveals the dependencies among the eight interior concurrences. Pappus and Desargues account for four symmetry classes, while the remaining class uses the vertex order forced by convexity. [Section 4.3 of the paper](paper/en/main.pdf) contains proofs by hand and diagrams for all five classes.
+
 ### Nonagons
 
 <p align="center">

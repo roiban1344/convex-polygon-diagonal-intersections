@@ -8,6 +8,15 @@ Here $E_{i+4}=E_i$. Whenever a condition holds, we also use $X_i$ or $E_i$ for t
 
 The $X_i$ are interior points. Any two distinct $X_i$ conditions share at most one diagonal, so their concurrence points cannot coincide: at least five diagonals would then concur, which is impossible in an octagon. The $E_i$ are exterior points or points at infinity, since the short diagonals $(i+1,i+3)$ and $(i+5,i+7)$ do not cross as segments. Two distinct $E_i$ cannot coincide, because their long diagonals intersect in the interior. Thus all the vertices and all the established points $X_i,E_j$ are distinct.
 
+Figure~\ref{fig:closuregeometry} illustrates the first applications of Pappus's and Desargues's theorems below. The polygon is a projective image of the witness for 49 in Appendix~\ref{app:coords}, with the auxiliary points moved to finite positions.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{../../figures/closure-geometry.pdf}
+\caption{Propagation of concurrence. Left: Pappus's theorem (the first row for $P_0$). The cross-joins of the three points on each of the blue and teal base lines give points 4, 6 and $E_3=02\cap37$ on the orange line $46$. Right: Desargues's theorem (the first row for $D_0$). The blue and teal triangles are perspective from vertex 0. The intersections of their corresponding sides, namely 1, 7 and $E_2=26\cap35$, lie on the orange line $17$.}
+\label{fig:closuregeometry}
+\end{figure}
+
 \begin{lemma}\label{lem:closuregeometry}
 For either of the following sets of four concurrence conditions, any three imply the fourth. Indices for $X$ are taken modulo 8 and indices for $E$ modulo 4.
 \begin{align*}
@@ -56,6 +65,13 @@ Thus $X_2=(cb/d,b)$, $X_4=(ad,d)$ and $X_5=(af,d)$. Their incidences with $36,47
 (ch-a)(d-b)&=a(d-1)(h-b),\\
 (ch-1)(d-1)&=(af-1)(h-1).
 \end{align*}
+Figure~\ref{fig:closureorder} illustrates this normalization and the incidences involved.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.94\textwidth]{../../figures/closure-order.pdf}
+\caption{Projective coordinates for the exceptional class. Vertices 0 and 1 are respectively the horizontal and vertical points at infinity. The heights of the finite vertices 2 through 7 strictly increase. The five blue points represent the assumed concurrences. The equality $bc=af$ makes the three orange lines $04,16,27$ concur at $X_6$. The drawing uses the normalized witness for 49.}
+\label{fig:closureorder}
+\end{figure}
 We seek $bc=af$, which makes $04,16,27$ concurrent at $(af,b)$.
 
 Put $L=(d-1)h-d(b-1)$. The three equations are homogeneous in $(a,c,1)$, so the matrix
