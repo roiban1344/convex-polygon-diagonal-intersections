@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws the figures of the README and the paper from data/witnesses.json.  Needs numpy, scipy and matplotlib.
 
-    python3 scripts/figures.py            writes figures/{small,octagon,nonagon,slots,order,fiftyfive,gallery}.{png,pdf}
+    python3 scripts/figures.py            writes figures/{small,octagon,nonagon,slots,order,fiftyfive,gallery,composition}.{png,pdf}
 """
 import json
 import sys
@@ -19,7 +19,7 @@ from scipy.optimize import least_squares
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "figures"
 INK, LINE, GREY, RED = "#24292f", "#c9ced6", "#8b949e", "#cf222e"
-MARK = {3: ("#2a78d6", "^", 70), 4: ("#eb6834", "s", 62)}
+MARK = {3: ("#2a78d6", "o", 70), 4: ("#eb6834", "s", 62)}
 plt.rcParams.update({"font.family": "DejaVu Sans", "mathtext.fontset": "cm", "pdf.fonttype": 42})
 
 
@@ -138,7 +138,7 @@ def frame(ax, I, font, color, weight="bold"):
     ax.set_ylim(-1.08, 1.08)
     ax.set_aspect("equal")
     ax.axis("off")
-    ax.set_title(str(I), fontsize=font, color=color, fontweight=weight, pad=3)
+    ax.set_title(str(I), fontsize=font, color=color, fontweight=weight, fontfamily="DejaVu Serif", pad=3)
 
 
 def legend(fig, x, y, ks, font):
@@ -236,9 +236,9 @@ def slots(W):
     ax = axs[0]
     ax.fill(*X.T, fc="none", ec=INK, lw=1.5)
     for i in range(4):
-        line(ax, X[i], X[i + 4], color=MARK[3][0], lw=1.6)
+        line(ax, X[i], X[i + 4], color=MARK[4][0], lw=1.6)
     for i in range(8):
-        line(ax, X[i], X[(i + 3) % 8], color=MARK[4][0], lw=1)
+        line(ax, X[i], X[(i + 3) % 8], color=MARK[3][0], lw=1)
         p = meet(X, i, (i + 3) % 8, (i + 1) % 8, (i + 4) % 8)
         ax.scatter(*p, s=16, color=INK, zorder=4)
         ax.annotate(f"$X_{i}$", p * 1.3, ha="center", va="center", fontsize=9, bbox=dict(fc="white", ec="none", pad=0.2, alpha=0.9))
@@ -343,6 +343,38 @@ def gallery(W):
     plt.close(fig)
 
 
+def composition(W):
+    """Two polygonal chains joined without creating any mixed multiple points."""
+    sys.path.insert(0, str(ROOT / "verify"))
+    from composition import composed_example
+    X = np.array(composed_example(json.loads((ROOT / "data" / "witnesses.json").read_text())), dtype=float)
+    # The separate witnesses retain their projective incidence structure.
+    fig = plt.figure(figsize=(9, 5.3))
+    for n, I, left, D in ((6, 13, 0.13, 2), (8, 49, 0.65, 21)):
+        ax = fig.add_axes([left, 0.55, 0.22, 0.37])
+        cell(ax, prepare(n, I, W[n, I]), I, size=1.0, font=14)
+        ax.set_title(rf"$D={D}$", fontsize=14, color=INK, pad=3)
+    ax = fig.add_axes([0.06, 0.08, 0.88, 0.40])
+    # Show the inherited diagonals only. Ordinary mixed crossings are omitted.
+    ax.fill(*X.T, fc="none", ec=INK, lw=1.5)
+    for block in (X[:6], X[6:]):
+        n = len(block)
+        for i, j in combinations(range(n), 2):
+            ax.plot(*block[[i, j]].T, color=INK if j-i in (1, n-1) else LINE,
+                    lw=1.2 if j-i in (1, n-1) else 0.7, zorder=2)
+        ax.scatter(*block.T, s=16, color=INK, zorder=5)
+    for x in (0.5, 2.5):
+        ax.annotate("", xy=(x, 0.025), xytext=(x, 0.25),
+                    arrowprops=dict(arrowstyle="->", color=GREY, lw=1.2))
+    ax.text(1.5, -0.66, r"$D=2+21=23\qquad I=\binom{14}{4}-23=978$", color=INK,
+            ha="center", va="top", fontsize=16)
+    ax.set_aspect("equal")
+    ax.set_xlim(-0.10, 3.10)
+    ax.set_ylim(-0.87, 0.26)
+    ax.axis("off")
+    save(fig, "composition")
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     W = load()
@@ -353,4 +385,5 @@ if __name__ == "__main__":
     slots(W)
     fiftyfive(W)
     gallery(W)
+    composition(W)
     sys.exit(0)

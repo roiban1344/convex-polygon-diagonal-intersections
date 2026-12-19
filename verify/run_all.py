@@ -18,6 +18,9 @@ from pathlib import Path
 from certificates import Tree, check_inequality
 from polygon import NumberField, compatible, heaviest_compatible_set, is_convex, multiple_points, poles, saving
 from search import Rules
+from regular_subsets import regular_spectra
+from composition import composed_example
+from finite_field import check_factorizations
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 SPECTRUM = {3: {0}, 4: {1}, 5: {5}, 6: {13, 15}, 7: {29, 31, 33, 35},
@@ -177,6 +180,17 @@ if __name__ == "__main__":
     patterns = witnesses()
     closure_of_eight()
     circle()
+    eight, nine_18, nine_25 = regular_spectra()
+    expected_nine = set(range(101, 123)) | {124, 126}
+    check("C10", eight == {49, 57, 60, 61, 62, 64, 65, 66, 68, 70}, "n = 8: exact regular-subset spectrum up to m = 29")
+    check("C10", nine_18 == nine_25 == expected_nine, "n = 9: exact regular-subset spectra up to m = 18 and 25")
+    W = json.loads((DATA / "witnesses.json").read_text())
+    check("C9", check_factorizations(W), "irreducible modular factors and cycle types for 96 and 97")
+    vertices = composed_example(W)
+    multiple, count = multiple_points(vertices)
+    check("C11", is_convex(vertices) and count == comb(14, 4) - 23
+          and all(max(p) < 6 or min(p) >= 6 for p in multiple),
+          "6 + 8 vertices: exact defect 2 + 21 = 23, with no mixed multiple points")
     controls(patterns)
     cheap_bounds(quick)
     rules(quick)

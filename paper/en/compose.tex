@@ -1,0 +1,42 @@
+\subsection{Combining polygons and adding defects}\label{sec:compose}
+
+Adding a vertex preserves the defect. More generally, separate projective transformations allow us to place two convex polygons next to each other and add their defects. Write
+\[
+\mathcal D(n)=\{\binom n4-I:I\in S(n)\}
+\]
+for the set of attainable defects.
+
+\begin{proposition}\label{prop:compose}
+For $m,n\ge3$, $\mathcal D(m)+\mathcal D(n)\subseteq\mathcal D(m+n)$, where $A+B=\{a+b:a\in A,\ b\in B\}$.
+\end{proposition}
+
+\begin{proof}
+First, every convex polygon can be sent to a strictly convex lower chain whose vertices have increasing $x$-coordinates. Use an affine transformation to put the ends of one edge at $(0,0),(1,0)$ and the other vertices in $y>0$. For sufficiently small $\varepsilon>0$, apply the projective map
+\[
+(x,y)\longmapsto\left(\frac{x-1/2}{y+\varepsilon},\frac{1}{y+\varepsilon}\right).
+\]
+The line $y=-\varepsilon$ sent to infinity misses the polygon, so convexity and interior concurrences are preserved. The ends of the selected edge now have $x$-coordinates $\pm1/(2\varepsilon)$, while all other coordinates stay bounded as $\varepsilon\to0$. The other vertices also lie below $y=1/\varepsilon$. Hence, for small enough $\varepsilon$, the ends of the selected edge are the leftmost and rightmost vertices, and all remaining vertices belong to the strictly convex lower chain.
+
+Apply this construction to the two given polygons $P$ and $Q$. By affine shears adjust the ranges of the edge slopes, and translate $Q$ to the right of $P$ so that the connecting segment has slope strictly between the last slope of $P$ and the first slope of $Q$. The combined chain is strictly convex, and the convex hull of its vertices is an $(m+n)$-gon.
+
+Consider any concurrence condition on three diagonals determined by six vertices from both polygons. At least one polygon contributes at most three of the six endpoints. A small affine transformation of this polygon can move one of those endpoints independently while fixing the other at most two. Move it off the line from the other endpoint of its diagonal to the fixed intersection of the other two diagonals. Thus avoiding this concurrence is an open dense condition in the space of placements preserving convexity. There are finitely many such conditions, so they can all be avoided simultaneously.
+
+The interior multiple points are precisely the multiple points inherited from the two separate polygons. The assertion follows from the additive formula for the defect (Lemma~\ref{lem:defect}).
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{../../figures/composition.pdf}
+\caption{Combining a hexagon and an octagon. Only diagonals within each block are drawn. The total defect is $2+21=23$, giving 978 intersection points of a convex 14-gon.}
+\label{fig:composition}
+\end{figure}
+
+\begin{corollary}\label{cor:linear}
+For $n\ge9$ and $r=\lfloor n/9\rfloor$, $\mathcal D(n)$ contains $0,2$, every integer in $[4,32r-2]$, and $32r$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:nonagon}, $\mathcal D(9)=\{0,2,32\}\cup[4,30]_{\mathbb Z}$. Repeated application of Proposition~\ref{prop:compose} realizes sums of the defects of $r$ nonagons. Inductively this contains $[4,32r-2]_{\mathbb Z}$. Indeed, adding $0$, an integer in $[4,30]$, or $32$ from the next nonagon gives the intervals $[4,32r-2]$, $[8,32r+28]$, and $[36,32r+30]$, whose union covers $[4,32(r+1)-2]$. Taking every summand to be 32 gives $32r$. Proposition~\ref{prop:add} supplies any remaining vertices.
+\end{proof}
+
+Thus the interval below the maximum $\binom n4$ in which every defect except 1 and 3 is known to occur grows linearly with $n$.

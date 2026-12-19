@@ -157,7 +157,21 @@ These examples were found by going through symmetric polygons with integer coord
 
 Choosing $n$ vertices of a regular $m$-gon also gives a convex $n$-gon. For even $m\ge6$ the regular $m$-gon has multiple points~\cite{PR}, so this produces $n$-gons with positive defect.
 
-A numerical check of $m\le29$ gave the 10 values $49,57,60,61,62,64,65,66,68,70$ for octagons. For nonagons, all values from $101$ upward were obtained with $m\le18$, and no value below $101$ was obtained with $m\le25$. Regular polygons alone do not reach the small values.
+\begin{proposition}[computer-assisted]\label{prop:regularsubsets}
+Choosing eight vertices of regular $m$-gons with $8\le m\le29$ gives precisely the ten intersection counts $49,57,60,61,62,64,65,66,68,70$. Choosing nine vertices with $9\le m\le18$ gives precisely $S(9)\cap[101,126]$, and extending the range to $m\le25$ gives no additional values.
+\end{proposition}
+
+\begin{proof}
+Let $z$ be a primitive $m$-th root of unity and represent the vertices on the unit circle by $z^a$. The line through vertices $a,b$ has equation in complex coordinates $w$
+\[
+w+z^{a+b}\overline w=z^a+z^b.
+\]
+Three pairwise crossing chords concur exactly when the determinant of the $3\times3$ matrix with row $(1,z^{a+b},-(z^a+z^b))$ for each chord $ab$ vanishes. Its entries are integer polynomials in $z$, so reduction modulo the $m$-th cyclotomic polynomial decides concurrence exactly.
+
+For a subset of $n\le9$ vertices, let $T$ count concurrent triples of diagonals and $Q$ count concurrent quadruples. Each quadruple point contains four triples, so $T=s_1+4s_2$ and $Q=s_2$. The defect is $2T-3Q$. Enumerate the concurrent triples of the regular $m$-gon by polynomial reduction, then count the triples and quadruples contained in each vertex subset. The program \texttt{verify/regular\_subsets.py} carries out this finite computation using integer arithmetic only.
+\end{proof}
+
+In particular, in the ranges checked, the small nonagon values 94 and 96--100 cannot be obtained by choosing vertices of regular polygons.
 
 \subsection{Coordinates not written with integers}\label{sec:fields}
 

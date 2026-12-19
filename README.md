@@ -28,7 +28,7 @@ Up to pentagons, the number is the same for every convex polygon. Hexagons are t
 
 Let $S(n)$ be the set of all numbers of intersection points of convex $n$-gons.
 
-| $n$ | cheap lower bound | values that occur, $S(n)$ | how many |
+| $n$ | combinatorial lower bound | values that occur, $S(n)$ | how many |
 |---:|---:|---|---:|
 | 3, 4, 5 | 0, 1, 5 | 0 / 1 / 5 | 1 |
 | 6 | 13 | 13, 15 | 2 |
@@ -39,7 +39,8 @@ Let $S(n)$ be the set of all numbers of intersection points of convex $n$-gons.
 1. **For every $n$**, one less and three less than the upper bound $\binom n4$ do not occur. If $n\ge9$, these are the only two gaps from $\binom n4$ down to $\binom n4-30$. The value $\binom n4-32$ also occurs.
 2. **Octagons** have exactly 18 possible values. The list in [OEIS A230503](https://oeis.org/A230503) lacks 55.
 3. **Nonagons** have exactly 30 possible values. The smallest is 94, as suggested in [OEIS A230281](https://oeis.org/A230281).
-4. The cheap lower bound is attained up to octagons. Nonagons are the first case where it is not.
+4. The combinatorial lower bound is attained up to octagons. Nonagons are the first case where it is not.
+5. Defects of two convex polygons can be added by combining them. For $r=\lfloor n/9\rfloor\ge1$, all values down to $\binom n4-(32r-2)$ occur except those with defect 1 or 3.
 
 <p align="center">
 <img src="figures/octagon.png" width="820" alt="Numbers of intersection points for convex octagons: of the 22 values from 49 to 70, only 50, 51, 67 and 69 do not occur">
@@ -63,6 +64,14 @@ Section 4 of the paper gives a counting proof of the upper bound on triple point
 <img src="figures/nonagon.png" width="820" alt="Numbers of intersection points for convex nonagons: 30 of the 43 values from 84 to 126 occur">
 </p>
 
+## Combining polygons
+
+<p align="center">
+<img src="figures/composition.png" width="760" alt="Combining a hexagon and an octagon with defects 2 and 21 gives a convex 14-gon of defect 23 and 978 intersections.">
+</p>
+
+Projective transformations allow two polygons to be placed along a single convex chain while preserving their multiple points and avoiding new ones. Their defects add. The construction in Section 2 therefore extends the interval of guaranteed intersection counts linearly with the number of vertices. The 14-gon in the figure is also checked by exact rational arithmetic.
+
 ## How to prove that a number does not occur
 
 To show that a number occurs, it is enough to give coordinates. The paper lists coordinates for every value. For example, the twelve lattice points on the circle $x^2+y^2=25$ already give all values for hexagons and heptagons, 11 values for octagons and 16 for nonagons.
@@ -74,7 +83,7 @@ To show that a number does not occur, there are two steps.
 
 The octagon bound and the impossibility of 50 and 51 have proofs by hand. For nonagons the table has 758 rows. Section 5 of the paper works through a candidate for 95 which passes the pairwise compatibility test but fails a geometric order condition.
 
-## Checking the results
+## Reproducing the computations and figures
 
 The checker needs only Python 3.10 or later and its standard library. It takes a few minutes.
 
@@ -82,7 +91,9 @@ The checker needs only Python 3.10 or later and its standard library. It takes a
 python3 verify/run_all.py
 ```
 
-It checks all coordinates, the 758 certificates and the search for nonagons. It also checks that the table does not exclude any polygon that exists, and that damaged certificates are rejected.
+It checks all coordinates, the 758 certificates, the search for nonagons, the exact regular-subset spectra, and the modular factorizations. It also checks the rules against known realizations and rejects deliberately damaged certificates. The included coordinates and certificates are the inputs; the numerical searches and linear programming used to discover them do not need to be rerun. The complete discovery pipeline is not included.
+
+For regenerating the appendix tables, figures, and papers, see [reproduction instructions](docs/REPRODUCIBILITY.md).
 
 [CLAIMS.md](CLAIMS.md) lists every claim with its evidence.
 

@@ -28,7 +28,7 @@ We begin with statements valid for every $n$. Recall that $\binom n4$ is an uppe
 \end{enumerate}
 \end{theorem}
 
-So for $n\ge9$ the top part of $S(n)$ looks the same for every $n$. Next we determine $S(n)$ completely for $n=8$ and $n=9$.
+Corollary~\ref{cor:linear} strengthens this by giving an interval whose length grows linearly with $n$. Next we determine $S(n)$ completely for $n=8$ and $n=9$.
 
 \begin{theorem}[computer-assisted]\label{thm:octagon}
 $S(8)=\{49\}\cup\{52,53,\dots,66\}\cup\{68,70\}$. These are 18 values.
@@ -149,7 +149,9 @@ Let $P$ be a convex $n$-gon, $W$ a subset of its vertices, and $P_W$ the convex 
 
 So a combination of concurrences that cannot happen in an $m$-gon cannot happen among any $m$ vertices of an $n$-gon with $n>m$ either. What we learn about small polygons can be used directly for larger ones. Note that removing a vertex can reduce the number of diagonals through a multiple point. For example, a quadruple point becomes a triple point when one of its endpoints is removed.
 
-\subsection{The cheap lower bound}\label{sec:cheap}
+\input{compose.tex}
+
+\subsection{The combinatorial lower bound}\label{sec:cheap}
 
 There is only one line through two distinct points. Hence:
 
@@ -403,7 +405,7 @@ When searching for coordinates, the following is useful. A projective transforma
 
 Putting this together gives the following procedure.
 \begin{enumerate}[label=\textbf{Step \arabic*.},leftmargin=4.2em]
-\item Compute the cheap lower bound $L(n)$. The values to examine are those from $L(n)$ to $\binom n4$; $\binom n4-1$ and $\binom n4-3$ can be dropped.
+\item Compute the combinatorial lower bound $L(n)$. The values to examine are those from $L(n)$ to $\binom n4$; $\binom n4-1$ and $\binom n4-3$ can be dropped.
 \item By Proposition~\ref{prop:add}, every defect of an $(n-1)$-gon also occurs for $n$-gons.
 \item For the remaining values, search for coordinates.
 \item For values without coordinates, show non-existence by a table of rules and a search. All tables up to $(n-1)$-gons may be used. If the search leaves something, search for coordinates or add a new row to the table.

@@ -12,5 +12,6 @@
 | C6 | All rows of the table of rules hold in every convex octagon or nonagon. | Theorem (computer-assisted) | paper, §2.6–2.8, Appendix B; `verify` C6 |
 | C7 | Of the eight triple points of the regular octagon, any five force the other three in every convex octagon. Near the regular octagon the values 53, 55, 56, 58 do not occur. | Theorem (computer-assisted) | paper, §4.2 (five orbit representatives and explicit rule chains); `verify` C7 |
 | C8 | The lattice points of x² + y² = 25 give all values for n = 6, 7, eleven values for n = 8 and sixteen for n = 9. | Theorem (computer-assisted) | paper, §6.1; `verify` C8 |
-| C9 | The coordinates of the nonagons given for 96 and 97 cannot be expressed by radicals. | Theorem | paper, §6.4 |
-| C10 | Values obtained from vertices of regular polygons. | Numerical | paper, §6.3 |
+| C9 | The coordinates of the nonagons given for 96 and 97 cannot be expressed by radicals. | Theorem | paper, §6.4; modular factorizations checked by `verify` C9 |
+| C10 | Exact spectra obtained by choosing vertices of regular m-gons: n = 8 up to m = 29; n = 9 up to m = 18 and 25. | Theorem (computer-assisted) | paper, §6.3; `verify` C10 |
+| C11 | D(m) + D(n) ⊆ D(m+n). For r = floor(n/9) ≥ 1, the attainable defects contain 0, 2, all integers from 4 to 32r − 2, and 32r. | Theorem; the second part uses C4 | paper, §2.3; the explicit 14-gon example is checked by `verify` C11 |
