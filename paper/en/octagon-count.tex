@@ -1,0 +1,33 @@
+\begin{proof}
+Use indices modulo 8. Write $m_i=(i,i+3)$ for diagonals of length 3 and $\ell_j=(j,j+4)$ for those of length 4 (so $\ell_{j+4}=\ell_j$). According to the cyclic distance between the two omitted vertices, the three diagonals determined by a set of six vertices have one of four forms.
+\begin{center}
+\begin{tabular}{clcc}
+\toprule
+Distance & Three diagonals (with cyclic indices) & Count & Weight below\\
+\midrule
+1 & $m_i,m_{i+1},m_{i+2}$ & 8 & $2+2$\\
+2 & $m_i,m_{i+1},\ell_{i+2}$ & 8 & $2+1+1$\\
+3 & $m_i,\ell_{i+1},\ell_{i+2}$ & 8 & $1+1+2$\\
+4 & $\ell_j,\ell_{j+1},\ell_{j+2}$ & 4 & $2+2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, omitting $0,1$ gives $25,36,47$ (type 1); omitting $0,2$ gives $15,36,47$ (type 2); omitting $0,3$ gives $15,26,47$ (type 3); omitting $0,4$ gives $15,26,37$ (type 4). Rotating and reflecting exhausts all 28 candidates.
+
+Give the following weights to unordered \emph{pairs of diagonals}.
+\begin{align*}
+\{m_i,m_{i+1}\}&\colon 2\quad (8\text{ pairs}),\\
+\{m_i,\ell_{i+1}\},\ \{m_i,\ell_{i+2}\}&\colon 1\quad (16\text{ pairs}),\\
+\{\ell_j,\ell_{j+1}\}&\colon 2\quad (4\text{ pairs}).
+\end{align*}
+All other pairs have weight zero. The total weight is $40$. As the table shows, every triple-point candidate uses weight exactly 4. Pairwise compatible candidates cannot share a pair of diagonals. So there are at most 10 candidates.
+
+Suppose 10 are chosen. Every positive-weight pair must then be used exactly once. Focus on type 2, $B_i=(m_i,m_{i+1},\ell_{i+2})$. The pair $\{m_i,\ell_{i+1}\}$ belongs only to $B_{i-1}$ and the type-3 candidate $(m_i,\ell_{i+1},\ell_{i+2})$. The pair $\{m_i,\ell_{i+2}\}$ belongs only to $B_i$ and the same type-3 candidate. Thus choosing $B_i$ excludes that type-3 candidate and forces $B_{i-1}$. Following this relation around the cycle, either all eight $B_i$ are chosen or none are.
+\begin{itemize}
+\item If all eight are chosen, every positive-weight pair involving an $m_i$ has been used. Only type 4 can be added, and at most one such candidate can be chosen since any two share two long diagonals. The total is at most 9.
+\item If none are chosen, the type-3 candidate is needed for every $m_i$. These eight candidates use eight pairs of adjacent long diagonals, but only four such pairs exist.
+\end{itemize}
+Both cases give a contradiction. The eight $B_i$ together with any one type-4 candidate are pairwise compatible, attaining the bound of 9.
+
+If the quadruple point is chosen, types 3 and 4 are incompatible with it, since they share at least two long diagonals. Each candidate of type 1 or 2 uses a pair $\{m_i,m_{i+1}\}$, so at most eight are chosen. Hence the defect is at most $5+2\cdot8=21$. Without a quadruple point it is at most $2\cdot9=18$. The regular octagon has the centre and all eight $B_i$, attaining 21, and $L(8)=70-21=49$.
+\end{proof}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws the figures of the README and the paper from data/witnesses.json.  Needs numpy, scipy and matplotlib.
 
-    python3 scripts/figures.py            writes figures/{small,octagon,nonagon,slots,order}.{png,pdf}
+    python3 scripts/figures.py            writes figures/{small,octagon,nonagon,slots,order,fiftyfive,gallery}.{png,pdf}
 """
 import json
 import sys
@@ -252,6 +252,97 @@ def slots(W):
     save(fig, "slots")
 
 
+def fiftyfive(W):
+    """The rational witness in the paper, and the eight-slot cycle of its triple points."""
+    X = W[8, 55] / 1392300
+    fig, (ax, cycle) = plt.subplots(1, 2, figsize=(9.6, 4.8), gridspec_kw={"width_ratios": [1.15, 1]})
+    ax.fill(*X.T, fc="none", ec=INK, lw=1.7)
+    for i, j in combinations(range(8), 2):
+        if 1 < j - i < 7:
+            length = min(j - i, 8 - j + i)
+            color = LINE if length == 2 else MARK[3][0] if length == 3 else MARK[4][0]
+            ax.plot(*X[[i, j]].T, color=color, lw=0.65 if length == 2 else 1.15, alpha=0.9, zorder=1)
+    centre = X.mean(axis=0)
+    for i, p in enumerate(X):
+        offset = (p - centre) / np.linalg.norm(p - centre) * 11
+        ax.annotate(str(i), p, xytext=offset, textcoords="offset points", ha="center", va="center", fontsize=10)
+        ax.scatter(*p, s=13, color=INK, zorder=4)
+    labels = {"$O$": ((1/5, 4/5), (10, -9)), "$A_0$": ((11/20, 1), (4, 12)),
+              "$B_3$": ((5/58, 53/58), (-21, 8)), "$B_4$": ((0, 3/4), (-18, -12)),
+              "$B_6$": ((3/23, 12/23), (-17, -9)), "$B_7$": ((11/31, 20/31), (14, 6))}
+    for name, (p, offset) in labels.items():
+        color = MARK[4][0] if name == "$O$" else MARK[3][0]
+        marker = "s" if name == "$O$" else "o"
+        ax.scatter(*p, s=55, marker=marker, color=color, ec="white", lw=0.9, zorder=5)
+        ax.annotate(name, p, xytext=offset, textcoords="offset points", ha="center", va="center",
+                    fontsize=12, color=INK, zorder=6,
+                    bbox=dict(fc="white", ec="none", alpha=0.92, pad=0.5))
+    assert len(points(X)) == 55
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.set_xlim(X[:, 0].min() - 0.17, X[:, 0].max() + 0.17)
+    ax.set_ylim(-0.13, X[:, 1].max() + 0.16)
+    ax.set_title(r"$70-5-2\cdot5=55$", fontsize=18, color=INK, pad=12)
+
+    ring = regular(8, 0)
+    for i in range(8):
+        j = (i + 1) % 8
+        line(cycle, ring[i], ring[j], color=LINE, lw=1.3, zorder=1)
+    line(cycle, ring[0], ring[1], color=MARK[3][0], lw=5, solid_capstyle="round", zorder=2)
+    for i, p in enumerate(ring):
+        occupied = i in (3, 4, 6, 7)
+        merged = i in (0, 1)
+        cycle.scatter(*p, s=127, fc=MARK[3][0] if occupied else "white",
+                      ec=MARK[3][0] if occupied or merged else GREY, lw=2, zorder=4)
+        cycle.text(*(p * 1.23), rf"$X_{i}$", fontsize=13, ha="center", va="center", color=INK)
+        if occupied:
+            cycle.text(*(p * 0.73), rf"$B_{i}$", fontsize=12, ha="center", va="center", color=MARK[3][0])
+    cycle.text(*((ring[0] + ring[1]) * 0.37), "$A_0$", fontsize=14, color=MARK[3][0], ha="center", va="center")
+    cycle.scatter(0, 0, s=95, marker="s", color=MARK[4][0], ec="white", lw=1, zorder=4)
+    cycle.text(0, -0.16, "$O$", fontsize=12, ha="center", color=INK)
+    cycle.set_aspect("equal")
+    cycle.axis("off")
+    cycle.set_xlim(-1.42, 1.42)
+    cycle.set_ylim(-1.42, 1.42)
+    fig.tight_layout(pad=1.2)
+    save(fig, "fiftyfive")
+
+
+def gallery(W):
+    """Three exact witnesses presented as a geometric triptych for the project entrance."""
+    background, ink, thin, accent = "#101d2a", "#f7f0e4", "#67808e", "#fac070"
+    fig, axs = plt.subplots(1, 3, figsize=(12.8, 5.0), facecolor=background)
+    for ax, (n, I) in zip(axs, ((8, 49), (8, 55), (9, 94))):
+        X = prepare(n, I, W[n, I])
+        P = points(X)
+        assert len(P) == I
+        s1 = sum(k == 3 for _, k in P)
+        s2 = sum(k == 4 for _, k in P)
+        for i, j in combinations(range(n), 2):
+            is_side = j - i in (1, n - 1)
+            ax.plot(*X[[i, j]].T, color=ink if is_side else thin,
+                    lw=1.6 if is_side else 0.75, alpha=1 if is_side else 0.72, zorder=1)
+        for p, k in P:
+            size, c, marker = {2: (5, thin, "o"), 3: (33, "#8bcbe0", "o"), 4: (65, accent, "s")}[k]
+            ax.scatter(*p, s=size, color=c, marker=marker, ec=background if k > 2 else "none", lw=0.7, zorder=3)
+        ax.scatter(*X.T, color=ink, s=16, zorder=4)
+        ax.set_xlim(-1.14, 1.14)
+        ax.set_ylim(-1.14, 1.14)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.text(0.5, 1.08, rf"$n={n}$", transform=ax.transAxes, ha="center", color="#aec1ca", fontsize=13)
+        ax.text(0.5, -0.08, str(I), transform=ax.transAxes, ha="center", va="top", color=ink,
+                fontsize=44, fontfamily="DejaVu Serif")
+        ax.text(0.5, -0.31, rf"${n*(n-1)*(n-2)*(n-3)//24}-2\cdot{s1}-5\cdot{s2}$",
+                transform=ax.transAxes, ha="center", color="#aec1ca", fontsize=14)
+    fig.subplots_adjust(left=0.035, right=0.965, bottom=0.26, top=0.88, wspace=0.14)
+    for x in (0.344, 0.656):
+        fig.add_artist(Line2D([x, x], [0.10, 0.92], transform=fig.transFigure, color="#334858", lw=0.8))
+    fig.savefig(OUT / "gallery.png", dpi=150, facecolor=background)
+    fig.savefig(OUT / "gallery.pdf", facecolor=background)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     W = load()
@@ -260,4 +351,6 @@ if __name__ == "__main__":
     grid(W, 9, 84, 126, 5, 9, (16, 9.6), (0.01, 0.01, 0.99, 0.965, 0.04, 0.15), 0.82, 13, (0.89, 0.09), "nonagon")
     order()
     slots(W)
+    fiftyfive(W)
+    gallery(W)
     sys.exit(0)

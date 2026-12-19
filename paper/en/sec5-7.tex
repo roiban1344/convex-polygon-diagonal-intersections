@@ -12,7 +12,13 @@ $O_i$ and $O_j$ are compatible exactly when $i$ and $j$ are 3 or 4 apart on the 
 The diagonals through $O_0$ are $15,26,37,48$. Those through $O_1$ are $26,37,48,50$, with three in common. Those through $O_2$ are $37,48,50,61$, with two in common. For $O_3$ they are $48,50,61,72$, with one in common, and for $O_4$ they are $50,61,72,83$, with none in common. The rest follows by symmetry. At most 3 of the 9 boundary points can be chosen with any two at least 3 apart, and 3 such points are equally spaced.
 \end{proof}
 
-Checking pairwise compatible collections of candidate poles shows that the maximum defect is $42$ (computer-assisted). Hence $L(9)=84$. The 30 values in Figure~\ref{fig:nonagon} are realized by the coordinates in Appendix~\ref{app:coords}, and $123$ and $125$ do not occur by Theorem~\ref{thm:general}(1). The values $84,85,\dots,93$ and $95$ remain. By \eqref{eq:I} they can occur only in the following cases.
+The combinatorial maximum defect can be computed by a recurrence. Write $M(C)$ for the maximum weight of a pairwise compatible subset of a candidate set $C$. We have $M(\varnothing)=0$, and for $q\in C$,
+\[
+M(C)=\max\bigl(M(C\setminus\{q\}),\ w(q)+M(C\cap N(q))\bigr).
+\]
+Here $w(q)=\binom{k(q)}2-1$, and $N(q)$ is the set of other candidates compatible with $q$. The first term omits $q$, the second includes it; every possible choice belongs to one of the two cases. Partitioning $C$ into classes of mutually incompatible candidates bounds $M(C)$ by the sum of their maximum weights, allowing branches to be pruned. This is implemented by \texttt{heaviest\_compatible\_set} in \texttt{verify/polygon.py}.
+
+Starting with 84 triple-point candidates and 9 quadruple-point candidates gives $M(C)=42$ (computer-assisted). Hence $L(9)=84$. The 30 values in Figure~\ref{fig:nonagon} are realized by the coordinates in Appendix~\ref{app:coords}, and $123$ and $125$ do not occur by Theorem~\ref{thm:general}(1). The values $84,85,\dots,93$ and $95$ remain. By \eqref{eq:I} they can occur only in the following cases.
 
 \begin{center}
 \begin{tabular}{ccl}
@@ -32,6 +38,14 @@ A convex nonagon with $0,1,2,3$ quadruple points has at most $16,12,11,7$ triple
 \end{theorem}
 
 Theorem~\ref{thm:nonagon} follows from this theorem and the coordinates in the appendix.
+
+\paragraph{An arrangement that appears to give 95}
+To see why compatibility alone cannot exclude 95, choose $O_0$ and the following 13 poles in the omitted-vertex notation of Appendix~\ref{app:rules}:
+\[
+678,467,357,346,267,238,235,178,127,124,057,045,012.
+\]
+They are pairwise compatible, with total weight $5+2\cdot13=31$. If realized, they would give $126-31=95$ intersection points.
+Yet the triple-point poles 678 and 057 alone require $03,14,25$ to concur and $14,26,38$ to concur. Along $14$, comparing $03$ and $38$ places the first point closer to vertex 1; comparing $25$ and $26$ places the second point closer to vertex 1 (Lemma~\ref{lem:order}). This is a contradiction. It is also rule E21 applied to the octagon obtained by removing vertex 7. Collecting such small contradictions allows us to exclude large classes of candidates at once.
 
 \subsection{The table of rules}
 
@@ -67,6 +81,8 @@ Once the table is available, what remains is a problem about finitely many combi
 \item if all premises of an implication have been chosen, choose its conclusion as well; if the conclusion is no longer a candidate, abandon the branch.
 \end{itemize}
 Group the remaining candidates into classes of mutually exclusive candidates; at most one can be chosen from each class. If there are too few classes to reach the target number, abandon the branch as well. Moreover, among cases related by a rotation or reflection preserving the quadruple points, only one is examined.
+
+Here is why the search is exhaustive. Let $H$ be the current choice, $C$ the candidates still available, and $r>0$ the number of additional points needed. If $C_1,\dots,C_{r-1}$ are disjoint classes of mutually exclusive candidates in $C$, at most $r-1$ can be chosen from their union. Any solution must therefore pick a candidate in $C\setminus\bigcup C_i$. Recursing on each such candidate in turn and removing it from $C$ after its branch is examined covers every solution at its first selected candidate. Each removal within a branch follows from compatibility or a proved exclusion or implication, so a choice arising from a convex polygon cannot be lost. See \texttt{Rules.exists} in \texttt{verify/search.py}.
 
 Table~\ref{tab:search} shows the results of the search. In no case does a collection of poles satisfying the conditions remain. By Proposition~\ref{prop:principle}, Theorem~\ref{thm:nonexist} is proved. \qed
 
@@ -149,9 +165,9 @@ For the nonagon values $94,96,97$, no example with integer coordinates is known.
 
 The example for $94$ is due to Letsko: the vertices of the regular octagon together with one more point on its circumcircle. Its coordinates can be written using $\sqrt2$.
 
-The examples for $96$ and $97$ were found by solving the equations of the multiple points numerically. Here we explain how to write their coordinates exactly. There is exactly one projective transformation sending four vertices of the polygon to $(0,0),(1,0),(1,1),(0,1)$. Let $K(P)$ be the set of numbers obtained from the transformed vertex coordinates by the four arithmetic operations. $K(P)$ does not depend on the choice of the four vertices.
+The examples for $96$ and $97$ were found by solving the equations of the multiple points numerically. Here we explain how to write their coordinates exactly. There is exactly one projective transformation sending four vertices of the polygon to $(0,0),(1,0),(1,1),(0,1)$. Let $K(P)$ be the field generated by ratios of homogeneous vertex coordinates after this transformation (at a point at infinity one can still choose a nonzero denominator). Changing the four vertices gives a projective matrix and its inverse obtainable by arithmetic operations from the current homogeneous coordinates. Each field therefore contains the other, so $K(P)$ is independent of the choice.
 
-In the two examples, every number in $K(P)$ is a polynomial with rational coefficients in one root $\alpha$ of the following equations.
+In the two examples, with vertices 0,1,2,3 sent to the stated square, the $x$-coordinate of vertex 4 is $\alpha$, and every coordinate is a polynomial in $\alpha$ with rational coefficients (Appendix~\ref{app:coords}). Thus $K(P)=\mathbb{Q}(\alpha)$, where $\alpha$ is a root of the corresponding equation:
 \begin{center}\small
 \begin{tabular}{cccl}
 \toprule
@@ -171,7 +187,15 @@ In these two examples, $\alpha$ cannot be expressed using the four arithmetic op
 \begin{proof}
 Both polynomials have odd leading coefficients and are irreducible modulo 2. Hence they are irreducible over the rationals, and their Galois group $G$ acts transitively on the roots. By Dedekind's theorem, for a prime $p$ dividing neither the discriminant nor the leading coefficient, the degrees of the factors modulo $p$ are the cycle lengths of some element of $G$.
 
-The polynomial for 96 factors as $(4,1)$ modulo $p=3$ and as $(3,2)$ modulo $p=11$. The polynomial for 97 factors as $(5,1)$ modulo $p=13$ and as $(3,2,1)$ modulo $p=47$.
+Write the two polynomials as $f_{96},f_{97}$. Modulo 2 they reduce to $x^5+x^4+x^3+x^2+1$ and $x^6+x^3+1$. It suffices to test the monic irreducible polynomials of degree at most 3. The remainders are given here, and none vanishes.
+\begin{center}
+\small\input{../mod2-table.tex}
+\end{center}
+For the other primes, the full factorizations (including the leading coefficient) are as follows.
+\begin{center}
+\small\input{../mod-factor-table.tex}
+\end{center}
+Irreducibility of each factor $g$ can be checked by setting $d=\deg g$ and verifying $x^{p^d}\equiv x\pmod g$, and $\gcd(g,x^{p^{d/q}}-x)=1$ for each prime $q$ dividing $d$. Starting from $x$, take the remainder after raising to the $p$-th power at each step, keeping all degrees below $d$. Every factor in the table passes these checks, and the factors are distinct. Thus the required cycle types are $(4,1)$ and $(3,2)$ for 96, and $(5,1)$ and $(3,2,1)$ for 97.
 
 Let $d$ be the degree. In both cases $G$ contains a $(d-1)$-cycle. Since $G$ is transitive, it is doubly transitive. The cube of an element of type $(3,2,\dots)$ is a transposition. A doubly transitive group containing a transposition is the full symmetric group $S_d$. Since $S_5$ and $S_6$ are not solvable, $\alpha$ cannot be expressed by radicals.
 \end{proof}

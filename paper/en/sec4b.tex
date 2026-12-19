@@ -200,3 +200,31 @@ Let $a$ and $b$ be the numbers of points of type $A$ and type $B$. By Lemma~\ref
 By Proposition~\ref{prop:B5}, $b\le4$ or $b=8$, and $b=8$ forces $a=0$. So if $a\ge1$ then $a+b\le a+\min(4,8-2a)\le6$, and
 if $a=0$ then $b\in\{0,\dots,4,8\}$.
 \end{proof}
+
+\subsection{Making 55 intersection points}\label{sec:fiftyfive}
+
+The value 55 is the new addition to the octagon classification. Divide the coordinates in Appendix~\ref{app:coords} by $1392300$ to obtain these eight vertices:
+\[
+\begin{gathered}
+(0,0),\ (1,0),\ (1,1),\ (803/975,292/195),\\
+(5/14,10/7),\ (0,1),\ (-3/17,12/17),\ (-2/9,59/180).
+\end{gathered}
+\]
+The intended arrangement is a quadruple point $O$ together with $A_0$ and $B_3,B_4,B_6,B_7$ (Figure~\ref{fig:fiftyfive}). We can check this structure explicitly.
+
+For each $i=0,\ldots,5$, the minimum of $[ijk]$ over $i<j<k$ is, respectively,
+\[
+101/1020,\quad172/975,\quad1111/4550,\quad512/3315,\quad1/34,\quad163/3060.
+\]
+All are positive, proving convexity. Each row of the following table can be checked by substituting the point into the equations of its diagonals. For example, at $A_0$ the three lines $25$, $14$ and $03$ have equations $y=1$, $y=\tfrac{20}{9}(1-x)$ and $y=\tfrac{20}{11}x$, and meet at $(11/20,1)$.
+\begin{center}
+\input{../fiftyfive-table.tex}
+\end{center}
+The point $A_0$ uses $X_0,X_1$, while the four $B_i$ use $X_3,X_4,X_6,X_7$. The two remaining positions $X_2,X_5$ are not adjacent, leaving no room for another $A_i$. In fact $X_2=(8/41,1)$ is off $04$ (the line $y=4x$), and $X_5=(0,3/5)$ is off $37$ (whose intersection with $x=0$ has ordinate $219/380$). Thus no further $B_i$ occur either.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{../../figures/fiftyfive.pdf}
+\caption{The witness for 55 intersection points. Left: its arrangement. Right: the intersections $X_i$ of length-3 diagonals in cyclic order. $A_0$ merges two neighbouring positions, while the four $B_i$ concur with long diagonals. The two unused positions $X_2,X_5$ are not neighbours.}
+\label{fig:fiftyfive}
+\end{figure}
+By Lemma~\ref{lem:slots} these are all multiple points. The defect is $5+2\cdot5=15$, and $I=70-15=55$.

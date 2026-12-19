@@ -4,13 +4,11 @@
 
 The pole of a quadruple point of an octagon is the set of all 8 vertices, so there is at most one quadruple point. A candidate pole for a triple point is determined by the two vertices it omits, so there are $\binom82=28$ of them.
 
-\begin{lemma}[computer-assisted]\label{lem:clique}
+\begin{lemma}\label{lem:clique}
 At most 9 candidate poles for triple points can be chosen pairwise compatible. Moreover, $L(8)=49$.
 \end{lemma}
 
-\begin{proof}
-Check all pairwise compatible collections of the 28 candidates and the one candidate for a quadruple point. With triple points only, the maximum is 9. Including the quadruple point, the maximum defect is $21$, attained by one quadruple point and 8 triple points. Hence $L(8)=70-21=49$.
-\end{proof}
+\input{octagon-count.tex}
 
 Of the values from $49$ to $70$, $67$ and $69$ do not occur by Theorem~\ref{thm:general}(1). Of the rest, only $50$ and $51$ lack coordinates. By \eqref{eq:I}, they correspond to the following cases.
 \begin{itemize}
@@ -31,7 +29,7 @@ By the above and Proposition~\ref{prop:71}, the values $50,51,67,69$ do not occu
 
 The table of rules for octagons is given in Appendix~\ref{app:rules}. It has $\numE$ rows: $\numEf$ exclusions and $\numEi$ implications.
 
-There are 16 candidate poles for triple points that are compatible with the pole of the quadruple point. There are 16 ways to choose 7 of them pairwise compatible, and each of these 16 choices violates the table. So there are never exactly 7 triple points. Eight is the maximum number of pairwise compatible candidates. This proves Proposition~\ref{prop:71}.
+With a quadruple point only types 1 and 2 ($A_i$ and $B_i$) in the proof of Lemma~\ref{lem:clique} can occur. Each $A_i$ uses two adjacent pairs $\{m_i,m_{i+1}\}$ and $\{m_{i+1},m_{i+2}\}$, while each $B_i$ uses one. If there are $a$ points of type $A$ and $b$ of type $B$, then $2a+b\le8$. If $a+b=7$, we must have $a\le1$ and therefore $b\ge6$. But the following theorem says that five $B_i$ force all eight. This contradicts $a+b=7$ and proves Proposition~\ref{prop:71}.
 
 This proof is a small model of the method used for nonagons in \S\ref{sec:nine}.
 
@@ -42,7 +40,12 @@ Let $X_k$ ($k=0,\dots,7$) be the triple points of Example~\ref{ex:eight}. If fiv
 \end{theorem}
 
 \begin{proof}
-There are 56 ways to choose five of the eight. In each case the implications of the table give the remaining three.
+The 56 choices of five of the eight indices fall into the following five classes under rotations and reflections. Here $J$ is the set of indices of the initially assumed $X_k$. The classes are distinct and their sizes sum to $8+16+16+8+8=56$, exhausting all choices.
+\begin{center}
+\small\input{../closure-table.tex}
+\end{center}
+The last three columns give, in order, the index $k$ of the new $X_k$, the rule number from Appendix~\ref{app:rules}, and the rotation $v\mapsto v+r\pmod8$ of the vertex labels.
+For example, in the first row, E34 in omitted-vertex notation is $57,46,35,24,13\Rightarrow17$. Rotating by 4 gives the premises $X_0,\dots,X_4$ and conclusion $X_6$. E32 rotated by 4 then gives $X_5$, and E31 rotated by 3 gives $X_7$. Applying the indicated three steps in each row proves the assertion. The certificates of the rules can be located by the same IDs in the data.
 \end{proof}
 
 Counting equations alone, the eight conditions look unrelated. In fact five of them determine the other three. Such hidden relations cause unexpected gaps in the numbers of multiple points; that 8 triple points are possible but 7 are not is one example.

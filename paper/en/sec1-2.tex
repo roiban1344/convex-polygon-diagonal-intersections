@@ -30,11 +30,11 @@ We begin with statements valid for every $n$. Recall that $\binom n4$ is an uppe
 
 So for $n\ge9$ the top part of $S(n)$ looks the same for every $n$. Next we determine $S(n)$ completely for $n=8$ and $n=9$.
 
-\begin{theorem}\label{thm:octagon}
+\begin{theorem}[computer-assisted]\label{thm:octagon}
 $S(8)=\{49\}\cup\{52,53,\dots,66\}\cup\{68,70\}$. These are 18 values.
 \end{theorem}
 
-\begin{theorem}\label{thm:nonagon}
+\begin{theorem}[computer-assisted]\label{thm:nonagon}
 $S(9)=\{94\}\cup\{96,97,\dots,122\}\cup\{124,126\}$. These are 30 values.
 \end{theorem}
 
@@ -56,7 +56,7 @@ Figures~\ref{fig:octagon} and~\ref{fig:nonagon} show polygons realizing each val
 
 There is only one line through two given points. This fact alone gives a lower bound on the number of intersection points, which we denote by $L(n)$ (defined in \S\ref{sec:cheap}). Computing $L(n)$ does not involve the shape of the polygon at all; it is a check of finitely many combinations.
 
-\begin{theorem}\label{thm:cheap}
+\begin{theorem}[computer-assisted]\label{thm:cheap}
 For $6\le n\le 9$, the values of $L(n)$ and of the minimum of $S(n)$ are as follows.
 \begin{center}
 \begin{tabular}{lrrrr}
@@ -161,7 +161,7 @@ A set of $2k$ vertices with $k\ge3$ is called a \emph{candidate pole}. Two candi
 
 Let $D_{\max}$ be the maximum of the total contribution $\sum(\binom k2-1)$ over all collections of pairwise compatible candidate poles, and put $L(n)=\binom n4-D_{\max}$. Then every convex $n$-gon has at least $L(n)$ intersection points. Finding $D_{\max}$ is a finite check over candidate poles and does not involve the shape of the polygon.
 
-For $n=6$ there is only one candidate, so $L(6)=15-2=13$. We find $L(7)=29$ by hand in \S\ref{sec:small}. The values $L(8)=49$ and $L(9)=84$ were computed by computer.
+For $n=6$ there is only one candidate, so $L(6)=15-2=13$. We find $L(7)=29$ by hand in \S\ref{sec:small}. We prove $L(8)=49$ by hand in \S\ref{sec:eight}. The value $L(9)=84$ is computed by computer.
 
 \subsection{Order along a diagonal}\label{sec:order}
 
@@ -365,12 +365,37 @@ Then
 \[
 [013][024][456]+[045][046][123]=0 .
 \]
+To see where this identity comes from, follow the construction in rule E11. Let $p_0,p_1,p_2$ be the three standard basis vectors, $p_3=(1,1,1)$, and $p_4=(a,b,1)$. Concurrence of $03,14,25$ gives $p_5=(au,u,u+1)$. Write $(ij\cap kl)=(p_i\times p_j)\times(p_k\times p_l)$ for the homogeneous intersection vector.
+
+The concurrences of $03,15,27$ and $04,15,37$ determine $p_7$. Put $U=04\cap27$, $V=05\cap37$, and $W=05\cap47$. Then $p_6$ is the intersection of $1U$ and $2W$. Taking the successive cross products gives
+\begin{align*}
+h&=au-b(u+1),\\
+K&=au+(b-1)^2u(u+1)^2-b(u+1),\\
+p_7&=(-auh,-(u+1)h,(u+1)(abu-2au+u+1)),\\
+p_6&=ah\,(abuK,abu^3(b-1)^2(u+1),(u+1)K).
+\end{align*}
+The remaining condition is collinearity of $1,U,V$, namely $\det(p_1,U,V)=0$. Factoring its left-hand side gives $-(u+1)(au-u-1)hF$, where
+\[
+F=au\bigl((b^2-b)(u+1)+1\bigr)-b(u+1)^2+u(u+1).
+\]
+The first three factors divide $[015]$, $[037]$, and $[016]$, respectively, so they are nonzero. Hence $F=0$. Substitution of the displayed coordinates into the sum of the two products gives
+\[
+-ab h\,(bu-u-1)\bigl(-au+b(u+1)^2-u(u+1)\bigr)F,
+\]
+which vanishes because $F=0$, establishing the identity.
+
 In both products, vertices $0$ and $4$ appear twice and $1,2,3,5,6$ once. So in a convex polygon this sum is not $0$.
 \end{example}
 
 \subsection{Showing existence}\label{sec:exist}
 
 That a polygon with a given number of intersection points exists is shown by listing its vertex coordinates. If the coordinates are rational, or algebraic numbers as in \S\ref{sec:coord}, the intersection points can be computed exactly and coincidences decided exactly.
+
+Explicitly, for each $a<b<c<d$ set $u=v_c-v_a$ and $w=v_d-v_b$, and compute
+\[
+X_{abcd}=v_a+\frac{\det(v_b-v_a,w)}{\det(u,w)}u .
+\]
+Convexity ensures that the two diagonals cross in the interior and the denominator is nonzero. Group all equal coordinate pairs; the number of groups is the intersection count. This compares exactly $\binom n4$ pairs of rational numbers (or elements of a number field) and applies to every witness. In \S\ref{sec:fiftyfive} we examine the coordinates for 55 in detail and recover the arrangement of multiple points.
 
 When searching for coordinates, the following is useful. A projective transformation that sends a line missing the polygon to infinity maps a convex polygon to a convex polygon and preserves concurrence of lines. So it preserves the number of intersection points, and we may change the polygon into one that is easier to look at or has simpler coordinates.
 

@@ -5,12 +5,16 @@
 **Paper** · [English PDF](paper/en/main.pdf) · [日本語 PDF](paper/ja/main.pdf)
 
 <p align="center">
-<img src="figures/octagon.png" width="820" alt="Numbers of intersection points for convex octagons: of the 22 values from 49 to 70, only 50, 51, 67 and 69 do not occur">
+<img src="figures/gallery.png" width="860" alt="Octagons and a nonagon with 49, 55 and 94 intersections. Cyan circles mark triple points and amber squares mark quadruple points.">
 </p>
 
-Draw all diagonals of a convex polygon. How many intersection points are there inside?
+The same number of vertices, the same number of diagonals. Change the shape and the number of intersections changes. Yet some numbers never appear, however the polygon is drawn.
 
-For an octagon there are at most $\binom84=70$. The number drops when three or more diagonals pass through one point. The figure shows every number that occurs for octagons. The first one, 49, is a lower bound that follows from a single fact: two lines meet at most once. Of the 22 values from 49 up to the upper bound 70, **only 50, 51, 67 and 69 do not occur**.
+An octagon has at most $\binom84=70$ intersections. A regular octagon has 49. The value 55 was overlooked for years. The value 51 is impossible. With nine vertices, the ways in which intersections can merge become even more intricate.
+
+In the drawings, a triple point (cyan circle) removes two intersections from the maximum, and a quadruple point (amber square) removes five. What restrictions on the possible numbers emerge from these simple rules?
+
+[Print-quality figure (PDF)](figures/gallery.pdf)
 
 ## From triangles to heptagons
 
@@ -32,10 +36,28 @@ Let $S(n)$ be the set of all numbers of intersection points of convex $n$-gons.
 | **8** | 49 | 49, 52–66, 68, 70 | **18** |
 | **9** | 84 | 94, 96–122, 124, 126 | **30** |
 
-1. **For every $n$**, one less and three less than the upper bound $\binom n4$ do not occur. If $n\ge9$, these are the only two gaps from $\binom n4$ down to $\binom n4-30$.
+1. **For every $n$**, one less and three less than the upper bound $\binom n4$ do not occur. If $n\ge9$, these are the only two gaps from $\binom n4$ down to $\binom n4-30$. The value $\binom n4-32$ also occurs.
 2. **Octagons** have exactly 18 possible values. The list in [OEIS A230503](https://oeis.org/A230503) lacks 55.
 3. **Nonagons** have exactly 30 possible values. The smallest is 94, as suggested in [OEIS A230281](https://oeis.org/A230281).
 4. The cheap lower bound is attained up to octagons. Nonagons are the first case where it is not.
+
+<p align="center">
+<img src="figures/octagon.png" width="820" alt="Numbers of intersection points for convex octagons: of the 22 values from 49 to 70, only 50, 51, 67 and 69 do not occur">
+</p>
+
+### Why 55 occurs and 51 does not
+
+<p align="center">
+<img src="figures/fiftyfive.png" width="760" alt="The octagon with 55 intersections, its quadruple point O and five triple points. The cycle on the right has A0 joining two neighbouring slots, and B3, B4, B6 and B7 occupying one slot each.">
+</p>
+
+The five triple points and the centre of this octagon can be represented by the cycle on the right. A point of type $A$ merges two neighbouring positions, while a point of type $B$ occurs when a long diagonal passes through one position.
+
+Here is the surprising property of an octagon: **any five of the eight type-$B$ concurrence conditions force the other three**. With a quadruple point, this rule and the constraints of the cycle exclude exactly seven triple points, so $70-5-2\cdot7=51$ is impossible. The arrangement above realizes $70-5-2\cdot5=55$.
+
+Section 4 of the paper gives a counting proof of the upper bound on triple points, a table showing how five conditions force eight, and the exact rational coordinates and multiple points of the witness for 55.
+
+### Nonagons
 
 <p align="center">
 <img src="figures/nonagon.png" width="820" alt="Numbers of intersection points for convex nonagons: 30 of the 43 values from 84 to 126 occur">
@@ -50,7 +72,7 @@ To show that a number does not occur, there are two steps.
 1. Build a **table of rules** of the form "these multiple points cannot all occur". Each row has a **certificate**, a short calculation that proves this row.
 2. **Search** exhaustively for a set of multiple points that violates no row. If no such set gives the number in question, the number does not occur.
 
-For octagons the paper also has a proof that uses almost no computation. For nonagons the table has 758 rows.
+The octagon bound and the impossibility of 50 and 51 have proofs by hand. For nonagons the table has 758 rows. Section 5 of the paper works through a candidate for 95 which passes the pairwise compatibility test but fails a geometric order condition.
 
 ## Checking the results
 
@@ -70,12 +92,13 @@ It checks all coordinates, the 758 certificates and the search for nonagons. It 
 | `verify/` | the checker |
 | `data/witnesses.json` | coordinates of a polygon for each value |
 | `data/rules.jsonl` | the table of rules with certificates |
+| `figures/` | figures (PNG and PDF) |
 | `scripts/` | figures and typesetting |
 | `tools/public_lint.py` | checks of the repository itself |
 | `docs/HISTORY.ja.md` | how the work developed (Japanese) |
 
 ## Credits and license
 
-The work was directed by roiban1344. Computations, proofs and drafts were developed with Claude (Anthropic).
+The work was directed by roiban1344. Computations, proofs and drafts were developed with Claude (Anthropic) and Codex (OpenAI).
 
 Code: [MIT License](LICENSE). Text, figures and data: [CC BY 4.0](LICENSE-CC-BY-4.0).
