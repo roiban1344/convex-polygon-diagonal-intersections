@@ -72,6 +72,12 @@ Introducing exterior auxiliary points reveals the dependencies among the eight i
 <img src="figures/nonagon.png" width="820" alt="Numbers of intersection points for convex nonagons: 30 of the 43 values from 84 to 126 occur">
 </p>
 
+<p align="center">
+<img src="figures/ninetysix.png" width="760" alt="Two convex nonagons with 96 intersection points. Left: 10 triple and 2 quadruple points. Right: inscribed in a circle, with 15 triple points.">
+</p>
+
+Polygons with the same number of intersection points need not have the same kinds of multiple points. Both nonagons above have 96. The coordinates of the left one are written with a root of a quintic equation and cannot be expressed by radicals. The right one is mirror-symmetric and inscribed in a circle, and its coordinates need only rational numbers and $\sqrt5$. Section 6.5 of the paper lists its 15 triple points in a form that can be checked by hand.
+
 ## Combining polygons
 
 <p align="center">

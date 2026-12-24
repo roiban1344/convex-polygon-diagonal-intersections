@@ -15,3 +15,4 @@
 | C9 | The coordinates of the nonagons given for 96 and 97 cannot be expressed by radicals. | Theorem | paper, §6.4; modular factorizations checked by `verify` C9 |
 | C10 | Exact spectra obtained by choosing vertices of regular m-gons: n = 8 up to m = 29; n = 9 up to m = 18 and 25. | Theorem (computer-assisted) | paper, §6.3; `verify` C10 |
 | C11 | D(m) + D(n) ⊆ D(m+n). For r = floor(n/9) ≥ 1, the attainable defects contain 0, 2, all integers from 4 to 32r − 2, and 32r. | Theorem; the second part uses C4 | paper, §2.3; the explicit 14-gon example is checked by `verify` C11 |
+| C12 | There is a convex nonagon inscribed in a circle, with coordinates in Q(√5), that has 96 intersection points: 15 triple points and no other multiple points. | Theorem (computer-assisted) | paper, §6.5 (the 15 triple points can be checked by hand); `verify` C12 |

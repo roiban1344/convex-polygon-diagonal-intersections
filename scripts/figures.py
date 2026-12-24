@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws the figures of the README and the paper from data/witnesses.json.  Needs numpy, scipy and matplotlib.
 
-    python3 scripts/figures.py            writes figures/{small,octagon,nonagon,slots,order,fiftyfive,gallery,composition,closure-geometry,closure-order}.{png,pdf}
+    python3 scripts/figures.py            writes figures/{small,octagon,nonagon,slots,order,fiftyfive,gallery,composition,ninetysix,closure-geometry,closure-order}.{png,pdf}
 """
 import json
 import sys
@@ -375,6 +375,22 @@ def composition(W):
     save(fig, "composition")
 
 
+def ninetysix(W):
+    """Two nonagons with 96 intersection points: the witness of the appendix, and one inscribed in a circle."""
+    sys.path.insert(0, str(ROOT / "verify"))
+    from parabola import PARAMETERS
+    x = np.array([a + b * 5 ** 0.5 for a, b in PARAMETERS])
+    Y = np.c_[4 * x, 4 - x * x] / (4 + x * x)[:, None]  # the map of the paper, with the mirror axis vertical
+    fig, axs = plt.subplots(1, 2, figsize=(9.6, 4.9))
+    for ax, X, title in zip(axs, (prepare(9, 96, W[9, 96]), Y),
+                            (r"$126-2\cdot10-5\cdot2=96$", r"$126-2\cdot15=96$")):
+        cell(ax, X, 96, size=1.15)
+        ax.set_title(title, fontsize=16, color=INK, pad=6)
+    axs[1].add_patch(plt.Circle((0, 0), 1, fc="none", ec=GREY, lw=0.9, ls="--", zorder=0))
+    fig.subplots_adjust(0.01, 0.01, 0.99, 0.92, 0.06)
+    save(fig, "ninetysix")
+
+
 def closure_geometry(W):
     """First rows of the Pappus and Desargues tables, using the witness for 49."""
     # The projective map sends E_0, E_2 and E_3 to finite exterior points.
@@ -528,6 +544,7 @@ if __name__ == "__main__":
     fiftyfive(W)
     gallery(W)
     composition(W)
+    ninetysix(W)
     closure_geometry(W)
     closure_order(W)
     sys.exit(0)
