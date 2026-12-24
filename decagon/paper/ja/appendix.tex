@@ -1,0 +1,46 @@
+\section{両立する多重点の集まり}\label{app:cheap}
+
+命題~\ref{prop:cheap} の証明で使う、どの 2 つも両立し、欠損の合計が 84 である 31 個の端点集合は次のとおりである。この集まりを実現する凸 10 角形は存在しない（定理~\ref{thm:upper}）。
+
+\begin{center}
+\small
+\begin{tabular}{lp{0.78\textwidth}}
+\toprule
+三重点（25 個） & 012347, 012358, 012369, 012468, 012479, 012589, 013689, 014789, 023457, 023468, 024568, 024678, 024689, 025789, 034567, 035678, 036789, 123458, 123469, 134568, 145678, 146789, 234569, 245679, 256789\\
+四重点（5 個） & 01234579, 01235789, 01356789, 12345679, 13456789\\
+五重点（1 個） & 0123456789\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{データと検証方法}\label{app:data}\label{app:coords}
+
+リポジトリの \texttt{decagon} ディレクトリに、次のデータとプログラムを置く。
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.58\textwidth}@{}}
+\toprule
+ファイル & 内容\\
+\midrule
+\texttt{data/witnesses.json} & 交点が 153 個から 180 個までの凸 10 角形の座標\\
+\texttt{data/rules-*.jsonl.xz}, \texttt{data/rules-equations.jsonl} & 表~\ref{tab:rules} の規則（前の論文の表を除く）\\
+\texttt{data/rules-nonagon94.jsonl} & 定理~\ref{thm:nested} の証明に使う規則 139 個と証明データ\\
+\texttt{data/rules-five.jsonl.xz}, \texttt{data/rules-five-equations.jsonl} & 定理~\ref{thm:five} の証明に加える規則\\
+\texttt{data/five-solution.json} & 定理~\ref{thm:five} の証明で最後に残る族についての、方程式の場合分け\\
+\midrule
+\texttt{verify/witnesses.py} & 命題~\ref{prop:exist}、定理~\ref{thm:154}、表~\ref{tab:sub}\\
+\texttt{verify/pairwise\_bound.py} & 命題~\ref{prop:cheap}\\
+\texttt{verify/geometric154.py} & 命題~\ref{prop:model}\\
+\texttt{verify/nonagon94.py} & 定理~\ref{thm:nested}\\
+\texttt{verify/five.py} & 命題~\ref{prop:family}、定理~\ref{thm:five} の一意性\\
+\texttt{verify/rules.py} & 規則の証明データの検算\\
+\texttt{verify/search.rs} & \S\ref{sec:check} と定理~\ref{thm:five} の探索\\
+\texttt{scripts/certify.py} & 不等式による規則の証明データの作成\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\texttt{python3 decagon/verify/run\_all.py} を実行すると、規則の表のうち不等式によるものの検算と、\S\ref{sec:check} の探索（定理~\ref{thm:five} の探索を含む）を除く、すべての検証が行われる。必要なのは Python の標準ライブラリだけである。
+
+不等式による規則の証明データは、展開すると約 400~MB になるので、リポジトリには置かない。\texttt{scripts/certify.py} が、規則の表から証明データを作り直す。証明データを見つけるには線形計画法を使うが、得られたデータの検証は整数の計算だけで行う。手順は \texttt{decagon/README.ja.md} に記す。
