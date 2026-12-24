@@ -19,6 +19,7 @@ The numbers of intersection points that occur for the diagonals of a convex deca
 | D5 | The convex nonagon with 94 points is unique up to projective maps and relabelling. | Theorem (computer-assisted) | paper, §5.1; `verify/nonagon94.py` |
 | D6 | A convex decagon that becomes a nonagon with 94 points when a vertex is removed has at least 155 points. | Theorem (computer-assisted) | paper, §5.2; `verify/nonagon94.py` |
 | D7 | The convex decagon in which 5 diagonals meet in one point and which has at most 154 points is unique up to projective maps and relabelling. It has 153 points. | Theorem (computer-assisted) | paper, §5.4; `verify/five.py`, `verify/rules.py`, `verify/search.rs` |
+| D8 | After a projective map, the decagon with 154 points and the decagon with 153 points of D7 share nine vertices. | Theorem (computer-assisted) | paper, §5.5; `verify/common_nonagon.py` |
 
 ## Checks that take a few minutes
 
@@ -28,7 +29,7 @@ They need only Python 3.10 or later and its standard library. Run from the root 
 python3 decagon/verify/run_all.py
 ```
 
-This checks D2–D6 and the rules that are proved by polynomial equations. D1 and D7 also need the following two long computations.
+This checks D2–D6, D8 and the rules that are proved by polynomial equations. D1 and D7 also need the following two long computations.
 
 ## Long computations
 

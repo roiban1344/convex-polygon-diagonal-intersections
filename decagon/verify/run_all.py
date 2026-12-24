@@ -8,6 +8,7 @@ import hashlib
 import time
 from pathlib import Path
 
+import common_nonagon
 import five
 import geometric154
 import nonagon94
@@ -28,7 +29,7 @@ def hashes():
 if __name__ == "__main__":
     for title, f in (("Data", hashes), ("Values that occur", witnesses.main), ("Pairwise compatibility", pairwise_bound.main),
                      ("The decagon with 154 points", geometric154.main), ("Nonagons with 94 points", nonagon94.main),
-                     ("A point on 5 diagonals", five.main),
+                     ("A point on 5 diagonals", five.main), ("The common nonagon", common_nonagon.main),
                      ("Rules proved by equations", rules.main)):
         t = time.time()
         print(title, flush=True)
