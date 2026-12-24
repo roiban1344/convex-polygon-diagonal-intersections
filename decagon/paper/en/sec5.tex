@@ -1,0 +1,146 @@
+\section{Phenomena that first occur for decagons}\label{sec:nested}
+
+\subsection{The nonagon with the fewest points is unique}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nested}(1)]
+A convex nonagon with 94 intersection points has defect $126-94=32$. From $32=2s_1+5s_2$ and $s_2\le3$ we get $(s_1,s_2)=(16,0)$ or $(11,2)$. Two quadruple points of a nonagon are compatible if and only if the two vertices outside their poles are 3 or 4 steps apart along the boundary~\cite{I}.
+
+We add 139 new rules (131 from inequalities and 8 from equations) to the table of the previous paper. A search then shows that, up to rotation and reflection, only the following family satisfies these conditions and violates no rule:
+\begin{equation}\label{eq:S}
+\begin{gathered}
+01234567,\ 01234678,\ 012346,\ 012357,\ 012478,\ 013567,\ 014678,\\
+023456,\ 024567,\ 025678,\ 123457,\ 134567,\ 145678.
+\end{gathered}
+\end{equation}
+The certificates of the 139 rules and the search can be checked in about 30 seconds by a program that uses only the standard library of Python.
+
+Next we find the convex nonagons that satisfy the conditions \eqref{eq:S}. Let $p_i$ be homogeneous coordinates of the vertex $i$. After a projective map we may assume
+\[
+p_0=(1,0,0),\quad p_1=(0,1,0),\quad p_2=(0,0,1),\quad p_4=(1,1,1),\quad p_8=(x,y,1).
+\]
+The third coordinate of $p_8$ is not $0$, because the vertices $0,1,8$ are not collinear. The diagonals $04,17,28$ are concurrent, so the vertex 7 lies on the line that joins the vertex 1 to the common point of $04$ and $28$. Hence $p_7=(-xz,\,1-yz,\,-yz)$ for some number $z$. The remaining vertices are intersections of two lines: the vertex 6 is determined by the concurrences of $06,17,48$ and of $04,16,27$, then the vertex 5 by those of $04,15,26$ and of $06,27,58$, and the vertex 3 by those of $03,14,26$ and of $04,26,37$.
+
+Of the remaining conditions we use three. The determinant of three vertices is not $0$, so any factor that divides such a determinant is not $0$. After removing these factors, the conditions are
+\begin{align*}
+16,47,58\text{ concurrent}&:\quad xz-y^2z+y=0,\\
+04,27,38\text{ concurrent}&:\quad x^2-2xy^2+y^3=0,\\
+05,26,47\text{ concurrent}&:\quad x^2-3xy^2+3xy-2x+y^3=0.
+\end{align*}
+In the second and third equations, $z=y/(y^2-x)$ from the first equation has been substituted. Here $y^2\ne x$: otherwise the first equation gives $y=0$, and the vertices $0,2,8$ are collinear. Subtracting the third equation from the second gives
+\[
+xy^2-3xy+2x=x(y-1)(y-2)=0 .
+\]
+If $x=0$, the vertices $1,2,8$ are collinear; if $y=1$, the vertices $0,4,8$ are collinear. Hence $y=2$, and the second equation becomes $x^2-8x+8=0$, that is, $x=4\pm2\sqrt2$. For $x=4-2\sqrt2$ the 9 points are not the vertices of a convex nonagon. For $x=4+2\sqrt2$ they are, and all conditions \eqref{eq:S} hold. Therefore the convex nonagon with 94 intersection points is unique up to projective maps and relabelling of the vertices.
+\end{proof}
+
+This nonagon is projectively equivalent to Letsko's nonagon, whose vertices are those of a regular octagon together with one more point of its circumscribed circle, because Letsko's nonagon also has 94 intersection points.
+
+\subsection{Adding a vertex to the nonagon with 94 points}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nested}(2)]
+Projective maps preserve the number of intersection points, so we may assume that the nonagon is Letsko's nonagon $N$. For every side of $N$, the extensions of the two neighbouring sides meet outside that side. The added vertex $X$ lies inside a triangle bounded by a side and the extensions of its two neighbours.
+
+Adding $X$ increases the defect by \eqref{eq:gain}. There are 366 lines that join a vertex of $N$ to an intersection point of its diagonals and contain no diagonal or side of $N$. One such line contributes at most 8 to \eqref{eq:gain}. Hence the defect can increase by 9 or more only if $X$ lies on at least 2 of these lines. We examined all intersections of the 366 lines. Among those at which $X$ may be placed, the largest increase of the defect is 23, and it is attained at exactly one point. The computation was done exactly with numbers of the form $a+b\sqrt2$ with rational $a,b$. Hence the decagon has defect at most $32+23=55$ and at least $210-55=155$ intersection points. The decagon for which equality holds is unique up to projective maps and relabelling of the vertices.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{extension.pdf}
+\caption{Left: the convex nonagon with 94 intersection points. Right: the convex decagon with 155 intersection points obtained by adding one vertex (red). The red lines are the diagonals from the added vertex. One of the quadruple points on the left becomes a quintuple point.}
+\label{fig:extension}
+\end{figure}
+
+The decagon for which equality holds has 18 triple points, 2 quadruple points and 1 quintuple point (Figure~\ref{fig:extension}).
+
+\subsection{The sequence of minimal polygons breaks off}
+
+We ask, for successive $n$, whether one can remove a vertex from a convex $n$-gon with the fewest intersection points and obtain a convex $(n-1)$-gon with the fewest intersection points. The regular octagon has 49 points, and removing a vertex gives a heptagon with 29 points, the minimum for heptagons. From an example with 29 points for $n=7$ one obtains the minimum 13 for hexagons, and from the nonagon with 94 points the minimum 49 for octagons. Thus in
+\[
+13\ \longrightarrow\ 29\ \longrightarrow\ 49\ \longrightarrow\ 94
+\]
+each step adds one vertex to a polygon that attains the minimum and produces a polygon that attains the next minimum.
+
+At the next step the sequence breaks off. The smallest value obtained by adding a vertex to the nonagon with 94 points is $155$. A decagon with the minimum number $153$ of points, on the other hand, never becomes the nonagon with 94 points when a vertex is removed. For the two examples with $153$ points in Table~\ref{tab:sub}, the nonagons have at least 96 and 97 points, respectively. A minimal decagon thus contains no minimal nonagon; instead, each of these two examples contains several nonagons with large defect.
+
+\subsection{Quintuple points}\label{sec:fivefold}
+
+The diagonals through a quintuple point are the 5 diagonals that join opposite vertices. By compatibility, any other multiple point lies on at most one of these 5 diagonals. Nevertheless, a decagon with a quintuple point can reach the minimum of $153$ intersection points. We first construct this decagon.
+
+\begin{proposition}[computer-assisted]\label{prop:family}
+For a real number $e$ with $1<e<\sqrt2$ put
+\[
+d=\frac{e}{2-e},\qquad c=\frac{e(e-1)}{(2-e)(1+e)} .
+\]
+The following 10 points, joined in counterclockwise order, form a convex decagon:
+\[
+(\pm e,0),\qquad(\pm1,\pm1),\qquad(\pm c,\pm d),
+\]
+where all combinations of signs are taken. The decagon is symmetric about both coordinate axes and has a quintuple point at the origin. Consider the triples of pairwise crossing diagonals that do not consist only of diagonals joining opposite vertices.
+\begin{enumerate}
+\item There are 16 such triples that are concurrent for every $e$.
+\item There are 8 further triples that are concurrent if and only if $e^3=e+1$.
+\item For $e=\rho$ the multiple points are the quintuple point at the origin and 24 triple points, and there are $153$ intersection points.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $1<e<\sqrt2$ we have $d>1$. Moreover $0<c<1$, because $e^2-e-1<0$. It remains to check that the vertex $(1,1)$ lies outside the line joining $(e,0)$ and $(c,d)$. This condition is $1-c>(e-1)(d-1)$, which simplifies to $e^2<2$. Hence the decagon is convex.
+
+Three diagonals are concurrent if and only if a certain polynomial in $e$ vanishes. We computed this polynomial for each of the 210 triples of pairwise crossing diagonals. For 26 triples it is identically $0$; 10 of these consist of 3 of the 5 diagonals through the origin. For 8 triples it is divisible by $e^3-e-1$, and the only other factors are $e$, $e\pm1$ and $e-2$, none of which vanishes for $1<e<\sqrt2$. For the remaining 176 triples it does not vanish at $e=\rho$. Since $\rho=1.3247\ldots<\sqrt2$, we may take $e=\rho$, and the number of intersection points is $210-9-2\cdot24=153$.
+\end{proof}
+
+The formulas for $d$ and $c$ and the equation $e^3=e+1$ can be derived by hand as follows. Since the decagon is symmetric about the coordinate axes, the 24 concurrences fall into groups of 4 that are exchanged by the symmetries. One group consists of two diagonals that are symmetric about the $x$-axis together with the diagonal contained in the $x$-axis; these concurrences hold for all $c,d,e$. The other 20 are expressed by the following 5 conditions, for each of which we give one representative. We write $A$, $B$, $E$ for the vertices $(1,1)$, $(c,d)$, $(e,0)$. The indices $x$, $y$ and $o$ denote the points symmetric to a given one about the $x$-axis, the $y$-axis and the origin; for example, $B_x=(c,-d)$, $B_y=(-c,d)$ and $B_o=(-c,-d)$.
+\begin{align*}
+A_oE,\ B_oA,\ A_xA_y&:\quad c+ce-d+e=0,\\
+A_oA_x,\ B_oB,\ B_xA_y&:\quad 3cd+c-d^2+d=0,\\
+A_xB,\ EB_y,\ AA_y&:\quad 3cd+c-d^2e+d^2-d+e=0,\\
+A_oE,\ B_xA,\ A_xB_y&:\quad c^2+cde+cd+ce+c-de+d-e=0,\\
+A_oB,\ B_oB_y,\ EA_y&:\quad c^2+cde+cd+3ce+3c-de-d+e=0.
+\end{align*}
+Subtracting the second equation from the third gives $(d-1)\bigl(2d-e(1+d)\bigr)=0$, and since $d>1$ we get $d=e/(2-e)$. The first equation gives $c=(d-e)/(1+e)$, which is the formula of the proposition. With these values the second equation holds as well. The fifth equation minus the fourth is twice the first, so the fourth and the fifth are now the same condition. Using the first equation to replace $c(1+e)$ by $d-e$, we can write the fourth as
+\[
+c^2+d^2-2de+2d-2e=0 .
+\]
+Substituting $c$ and $d$ and clearing denominators gives $4e(e^3-e-1)=0$, hence $e^3=e+1$. There are only 3 unknowns $c,d,e$, and yet all 5 conditions hold at the same time.
+
+For the decagon with $154$ points, too, there is a family with one parameter $q$ that has 14 concurrent triples, and 20 further triples become concurrent exactly for $q=\rho$ (Proposition~\ref{prop:model}). The two decagons are similar in that many concurrences appear at once at the same number $\rho$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:five}]
+When the case distinction of \S\ref{sec:placements} is carried out for defect $56$, there are 36 placements with a quintuple point. For each of them we produced rules by the procedure of \S\ref{sec:loop} and added them to the rules of Table~\ref{tab:rules}. There are 14550 new rules from inequalities and 20 from equations. With these rules, the independent program of \S\ref{sec:check} finds, up to rotation and reflection, exactly one family with defect at least $56$. It consists of 1 quintuple point and 24 triple points, without quadruple points, and it agrees, up to renumbering, with the family of multiple points of the decagon of Proposition~\ref{prop:family}(3).
+
+It remains to show that only one decagon, up to projective maps, satisfies the conditions of this family. We move 4 vertices to a standard position by a projective map, take the coordinates of the other vertices as unknowns, and write the concurrences as polynomial equations. As in the proofs of rules, we distinguish cases by factorizations and substitutions. All cases except one lead to a contradiction. In the remaining case the homogeneous coordinates of all vertices are polynomials in one unknown $t$, and $t$ satisfies
+\[
+5t^3-11t^2+6t-1=0 .
+\]
+The discriminant of this cubic is negative, so it has only one real root. Hence at most one decagon satisfies the conditions, and it is the decagon of Proposition~\ref{prop:family}(3).
+\end{proof}
+
+No projective map takes this decagon to the other example with 153 points, because their numbers of multiple points are different.
+
+\subsection{Decagons inscribed in a circle}
+
+The vertices of the decagon with $154$ points do not lie on a conic, such as a circle or an ellipse. Indeed, 9 of the 10 points of Proposition~\ref{prop:model} lie on the parabola $y=x^2$ (including its point at infinity), and the remaining point is the intersection of two tangents of this parabola and hence does not lie on it. Since 5 points of a conic determine it, no conic contains all 10 points.
+
+We also carried out a separate enumeration of the values that occur for convex decagons inscribed in a circle. The result is that all 55 values of $S(10)$ other than $154$ occur. Thus $154$ is the only value that occurs for convex decagons but not for those inscribed in a circle. This enumeration was done with a single program and has not been checked independently. The theorems of this paper do not depend on it. For octagons and nonagons, too, there are values that do not occur for polygons inscribed in a circle.
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}
+Up to projective maps and relabelling of the vertices, are the two decagons in Figure~\ref{fig:decagons} the only convex decagons with $153$ intersection points? Is the one in Figure~\ref{fig:decagons} the only one with $154$ points? By Theorem~\ref{thm:five}, only decagons without quintuple points remain to be examined.
+\end{problem}
+
+\begin{problem}
+In the families of Propositions~\ref{prop:model} and~\ref{prop:family}, many concurrences appear at a special value of the parameter. Why is this value $\rho$ in both cases?
+\end{problem}
+
+\begin{problem}
+Determine $S(11)$. In particular, can one remove a vertex from a convex 11-gon with the fewest intersection points and obtain a convex decagon with $153$ points?
+\end{problem}
+
+\begin{problem}
+Is it true for every $n\ge10$ that all integers between the minimum of $S(n)$ and $\binom n4$, except $\binom n4-1$ and $\binom n4-3$, belong to $S(n)$?
+\end{problem}
+
+\begin{problem}
+Most exclusions for decagons involve all 10 vertices. Is there, for every $n$, an exclusion that involves all $n$ vertices and becomes false when any one of its conditions is dropped?
+\end{problem}

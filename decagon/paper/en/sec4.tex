@@ -1,0 +1,105 @@
+\section{Decagons for the values that occur}\label{sec:exist}
+
+\subsection{From 153 to 210}
+
+\begin{proposition}[computer-assisted]\label{prop:exist}
+All integers from $153$ to $206$, and $208$ and $210$, belong to $S(10)$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~\ref{thm:nine} and Proposition~\ref{prop:add} there are convex decagons with defects $0$, $2$, $4,5,\dots,30$. This gives the values from $180$ to $206$, and $208$ and $210$. For the values from $153$ to $179$, coordinates are given in the data described in Appendix~\ref{app:data}. For $153$ there are two examples with different numbers of multiple points. The coordinates can be written with rational numbers and one of $\sqrt2$, $\sqrt3$, $\sqrt5$, except for the example with $154$ points and the second example with $153$ points, which is studied in \S\ref{sec:fivefold}. Convexity and the number of intersection points were checked by exact computation.
+\end{proof}
+
+Theorem~\ref{thm:main} follows from Theorem~\ref{thm:upper}, Proposition~\ref{prop:exist}, and the fact that $207$ and $209$ do not occur.
+
+Most of these examples were found as follows. When a vertex $X$ is added to a convex nonagon, the defect increases by
+\begin{equation}\label{eq:gain}
+\sum_{v}\sum_{Q}k(Q),
+\end{equation}
+where $v$ runs over the vertices of the nonagon, $Q$ runs over the intersection points of diagonals of the nonagon that lie on the line $Xv$, and $k(Q)$ is the number of diagonals of the nonagon through $Q$. Indeed, when one more diagonal passes through $Q$, the loss at $Q$ changes from $\binom k2-1$ to $\binom{k+1}2-1$, that is, it increases by $k$. If we choose a point in which many lines joining a vertex to an intersection point meet, the defect increases considerably. We searched for decagons with large defect by repeatedly deleting one vertex of a decagon and adding a point chosen in this way.
+
+Table~\ref{tab:sub} shows, for the examples with $153$ to $156$ points, the numbers of multiple points and the numbers of intersection points of the 10 nonagons obtained by removing one vertex.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{crrrl}
+\toprule
+points & triple & quadruple & quintuple & intersection points of the nonagons\\
+\midrule
+153 & 21 & 3 & 0 & 96, 98, 98, 99, 99, 100, 100, 108, 108, 108\\
+153 & 24 & 0 & 1 & 97, 97, 99, 99, 99, 99, 107, 107, 107, 107\\
+154 & 18 & 4 & 0 & 97, 97, 97, 97, 100, 104, 104, 105, 105, 106\\
+155 & 18 & 2 & 1 & 94, 94, 94, 94, 105, 105, 107, 107, 107, 107\\
+156 & 17 & 4 & 0 & 94, 94, 100, 100, 102, 102, 104, 104, 110, 110\\
+\bottomrule
+\end{tabular}
+\caption{Decagons with few intersection points in the data.}
+\label{tab:sub}
+\end{table}
+
+\subsection{A decagon with 154 intersection points}\label{sec:154}
+
+The search described above did not find $154$. When the families with defect exactly $56$ were examined by the procedure of \S\ref{sec:loop}, 3 candidates appeared for which linear programming gave no contradiction. Two of them were refuted by case trees of equations. For the third, we solved the conditions on the multiple points numerically, computed the coordinates to 250 digits, and recovered from them the following exact coordinates.
+
+Let $\rho$ be the only real solution of $\rho^3=\rho+1$. Then $\rho=1.3247\ldots$; this number is known as the plastic number.
+
+\begin{theorem}[computer-assisted]\label{thm:154}
+The 10 points of Table~\ref{tab:154}, joined in the order of their numbers, form a convex decagon. It has 18 triple points and 4 quadruple points, and therefore $210-2\cdot18-5\cdot4=154$ intersection points.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{ccc@{\qquad\qquad}ccc}
+\toprule
+vertex & $x$ & $y$ & vertex & $x$ & $y$\\
+\midrule
+0 & $0$ & $0$ & 5 & $1$ & $1$\\
+1 & $\frac12$ & $\frac{1-\rho^2}2$ & 6 & $\frac12$ & $\frac{1+\rho}2$\\
+2 & $1$ & $0$ & 7 & $0$ & $1$\\
+3 & $\frac{9+5\rho-\rho^2}{11}$ & $\frac{5+4\rho-3\rho^2}{11}$ & 8 & $\frac{5-\rho-3\rho^2}7$ & $\frac{4+2\rho-\rho^2}7$\\
+4 & $\frac{2+\rho+3\rho^2}7$ & $\frac{4+2\rho-\rho^2}7$ & 9 & $\frac{2-5\rho+\rho^2}{11}$ & $\frac{5+4\rho-3\rho^2}{11}$\\
+\bottomrule
+\end{tabular}
+\caption{The vertices of a convex decagon with 154 intersection points. It is symmetric about the line $x=\frac12$.}
+\label{tab:154}
+\end{table}
+
+\begin{proof}
+Every number that is a polynomial in $\rho$ with rational coefficients can be written uniquely as $a+b\rho+c\rho^2$ with rational $a,b,c$. Convexity and the coincidence of intersection points can be decided exactly by computing with numbers of this form.
+\end{proof}
+
+\subsection{A construction from a geometric progression}\label{sec:rho}
+
+Other coordinates for this decagon explain why $\rho$ appears. We write $(t)$ for the point of the parabola $y=x^2$ with $x$-coordinate $t$, and $(\infty)$ for the point at infinity of the parabola, that is, the direction of the vertical lines.
+
+\begin{proposition}[computer-assisted]\label{prop:model}
+For a real number $q>1$ consider the following 10 points:
+\begin{itemize}
+\item the 7 points $(1),(q),(q^2),\dots,(q^6)$ of the parabola, whose $x$-coordinates form a geometric progression with ratio $q$;
+\item the vertex $(0)$ of the parabola and the point at infinity $(\infty)$;
+\item the point in which the tangents at $(0)$ and at $(\infty)$ meet, that is, the point at infinity in the horizontal direction.
+\end{itemize}
+For $q=\rho$, a projective map takes these 10 points to the 10 points of Table~\ref{tab:154}. The point $(\infty)$, the intersection of the tangents, and $(0)$ correspond to the vertices $0,1,2$, in this order, and $(q^k)$ corresponds to the vertex $k+3$.
+
+Consider the triples of pairwise crossing diagonals of these 10 points. There are 14 triples that are concurrent for every $q$. There are 20 further triples that are concurrent if and only if $q=\rho$. No other triple is concurrent for $q=\rho$.
+\end{proposition}
+
+\begin{proof}
+Three diagonals are concurrent if and only if a certain polynomial in $q$ vanishes. We computed this polynomial for each of the 210 triples. For 14 triples it is identically $0$. For 20 triples it is divisible by $q^3-q-1$, and the only other factors are $q$, $q\pm1$, $q^2+1$ and $q^2\pm q+1$, none of which vanishes for $q>1$. For the remaining 176 triples it does not vanish at $q=\rho$. The existence of the projective map was checked by moving the vertices $0,3,5,8$ to the standard projective frame and comparing the coordinates of the other points.
+\end{proof}
+
+A triple point contains 1 triple of diagonals and a quadruple point contains 4. Thus 18 triple points and 4 quadruple points contain $18+4\cdot4=34=14+20$ triples.
+
+We show for one triple how the equation $q^3=q+1$ arises. The line joining the point $(\infty)$ to $(q)$ is the vertical line $x=q$. Suppose that this line and the chords $(0)(q^2)$ and $(1)(q^4)$ pass through one point (Figure~\ref{fig:progression}). The chord $(u)(v)$ of the parabola has the equation $y=(u+v)x-uv$, so it meets the line $x=q$ at height $q^2-(q-u)(q-v)$. Hence the two chords meet on this line if and only if
+\[
+(q-0)(q-q^2)=(q-1)(q-q^4).
+\]
+Dividing both sides by $-q(q-1)$ gives $q=q^3-1$, that is, $q^3=q+1$. The conditions for the other triples can also be written with a vertical line $x=q^k$. They become similar short equations between powers of $q$, and all of them follow from $q^3=q+1$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{progression.pdf}
+\caption{A geometric progression on a parabola. The vertical line $x=q$, the chord $(0)(q^2)$ and the chord $(1)(q^4)$ pass through one point (red) if and only if $q^3=q+1$.}
+\label{fig:progression}
+\end{figure}

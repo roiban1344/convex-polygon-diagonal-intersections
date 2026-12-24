@@ -1,6 +1,8 @@
 # 凸 10 角形の対角線の交点は何個になりうるか
 
-[日本語 PDF](paper/ja/main.pdf)
+[English](README.md)
+
+**論文** · [日本語 PDF](paper/ja/main.pdf) · [English PDF](paper/en/main.pdf)
 
 <p align="center"><img src="figures/decagons.png" width="640" alt="交点が 153 個の 2 つの凸 10 角形と、154 個、155 個の凸 10 角形"></p>
 
@@ -52,7 +54,8 @@ D2〜D6 と、多項式の方程式で証明される規則を確かめる。D1 
 
 | 場所 | 内容 |
 |---|---|
-| `paper/ja/main.tex`, `paper/ja/sec1.tex`, `paper/ja/sec2.tex`, `paper/ja/sec3.tex`, `paper/ja/sec4.tex`, `paper/ja/sec5.tex`, `paper/ja/appendix.tex` | 論文の原稿 |
+| `paper/ja/main.tex`, `paper/ja/sec1.tex`, `paper/ja/sec2.tex`, `paper/ja/sec3.tex`, `paper/ja/sec4.tex`, `paper/ja/sec5.tex`, `paper/ja/appendix.tex` | 論文（日本語）の原稿 |
+| `paper/en/main.tex`, `paper/en/sec1.tex`, `paper/en/sec2.tex`, `paper/en/sec3.tex`, `paper/en/sec4.tex`, `paper/en/sec5.tex`, `paper/en/appendix.tex` | 論文（英語）の原稿 |
 | `verify/run_all.py`, `verify/witnesses.py`, `verify/pairwise_bound.py`, `verify/geometric154.py`, `verify/nonagon94.py`, `verify/five.py`, `verify/rules.py`, `verify/search.rs` | 検算プログラム |
 | `data/witnesses.json` | 交点が 153〜180 個の凸 10 角形の座標 |
 | `data/rules-lp-first.jsonl.xz`, `data/rules-nonagon.jsonl.xz`, `data/rules-lp-search.jsonl.xz`, `data/rules-equations.jsonl` | D1 の証明に使う規則 |

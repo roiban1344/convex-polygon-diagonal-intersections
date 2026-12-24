@@ -1,0 +1,46 @@
+\section{A compatible collection of multiple points}\label{app:cheap}
+
+The following 31 poles, used in the proof of Proposition~\ref{prop:cheap}, are pairwise compatible and have total defect 84. No convex decagon realizes this collection (Theorem~\ref{thm:upper}).
+
+\begin{center}
+\small
+\begin{tabular}{lp{0.78\textwidth}}
+\toprule
+triple (25) & 012347, 012358, 012369, 012468, 012479, 012589, 013689, 014789, 023457, 023468, 024568, 024678, 024689, 025789, 034567, 035678, 036789, 123458, 123469, 134568, 145678, 146789, 234569, 245679, 256789\\
+quadruple (5) & 01234579, 01235789, 01356789, 12345679, 13456789\\
+quintuple (1) & 0123456789\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Data and verification}\label{app:data}\label{app:coords}
+
+The directory \texttt{decagon} of the repository contains the following data and programs.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.58\textwidth}@{}}
+\toprule
+file & content\\
+\midrule
+\texttt{data/witnesses.json} & coordinates of convex decagons with 153 to 180 intersection points\\
+\texttt{data/rules-*.jsonl.xz}, \texttt{data/rules-equations.jsonl} & the rules of Table~\ref{tab:rules}, except the table of the previous paper\\
+\texttt{data/rules-nonagon94.jsonl} & the 139 rules used in the proof of Theorem~\ref{thm:nested}, with certificates\\
+\texttt{data/rules-five.jsonl.xz}, \texttt{data/rules-five-equations.jsonl} & the rules added in the proof of Theorem~\ref{thm:five}\\
+\texttt{data/five-solution.json} & case tree of equations for the last remaining family in the proof of Theorem~\ref{thm:five}\\
+\midrule
+\texttt{verify/witnesses.py} & Proposition~\ref{prop:exist}, Theorem~\ref{thm:154}, Table~\ref{tab:sub}\\
+\texttt{verify/pairwise\_bound.py} & Proposition~\ref{prop:cheap}\\
+\texttt{verify/geometric154.py} & Proposition~\ref{prop:model}\\
+\texttt{verify/nonagon94.py} & Theorem~\ref{thm:nested}\\
+\texttt{verify/five.py} & Proposition~\ref{prop:family}, uniqueness in Theorem~\ref{thm:five}\\
+\texttt{verify/rules.py} & checks the certificates of the rules\\
+\texttt{verify/search.rs} & the searches of \S\ref{sec:check} and Theorem~\ref{thm:five}\\
+\texttt{scripts/certify.py} & produces the certificates of the rules from inequalities\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The command \texttt{python3 decagon/verify/run\_all.py} performs all checks except two: that of the rules from inequalities in the table of rules, and the exhaustive searches of \S\ref{sec:check} and Theorem~\ref{thm:five}. It needs only the standard library of Python.
+
+The certificates of the rules from inequalities take about 400~MB and are not kept in the repository. The program \texttt{scripts/certify.py} produces them again from the table of rules. It uses linear programming to find a certificate, but checking a certificate takes only integer arithmetic. The steps are described in \texttt{decagon/README.md}.

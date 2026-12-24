@@ -2,7 +2,7 @@
 
     python3 decagon/verify/run_all.py
 
-The two long computations (certificates of the rules proved by inequalities, exhaustive search) are described in README.ja.md.
+The two long computations (certificates of the rules proved by inequalities, exhaustive search) are described in README.md.
 """
 import hashlib
 import time

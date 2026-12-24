@@ -1,0 +1,70 @@
+\section{Introduction}
+
+\subsection{The problem and the main results}
+
+Draw all diagonals of a convex $n$-gon. The number of interior intersection points depends on the shape of the polygon. Let $S(n)$ be the set of all numbers of intersection points that occur when the convex $n$-gon varies over all shapes. A point in which three or more diagonals meet is counted once. For $n\le9$ the set $S(n)$ was determined in the previous paper~\cite{I}. Here we determine it for $n=10$.
+
+\begin{theorem}[computer-assisted]\label{thm:main}
+\[
+S(10)=\{153,154,\dots,206\}\cup\{208,210\}.
+\]
+Thus there are 56 values. In particular, a convex decagon has at least $153$ intersection points.
+\end{theorem}
+
+The regular decagon has $161$ intersection points~\cite{PR}. The smallest value known before was $157$. It is realized by the decagon obtained from a regular 12-gon by removing two vertices that have exactly one vertex between them (G.~Zhou, see~\cite{A230281}). By Theorem~\ref{thm:main} the minimum is smaller by 4. Figure~\ref{fig:decagons} shows decagons with $153$, $154$ and $155$ points. There are at least two decagons with $153$ points that have different numbers of multiple points.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{decagons.pdf}
+\caption{Two convex decagons with 153 intersection points, one with 154 and one with 155. Blue circles, orange squares and purple pentagons mark points in which 3, 4 and 5 diagonals meet. Points on only two diagonals are not marked. The formula below each number subtracts from the upper bound 210 what is lost at the multiple points.}
+\label{fig:decagons}
+\end{figure}
+
+Decagons show phenomena that do not occur for nine or fewer vertices. We describe three of them.
+
+First, the relation between polygons with the fewest intersection points changes.
+
+\begin{theorem}[computer-assisted]\label{thm:nested}
+\begin{enumerate}
+\item The convex nonagon with 94 intersection points is unique up to projective maps and relabelling of the vertices.
+\item If removing one vertex from a convex decagon gives a convex nonagon with 94 intersection points, then the decagon has at least $155$ intersection points. A decagon of this kind with exactly $155$ points exists and is unique up to projective maps and relabelling of the vertices.
+\end{enumerate}
+\end{theorem}
+
+The number 94 is the minimum for convex nonagons. For $n=7,8,9$, among the convex $n$-gons with the fewest intersection points there is one that becomes a convex $(n-1)$-gon with the fewest intersection points when a suitable vertex is removed. By Theorems~\ref{thm:main} and~\ref{thm:nested} there is no such decagon for $n=10$.
+
+Second, there is no longer a missing value just above the minimum. The values that are smaller by $1$ or $3$ than the upper bound $\binom n4$ do not occur for any $n$~\cite{I}. For $n=7,8,9$ there are other missing values between the minimum and the upper bound: $30$ for $n=7$, $50$ and $51$ for $n=8$, and $95$ for $n=9$. For $n=10$ there is no such value (Figure~\ref{fig:gaps}). This is due to the existence of a decagon with $154$ points.
+
+Third, points in which 5 diagonals meet appear. This is possible only for $n\ge10$, because the 5 diagonals have 10 different endpoints.
+
+\begin{theorem}[computer-assisted]\label{thm:five}
+A convex decagon in which 5 diagonals meet in one point and which has at most $154$ intersection points is unique up to projective maps and relabelling of the vertices. It has one point on 5 diagonals, 24 points on exactly 3 diagonals and no point on exactly 4 diagonals, and therefore $210-9-2\cdot24=153$ intersection points.
+\end{theorem}
+
+The number $153$ also occurs without a point on 5 diagonals: the other example has 21 points on 3 diagonals and 3 points on 4 diagonals. By Theorem~\ref{thm:five}, no convex decagon with $154$ points has a point on 5 diagonals.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{gaps.pdf}
+\caption{The numbers (defects) by which the number of intersection points can fall below the upper bound $\binom n4$. The left end is $0$, and each step to the right adds 1. Blue: values that occur. Grey: $1$ and $3$, which do not occur for any $n$. Red: other missing values. The blue number is the largest defect. Light grey: values that are not excluded by pairwise compatibility of multiple points alone but do not occur; the number at the right end is the upper bound given by that condition. The red values for $n=7,8,9$ have no counterpart for $n=10$.}
+\label{fig:gaps}
+\end{figure}
+
+\subsection{What changes after nonagons}
+
+For polygons with up to nine vertices, we listed all candidates for the arrangement of the multiple points and prepared a table of rules showing that each of them is not realized. The table had 758 rows and fitted into the appendix of the paper. This method cannot simply be continued for decagons, for three reasons.
+\begin{itemize}
+\item The number of candidates for a single multiple point grows from 93 for nonagons to 256 for decagons. Writing down all arrangements in advance is not feasible.
+\item Rules about the nonagons obtained by removing one vertex are not sufficient. Most of the rules used in the proof involve all 10 vertices.
+\item About 346 thousand rules are used, too many to print.
+\end{itemize}
+Instead of preparing the rules in advance, we therefore produce only those rules that the search asks for, at the moment they are needed. Section~\ref{sec:algorithm} describes this method.
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} collects the notation and lower bounds that do not need a large computation. Section~\ref{sec:algorithm} contains the proof that $152$ or fewer points do not occur and the method of computation. Section~\ref{sec:exist} gives decagons for the remaining values and studies the structure of the decagon with $154$ points. Section~\ref{sec:nested} proves Theorems~\ref{thm:nested} and~\ref{thm:five} and discusses the phenomena that first occur for decagons. Section~\ref{sec:open} lists open problems.
+
+Computer-assisted statements are marked as such. All computations used in the proofs are exact computations with integers, rational numbers, algebraic numbers or polynomials. The programs and data are in the directory \texttt{decagon} of the repository
+\begin{center}
+\url{https://github.com/roiban1344/convex-polygon-diagonal-intersections}.
+\end{center}

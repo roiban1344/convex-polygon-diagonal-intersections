@@ -41,6 +41,6 @@
 \end{tabular}
 \end{center}
 
-\texttt{python3 decagon/verify/run\_all.py} を実行すると、規則の表のうち不等式によるものの検算と、\S\ref{sec:check} の探索（定理~\ref{thm:five} の探索を含む）を除く、すべての検証が行われる。必要なのは Python の標準ライブラリだけである。
+\texttt{python3 decagon/verify/run\_all.py} を実行すると、規則の表にある、不等式による規則の検算と、\S\ref{sec:check} の探索（定理~\ref{thm:five} の探索を含む）を除く、すべての検証が行われる。必要なのは Python の標準ライブラリだけである。
 
 不等式による規則の証明データは、展開すると約 400~MB になるので、リポジトリには置かない。\texttt{scripts/certify.py} が、規則の表から証明データを作り直す。証明データを見つけるには線形計画法を使うが、得られたデータの検証は整数の計算だけで行う。手順は \texttt{decagon/README.ja.md} に記す。
