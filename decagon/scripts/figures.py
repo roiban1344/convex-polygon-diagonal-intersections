@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws the figures of the paper on decagons.  Needs numpy, scipy and matplotlib.
 
-    python3 decagon/scripts/figures.py     writes decagon/figures/{decagons,gaps,extension,progression}.{pdf,png}
+    python3 decagon/scripts/figures.py     writes decagon/figures/{decagons,gaps,extension,progression,common}.{pdf,png}
 """
 import json
 import sys
@@ -146,9 +146,50 @@ def progression():
     save(fig, "progression")
 
 
+def common(W):
+    """The nonagon shared by the decagon with 154 points and the decagon with 153 points and a point on 5 diagonals."""
+    def projective(X, Y):
+        """The projective map that takes the points X to the points Y."""
+        rows = []
+        for (x, y), (u, v) in zip(X, Y):
+            rows += [[x, y, 1, 0, 0, 0, -u * x, -u * y, -u], [0, 0, 0, x, y, 1, -v * x, -v * y, -v]]
+        h = np.linalg.svd(np.array(rows))[2][-1].reshape(3, 3)
+
+        def image(Z):
+            Z = np.c_[Z, np.ones(len(Z))] @ h.T
+            return Z[:, :2] / Z[:, 2:]
+        assert np.abs(image(X) - Y).max() < 1e-7
+        return image
+
+    A = np.roll(W["153-five"], -3, 0)  # infinity, P, 0, 1, r, r^2, W, r^3, r^4, r^5
+    B = W["154"]  # infinity, P, 0, 1, r, ..., r^6
+    N = near_regular(np.delete(A, 6, 0))
+    A = projective(np.delete(A, 6, 0), N)(A)
+    B = projective(B[:9], N)(B)
+    fig, ax = plt.subplots(1, 2, figsize=(8.8, 4.6))
+    label = [r"$\infty$", "$P$", "$0$", "$1$", r"$\rho$", r"$\rho^2$", r"$\rho^3$", r"$\rho^4$", r"$\rho^5$"]
+    for a, X, new, text, t in ((ax[0], A, 6, "$W$", "153"), (ax[1], B, 9, r"$\rho^6$", "154")):
+        draw(a, X)
+        names = label[:new] + [text] + label[new:]
+        for j in range(10):
+            if (j - new) % 10 not in (0, 1, 9):
+                a.plot(*X[[new, j]].T, color=RED, lw=1, zorder=2)
+        a.scatter(*X[new], color=RED, s=45, zorder=5)
+        for p, s in zip(X, names):
+            a.annotate(s, p + (.15 if s == "$W$" else .11) * (p - N.mean(0)) / np.linalg.norm(p - N.mean(0)), ha="center", va="center",
+                       fontsize=11, color=RED if s == text else INK)
+        a.set_title(t, fontsize=17, color=INK, y=-.13)
+    lim = np.r_[A, B]
+    for a in ax:
+        a.set_xlim(lim[:, 0].min() - .2, lim[:, 0].max() + .2)
+        a.set_ylim(lim[:, 1].min() - .2, lim[:, 1].max() + .2)
+    save(fig, "common")
+
+
 if __name__ == "__main__":
     W = load()
     decagons(W)
     gaps()
     extension(W)
     progression()
+    common(W)

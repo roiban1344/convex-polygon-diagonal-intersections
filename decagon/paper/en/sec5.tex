@@ -103,7 +103,7 @@ c^2+d^2-2de+2d-2e=0 .
 \]
 Substituting $c$ and $d$ and clearing denominators gives $4e(e^3-e-1)=0$, hence $e^3=e+1$. There are only 3 unknowns $c,d,e$, and yet all 5 conditions hold at the same time.
 
-For the decagon with $154$ points, too, there is a family with one parameter $q$ that has 14 concurrent triples, and 20 further triples become concurrent exactly for $q=\rho$ (Proposition~\ref{prop:model}). The two decagons are similar in that many concurrences appear at once at the same number $\rho$.
+For the decagon with $154$ points, too, there is a family with one parameter $q$ that has 14 concurrent triples, and 20 further triples become concurrent exactly for $q=\rho$ (Proposition~\ref{prop:model}). The reason why the same number $\rho$ appears is given in \S\ref{sec:common}.
 
 \begin{proof}[Proof of Theorem~\ref{thm:five}]
 When the case distinction of \S\ref{sec:placements} is carried out for defect $56$, there are 36 placements with a quintuple point. For each of them we produced rules by the procedure of \S\ref{sec:loop} and added them to the rules of Table~\ref{tab:rules}. There are 14550 new rules from inequalities and 20 from equations. With these rules, the independent program of \S\ref{sec:check} finds, up to rotation and reflection, exactly one family with defect at least $56$. It consists of 1 quintuple point and 24 triple points, without quadruple points, and it agrees, up to renumbering, with the family of multiple points of the decagon of Proposition~\ref{prop:family}(3).
@@ -116,6 +116,41 @@ The discriminant of this cubic is negative, so it has only one real root. Hence 
 \end{proof}
 
 No projective map takes this decagon to the other example with 153 points, because their numbers of multiple points are different.
+
+\subsection{The nonagon shared by the two decagons}\label{sec:common}
+
+The following proposition explains why $\rho$ appears both in the decagon with $154$ points and in the decagon with $153$ points and a quintuple point. As in \S\ref{sec:rho}, we describe a point of the parabola $y=x^2$ by its $x$-coordinate and write $(\infty)$ for its point at infinity. Let $P$ be the point in which the tangents at $(0)$ and at $(\infty)$ meet.
+
+\begin{proposition}[computer-assisted]\label{prop:common}
+Let $N$ be the nonagon obtained by joining the 9 points $(\infty),P,(0),(1),(\rho),\dots,(\rho^5)$ in this order. A projective map takes $N$ to a convex nonagon, which has $97$ intersection points.
+\begin{enumerate}
+\item The decagon obtained from $N$ by adding the vertex $(\rho^6)$ is projectively equivalent to the decagon with $154$ points of Table~\ref{tab:154}.
+\item Let $W$ be the point in which the tangents at $(\rho^2)$ and at $(\rho^3)$ meet. The decagon obtained from $N$ by adding the vertex $W$ is projectively equivalent to the decagon with $153$ points of Proposition~\ref{prop:family}(3).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (1) was shown in Proposition~\ref{prop:model}. For (2), let the points $(\infty)$, $P$, $(0)$, $(1)$, $(\rho)$, $(\rho^2)$, $W$, $(\rho^3)$, $(\rho^4)$, $(\rho^5)$ correspond, in this order, to the vertices $(1,-1)$, $(e,0)$, $(1,1)$, $(c,d)$, $(-c,d)$, $(-1,1)$, $(-e,0)$, $(-1,-1)$, $(-c,-d)$, $(c,-d)$ of the decagon of Proposition~\ref{prop:family}. When 4 corresponding vertices of the two decagons are moved to the standard projective frame, the coordinates of the other vertices agree as well. This was checked by exact computation with numbers of the form $a+b\rho+c'\rho^2$ with rational $a,b,c'$. The intersection points of $N$ were counted by the same kind of computation.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{common.pdf}
+\caption{Two decagons obtained from the same nonagon $N$ by adding one vertex (red). Left: adding $W$ gives the decagon with 153 intersection points and a quintuple point. Right: adding $\rho^6$ gives the decagon with 154 intersection points. The red lines are the diagonals from the added vertex. Vertices on the parabola are labelled by their $x$-coordinates.}
+\label{fig:common}
+\end{figure}
+
+Thus the two decagons share 9 vertices and differ only in the remaining one (Figure~\ref{fig:common}). The number $\rho$ appears in both because it appears in the coordinates of the common nonagon $N$.
+
+A symmetry of the parabola explains why adding $W$ produces a quintuple point. A projective map that takes the parabola to itself acts on the $x$-coordinates of its points by a fractional linear map. Consider
+\[
+\sigma(x)=\frac{\rho^2(x-\rho^3)}{x-\rho^2} .
+\]
+Applying $\sigma$ twice gives the identity. From $\rho^3=\rho+1$ we obtain $\rho-1=\rho^{-4}$, $\rho^2-1=\rho^{-1}$ and $\rho^3-1=\rho$, and with these equations one finds that $\sigma$ exchanges
+\[
+\infty\leftrightarrow\rho^2,\qquad 0\leftrightarrow\rho^3,\qquad 1\leftrightarrow\rho^4,\qquad \rho\leftrightarrow\rho^5 .
+\]
+For example, $\sigma(1)=\rho^2(\rho^3-1)/(\rho^2-1)=\rho^2\cdot\rho\cdot\rho=\rho^4$. When a projective map exchanges the points of a conic in pairs, the lines joining the two points of each pair all pass through one fixed point (Fr\'egier's theorem). Hence the 4 diagonals joining exchanged vertices pass through one point $Z$. Moreover, $\sigma$ takes $(\infty)$ and $(0)$ to $(\rho^2)$ and $(\rho^3)$, so it exchanges the intersections $P$ and $W$ of the tangents. For such a projective map, the line joining two exchanged points that do not lie on the parabola also passes through $Z$. Therefore the diagonal $PW$ passes through $Z$ as well, and $Z$ is a quintuple point.
 
 \subsection{Decagons inscribed in a circle}
 
@@ -130,7 +165,7 @@ Up to projective maps and relabelling of the vertices, are the two decagons in F
 \end{problem}
 
 \begin{problem}
-In the families of Propositions~\ref{prop:model} and~\ref{prop:family}, many concurrences appear at a special value of the parameter. Why is this value $\rho$ in both cases?
+Is there an explanation, without a search, of the fact that one of the decagons with the fewest intersection points is obtained from the nonagon $N$ of Proposition~\ref{prop:common}?
 \end{problem}
 
 \begin{problem}

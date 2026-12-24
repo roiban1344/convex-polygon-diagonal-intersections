@@ -21,4 +21,4 @@
 
 | ID | Claim | Status | Evidence |
 |---|---|---|---|
-| D1–D7 | S(10) = {153–206, 208, 210}, and the further results on decagons and on the nonagon with 94 points. | Theorem (computer-assisted) | listed one by one in [decagon/README.md](decagon/README.md) |
+| D1–D8 | S(10) = {153–206, 208, 210}, and the further results on decagons and on the nonagon with 94 points. | Theorem (computer-assisted) | listed one by one in [decagon/README.md](decagon/README.md) |
