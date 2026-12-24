@@ -2,7 +2,10 @@
 
 [日本語](README.ja.md)
 
-**Paper** · [English PDF](paper/en/main.pdf) · [日本語 PDF](paper/ja/main.pdf)
+**Papers**
+
+- Polygons with up to nine vertices: [English PDF](paper/en/main.pdf) · [日本語 PDF](paper/ja/main.pdf)
+- Decagons: [English PDF](decagon/paper/en/main.pdf) · [日本語 PDF](decagon/paper/ja/main.pdf) · [programs and data](decagon/README.md)
 
 <p align="center">
 <img src="figures/gallery.png" width="860" alt="Octagons and a nonagon with 49, 55 and 94 intersections. Cyan circles mark triple points and amber squares mark quadruple points.">
@@ -35,6 +38,7 @@ Let $S(n)$ be the set of all numbers of intersection points of convex $n$-gons.
 | 7 | 29 | 29, 31, 33, 35 | 4 |
 | **8** | 49 | 49, 52–66, 68, 70 | **18** |
 | **9** | 84 | 94, 96–122, 124, 126 | **30** |
+| **10** | 126 | 153–206, 208, 210 | **56** |
 
 1. **For every $n$**, one less and three less than the upper bound $\binom n4$ do not occur. If $n\ge9$, these are the only two gaps from $\binom n4$ down to $\binom n4-30$. The value $\binom n4-32$ also occurs.
 2. **Octagons** have exactly 18 possible values. The list in [OEIS A230503](https://oeis.org/A230503) lacks 55.
@@ -78,6 +82,14 @@ Introducing exterior auxiliary points reveals the dependencies among the eight i
 
 Polygons with the same number of intersection points need not have the same kinds of multiple points. Both nonagons above have 96. The coordinates of the left one are written with a root of a quintic equation and cannot be expressed by radicals. The right one is mirror-symmetric and inscribed in a circle, and its coordinates need only rational numbers and $\sqrt5$. Section 6.5 of the paper lists its 15 triple points in a form that can be checked by hand.
 
+### Decagons
+
+<p align="center">
+<img src="decagon/figures/decagons.png" width="560" alt="Two convex decagons with 153 intersection points, one with 154 and one with 155. A purple pentagon marks a point on five diagonals.">
+</p>
+
+Decagons have exactly 56 possible values, and the smallest is 153. Two different decagons with 153 points are known; in one of them, five diagonals meet at the centre. Some things change at ten vertices. The nonagon with the fewest points is unique, and adding a vertex to it never gives a decagon with the fewest points. There is also no longer a missing value just above the minimum. The [paper on decagons](decagon/paper/en/main.pdf) describes these results and the search that produces its own rules.
+
 ## Combining polygons
 
 <p align="center">
@@ -119,6 +131,7 @@ For regenerating the appendix tables, figures, and papers, see [reproduction ins
 | `data/rules.jsonl` | the table of rules with certificates |
 | `figures/` | figures (PNG and PDF) |
 | `scripts/` | figures and typesetting |
+| `decagon/` | paper, programs and data for decagons ([README](decagon/README.md)) |
 | `tools/public_lint.py` | checks of the repository itself |
 | `docs/HISTORY.ja.md` | how the work developed (Japanese) |
 

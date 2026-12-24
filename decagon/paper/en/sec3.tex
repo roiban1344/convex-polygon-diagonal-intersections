@@ -1,0 +1,157 @@
+\section{Why 152 or fewer points do not occur}\label{sec:algorithm}
+
+In this section we prove the following theorem.
+
+\begin{theorem}[computer-assisted]\label{thm:upper}
+A convex decagon has defect at most $57$. Equivalently, it has at least $153$ intersection points.
+\end{theorem}
+
+\subsection{The structure of the proof}\label{sec:scheme}
+
+For a family of poles $A_1,\dots,A_m$, a statement of the form ``there is no convex decagon in which, for every $i$, the diagonals of $A_i$ meet in one point'' is called an \emph{exclusion}. The previous paper also used \emph{implications}, which say that if certain concurrences all hold, then another concurrence holds as well. Exclusions and implications together are called \emph{rules}.
+
+A rule remains true when the vertices are renumbered by a rotation or a reflection. Moreover, a rule about octagons or nonagons remains true when it is applied to any 8 or 9 vertices of a decagon. To prove Theorem~\ref{thm:upper} it is therefore enough to show two things.
+\begin{enumerate}[label=(\Roman*)]
+\item Every row of the table of rules is true.
+\item There is no family of pairwise compatible poles that violates no rule and has total defect at least $58$.
+\end{enumerate}
+Part (I) consists of geometric statements; each row comes with a \emph{certificate}. Part (II) is a finite combinatorial problem and is settled by a search.
+
+\subsection{Cases by quadruple and quintuple points}\label{sec:placements}
+
+We first distinguish cases by the position of the quadruple and quintuple points. We place them so that they are pairwise compatible and count placements that differ by a rotation or a reflection as one.
+
+For a given placement, let $m$ be the number of triple points that are needed to reach defect $58$. The number of quadruple points of the nonagon $P\setminus v$ depends only on the placement. Theorem~\ref{thm:nine} then gives an upper bound for the number of triple points of this nonagon. The triple points that arise when an endpoint of a quadruple point is removed also count towards this bound; let $r_v$ be what remains after they are subtracted. Each triple point of the decagon remains a triple point in exactly 4 of the nonagons $P\setminus v$, so
+\begin{equation}\label{eq:room}
+4m\le\sum_v r_v
+\end{equation}
+is necessary. After the placements with some negative $r_v$ and those that violate \eqref{eq:room} are discarded, 1275 placements remain. One of them has neither quadruple nor quintuple points; it needs at least 29 triple points.
+
+\subsection{Exclusions from inequalities}\label{sec:lp}
+
+Most rules come from inequalities that hold in every convex polygon. Let $[ijk]$ be twice the signed area of the triangle with vertices $i,j,k$. In a convex polygon, $[ijk]>0$ for $i<j<k$.
+
+The diagonals $ab,cd,ef$ pass through one point if and only if $[abe][cdf]=[abf][cde]$. Moreover, for any 5 points
+\begin{equation}\label{eq:GP}
+[abc][ade]-[abd][ace]+[abe][acd]=0 .
+\end{equation}
+Wherever $a$ lies, rewriting \eqref{eq:GP} with positive brackets says that one of the products is equal to the sum of the other two. This product is therefore larger than each of the other two. If the equations given by the multiple points and the inequalities given by \eqref{eq:GP} can be multiplied together to yield $1>1$, then these multiple points cannot occur together.
+
+\begin{example}\label{ex:rule}
+In a convex decagon the quadruple points $01234568$ and $01235678$, the concurrence of $04,27,39$, and the concurrence of $14,26,39$ cannot all occur. These four conditions involve all 10 vertices.
+
+The diagonals through the quadruple point $01234568$ are $04,15,26,38$, and those through $01235678$ are $05,16,27,38$. Since each of the triples $(04,27,39)$, $(15,26,38)$, $(05,27,38)$, $(14,26,39)$ is concurrent, we obtain, in this order,
+\begin{align*}
+[247][039]&=[027][349], & [256][138]&=[126][358],\\
+[257][038]&=[027][358], & [246][139]&=[126][349].
+\end{align*}
+The product of the right-hand sides of the first row is equal to the product of the right-hand sides of the second row. Hence
+\[
+[247][256]\cdot[039][138]=[246][257]\cdot[038][139].
+\]
+On the other hand, \eqref{eq:GP} gives
+\[
+\begin{aligned}
+[246][257]&=[245][267]+[247][256]>[247][256],\\
+[038][139]&=[013][389]+[039][138]>[039][138].
+\end{aligned}
+\]
+Multiplying these two shows that the right-hand side of the equation above is larger than the left-hand side, a contradiction.
+\end{example}
+
+In general the certificate is a list of the equations and inequalities that are used, together with integers that say to which power each of them is raised. One only has to check that after multiplying everything together the exponent of every $[ijk]$ is $0$, which takes only additions of integers. After taking logarithms, finding such exponents becomes a linear programming problem. In the theory of oriented matroids this method is known as the method of biquadratic final polynomials~\cite{BRG}.
+
+\subsection{Making rules during the search}\label{sec:loop}
+
+Since the candidates cannot all be written down in advance, the search and the production of rules were run together, as follows. For one placement, start a search that adds triple points one at a time.
+
+\begin{enumerate}[label=\textbf{Step \arabic*.},leftmargin=4em]
+\item \textbf{Add.} Choose a triple point that is compatible with the previous choices and violates no rule, and add it. When all but one of the conditions of a rule have been chosen, the remaining one is removed from the candidates. If the required number of triple points can no longer be reached, go back to the previous choice.
+\item \textbf{Find a candidate.} When the required number of triple points is reached, the family $T$ of the multiple points chosen so far is a candidate.
+\item \textbf{Ask for a reason.} Use linear programming to decide whether $1>1$ can be derived from $T$.
+\item \textbf{Reduce.} If it can, remove from $T$ the multiple points that were not used. Then try to remove the remaining ones one at a time, and remove those without which a contradiction can still be derived. The result is a family $T'\subseteq T$ from which linear programming yields a contradiction, but no longer does when any one member is removed.
+\item \textbf{Return.} Add $T'$ and all its rotations and reflections to the exclusions. Do not restart the search, but continue it from the current position.
+\end{enumerate}
+
+The reduction in Step 4 is essential. Forbidding $T$ itself removes a single candidate. Forbidding $T'$ removes all candidates that contain $T'$ at once. The same idea is used by solvers for the satisfiability problem (SAT), which record the cause of each contradiction they meet as a new condition. Here the cause is found by a linear program about inequalities in convex polygons.
+
+Candidates for which linear programming gives no contradiction were recorded separately, and the search was continued with only these candidates provisionally removed. For the recorded candidates we write the concurrences as polynomial equations and derive contradictions, such as three collinear vertices, by a case distinction based on factorizations and substitutions (the case trees of equations of the previous paper~\cite{I}). If this method gives no contradiction either, we look for coordinates that realize the candidate. The decagon with $154$ points was found among the candidates that remained when this procedure was carried out for defect $56$ (\S\ref{sec:154}).
+
+\subsection{Making the computation faster}\label{sec:speed}
+
+In the first version of the program, about 95\% of the time was spent on linear programming. The following improvements reduced the time for producing one rule from about 1 second to about 0.1 seconds.
+
+\paragraph{Choose a proof that uses few multiple points.}
+A candidate can usually be refuted in many ways. If a proof that uses few multiple points is chosen from the start, less work remains for the one-by-one removal in Step 4. We therefore give each multiple point a weight and solve the linear program that minimizes the weighted total use of the multiple points. Increasing the weights of the points that were used only a little and solving again, a few times, makes the number of multiple points used go down.
+
+\paragraph{Start from the previous solution.}
+The linear programs for different candidates differ only in which equations may be used. We therefore set up a single problem that contains the equations of all triple points, and fix the variables of the equations that may not be used at $0$. The simplex method can then start from the basis of the previous problem, which is much faster than setting up a new problem.
+
+\paragraph{Remove the triple points that were added last first.}
+The family $T'$ found in Step 4 depends on the order in which removals are tried. If the triple points added deep in the search are tried first, those that remain in $T'$ tend to have been chosen early. Such rules cut off branches near the root of the search. This order reduced the number of rules needed by about 40\%.
+
+\paragraph{Prepare more rules about nonagons.}
+A computation of upper bounds for the number of triple points of a nonagon gave 15807 new rules about nonagons. When they are applied to the 10 nonagons obtained by removing one vertex, the estimated number of cases in the search drops to between one third and one seventeenth for the 5 placements that were measured.
+
+By contrast, lowering the upper bound for the number of triple points itself hardly made the search smaller. By Theorem~\ref{thm:nine}, a nonagon without quadruple points has at most 16 triple points. Even if this bound is assumed to be 13, the estimated number of cases hardly changes. What helped was not the information how many points can be placed, but the information which combinations cannot occur.
+
+\paragraph{Keep only the rules that can still act.}
+Counting all rotations, reflections and choices of vertices, there are about 10 million rules. Deep in the search, a rule that contains an already discarded triple point has no effect from there on. Each time the number of available triple points had dropped by a certain factor, a new table with only the active rules was made. Together with a change in the way the rules are stored, this reduced the memory to about one sixth and the running time by about 30\%.
+
+\paragraph{Split long computations.}
+A placement that was not finished within a fixed time was split into smaller computations according to the triple point added first. If these were not finished either, they were split in the same way. The rules are shared by all computations, so that a rule found in one of them also shortens the search for other placements.
+
+\subsection{Results of the computation}
+
+For all 1275 placements, no family with defect at least $58$ remained. Table~\ref{tab:time} shows the computing time on 4 cores, and Table~\ref{tab:rules} the rules that were used. For 14 candidates linear programming gave no contradiction; all of them were refuted by case trees of equations. The 12 rules in the last row before the total of Table~\ref{tab:rules} come from these candidates. The table of rules is not necessarily the smallest possible.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+placements & number & time\\
+\midrule
+with quadruple or quintuple points, finished in the first trial run & 685 & 7 minutes\\
+with quadruple or quintuple points, the others & 589 & 7.5 hours\\
+without quadruple and quintuple points (at least 29 triple points) & 1 & 3 hours\\
+\midrule
+total & 1275 & about 10.5 hours\\
+\bottomrule
+\end{tabular}
+\caption{Time for the search that produces the rules.}
+\label{tab:time}
+\end{table}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+computation in which the rules were found & inequalities & equations & total\\
+\midrule
+table of the previous paper (octagons 95, nonagons 663) & 606 & 152 & 758\\
+upper bounds for triple points of nonagons & 15758 & 49 & 15807\\
+first trial run for decagons & 4688 & 0 & 4688\\
+search for decagons & 325037 & 0 & 325037\\
+candidates not refuted by linear programming & 0 & 12 & 12\\
+\midrule
+total & 346089 & 213 & 346302\\
+\bottomrule
+\end{tabular}
+\caption{The rules used in the proof of Theorem~\ref{thm:upper}. Rules that differ by a rotation or a reflection are counted once. For the previous paper, the column ``equations'' includes 22 rows that combine equations with a sum of positive terms.}
+\label{tab:rules}
+\end{table}
+
+Of the $329737$ rules obtained in the computations for decagons, $327172$ involve all 10 vertices. Many arrangements in a decagon therefore cannot be excluded by rules about nonagons alone. Example~\ref{ex:rule} is one of the shortest of these rules.
+
+\subsection{Verification}\label{sec:check}
+
+The correctness of the proof does not depend on whether the program that produced the rules worked correctly. Only (I) and (II) of \S\ref{sec:scheme} are needed.
+
+For (I), every rule has a certificate. The certificates were checked by a program that uses exact arithmetic only: integers for the rules from inequalities, and polynomials with integer coefficients for the rules from equations.
+
+For (II), a search program was written in another language (Rust) without using code of the program that produced the rules (C++), and all 1275 cases were computed again from the beginning. This program reads only the table of rules. The application of the rules under rotations, reflections and choices of vertices, the enumeration of the placements of quadruple and quintuple points, and the search were all implemented independently. It uses no linear programming and adds no rules during the search. It examined $1156550415$ cases in 50 minutes on 4 cores and found no family with defect at least $58$.
+
+An error in a rule or a gap in the search could exclude a decagon that exists. We therefore took the families of multiple points of 60 existing convex decagons with between $153$ and $180$ intersection points. The Rust program found all 60 of them as candidates that violate no rule.
+
+This completes the proof of Theorem~\ref{thm:upper}.\qed

@@ -5,4 +5,4 @@ authors:
   - name: roiban1344
 title: "How many points can the diagonals of a convex polygon meet in?"
 license: [CC-BY-4.0, MIT]
-abstract: "The possible numbers of intersection points of the diagonals of a convex n-gon: general results, and complete answers for octagons and nonagons."
+abstract: "The possible numbers of intersection points of the diagonals of a convex n-gon: general results, and complete answers for octagons, nonagons and decagons."

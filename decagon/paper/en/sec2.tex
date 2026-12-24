@@ -1,0 +1,71 @@
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Multiple points and defect}
+
+The notation follows the previous paper~\cite{I}. We collect what is needed here.
+
+Let $0,1,\dots,9$ be the vertices of a convex decagon in counterclockwise order; no three of them are collinear. The diagonal joining the vertices $a$ and $b$ is written $ab$. An interior point on exactly $k$ diagonals is called a \emph{$k$-fold point}, and a \emph{multiple point} if $k\ge3$. For $k=3,4,5$ we also say \emph{triple}, \emph{quadruple} and \emph{quintuple point}. The $k$ diagonals through a $k$-fold point have $2k$ different endpoints. The set of these $2k$ vertices is called the \emph{pole} of the multiple point. If $u_1,\dots,u_{2k}$ are the endpoints in cyclic order, the $k$ diagonals are $u_iu_{i+k}$ $(1\le i\le k)$. Hence a multiple point is determined by its pole. We write the pole $\{0,1,2,3,4,5\}$ as $012345$; it stands for the common point of the diagonals $03$, $14$, $25$.
+
+For a decagon, $k\le5$. Let $s_1,s_2,s_3$ be the numbers of triple, quadruple and quintuple points. Each choice of 4 vertices determines one pair of crossing diagonals, and at a $k$-fold point $\binom k2$ of these crossings coincide. Hence the number $I$ of intersection points is
+\begin{equation}\label{eq:I}
+I=210-D,\qquad D=2s_1+5s_2+9s_3 .
+\end{equation}
+We call $D$ the \emph{defect}. Since $D$ is never $1$ or $3$, the values $209$ and $207$ do not occur.
+
+We use the following results of the previous paper.
+
+\begin{theorem}[{\cite{I}}, computer-assisted]\label{thm:nine}
+The defects that occur for convex nonagons are $0$, $2$, $4,5,\dots,30$ and $32$. A convex nonagon has at most 3 quadruple points, and if it has $0,1,2,3$ quadruple points, it has at most $16,12,11,7$ triple points, respectively.
+\end{theorem}
+
+\begin{proposition}[{\cite{I}}]\label{prop:add}
+If there is a convex $n$-gon with defect $D$, then there is a convex $(n+1)$-gon with defect $D$.
+\end{proposition}
+
+\subsection{A lower bound from nonagons}
+
+For a convex decagon $P$ and a vertex $v$, let $P\setminus v$ be the convex nonagon obtained by removing $v$.
+
+\begin{proposition}\label{prop:average}
+\begin{equation}\label{eq:average}
+\sum_{v}D(P\setminus v)=8s_1+26s_2+50s_3=4D(P)+6s_2+14s_3 .
+\end{equation}
+Consequently a convex decagon has defect at most $80$ and at least $130$ intersection points.
+\end{proposition}
+
+\begin{proof}
+There are 10 ways to remove a vertex. A triple point remains a triple point exactly when one of the 4 vertices outside its pole is removed, so it contributes $4\cdot2=8$ in total. A quadruple point remains quadruple when one of the 2 vertices outside its pole is removed; when one of the 8 vertices of its pole is removed, it loses one diagonal and becomes a triple point. It contributes $2\cdot5+8\cdot2=26$. A quintuple point becomes a quadruple point whichever vertex is removed, and contributes $10\cdot5=50$. By Theorem~\ref{thm:nine} the left-hand side is at most $320$, so $4D(P)\le320$.
+\end{proof}
+
+\subsection{The lower bound from pairwise compatibility}
+
+Two different points lie on at most one common line, so two multiple points share at most one diagonal. Two poles with this property are called \emph{compatible}. In the previous paper the lower bound for the number of intersection points that follows from this condition alone was denoted by $L(n)$, and $L(6)=13$, $L(7)=29$, $L(8)=49$, $L(9)=84$ were shown. For $6\le n\le8$, $L(n)$ is equal to the minimum number of intersection points.
+
+\begin{proposition}[computer-assisted]\label{prop:cheap}
+$L(10)=126$.
+\end{proposition}
+
+\begin{proof}
+We rephrase compatibility. A set of 4 vertices $\{a,b,c,d\}$ $(a<b<c<d)$ stands for the pair of crossing diagonals $ac$, $bd$. To a $k$-fold point belong the $\binom k2$ sets of 4 vertices that correspond to the pairs of diagonals through it. Two multiple points are compatible if and only if no set of 4 vertices belongs to both.
+
+Give each set of 4 vertices a weight that depends only on its 4 gaps along the boundary, that is, on the differences between the numbers of cyclically consecutive vertices; the gaps have sum 10. Sequences of gaps are taken up to rotation and reversal. The weights are as follows, and sequences not in the table have weight $0$.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lccccccccc}
+\toprule
+gaps & $1,2,1,6$ & $1,2,2,5$ & $1,2,3,4$ & $1,3,1,5$ & $1,3,2,4$ & $1,3,3,3$ & $1,4,1,4$ & $2,2,2,4$ & $2,3,2,3$\\
+\midrule
+weight & $3/2$ & $4/5$ & $1/4$ & $3/2$ & $19/20$ & $2/5$ & $8/5$ & $1/10$ & $1/5$\\
+number of sets & 10 & 20 & 20 & 10 & 20 & 10 & 5 & 10 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each of the 256 candidates for a multiple point, the weights of the sets of 4 vertices that belong to it have a sum at least equal to the defect of the point (2 for a triple point, 5 for a quadruple point, 9 for a quintuple point). This is a finite check. In a collection of pairwise compatible multiple points no set of 4 vertices is used twice, so the total defect is at most the sum of all weights,
+\[
+10\cdot\tfrac32+20\cdot\tfrac45+20\cdot\tfrac14+10\cdot\tfrac32+20\cdot\tfrac{19}{20}+10\cdot\tfrac25+5\cdot\tfrac85+10\cdot\tfrac1{10}+5\cdot\tfrac15=84 .
+\]
+On the other hand, there is a collection of 25 triple points, 5 quadruple points and 1 quintuple point that are pairwise compatible and have total defect exactly $84$ (Appendix~\ref{app:cheap}). Hence $L(10)=210-84=126$.
+\end{proof}
+
+The bound $126$ is weaker than the bound $130$ obtained from nonagons. The difference between the actual minimum and the bound from pairwise compatibility is $0$ for $6\le n\le8$, $94-84=10$ for $n=9$, and $153-126=27$ for $n=10$.
