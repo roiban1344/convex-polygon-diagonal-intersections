@@ -21,6 +21,7 @@ from search import Rules
 from regular_subsets import regular_spectra
 from composition import composed_example
 from finite_field import check_factorizations
+from parabola import check_parabola
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 SPECTRUM = {3: {0}, 4: {1}, 5: {5}, 6: {13, 15}, 7: {29, 31, 33, 35},
@@ -227,6 +228,7 @@ if __name__ == "__main__":
     check("C10", nine_18 == nine_25 == expected_nine, "n = 9: exact regular-subset spectra up to m = 18 and 25")
     W = json.loads((DATA / "witnesses.json").read_text())
     check("C9", check_factorizations(W), "irreducible modular factors and cycle types for 96 and 97")
+    check("C12", check_parabola(), "n = 9: 96 points and exactly 15 triple points for nine points of a parabola over Q(sqrt 5)")
     vertices = composed_example(W)
     multiple, count = multiple_points(vertices)
     check("C11", is_convex(vertices) and count == comb(14, 4) - 23

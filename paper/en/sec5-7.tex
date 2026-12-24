@@ -214,12 +214,80 @@ Irreducibility of each factor $g$ can be checked by setting $d=\deg g$ and verif
 Let $d$ be the degree. In both cases $G$ contains a $(d-1)$-cycle. Since $G$ is transitive, it is doubly transitive. The cube of an element of type $(3,2,\dots)$ is a transposition. A doubly transitive group containing a transposition is the full symmetric group $S_d$. Since $S_5$ and $S_6$ are not solvable, $\alpha$ cannot be expressed by radicals.
 \end{proof}
 
-Theorem~\ref{thm:galois} is a statement about the examples we found. Another nonagon with the same number of intersection points may have simpler coordinates. Indeed, for 99 intersection points there is an example whose coordinates are written with a root of a quintic equation, and another with integer coordinates of absolute value at most 6. Both have 11 triple points and one quadruple point.
+Theorem~\ref{thm:galois} is a statement about these two examples. Another nonagon with the same number of intersection points but a different arrangement of multiple points may have simpler coordinates. For 99 intersection points there is an example whose coordinates are written with a root of a quintic equation, and another with integer coordinates of absolute value at most 6; both have 11 triple points and one quadruple point. For 96 intersection points, too, there is an example with much simpler coordinates, which we describe next.
+
+\subsection{A nonagon inscribed in a circle with 96 intersection points}\label{sec:parabola}
+
+Points on the parabola $y=x^2$, taken in order of increasing $x$-coordinate, are the vertices of a convex polygon in counterclockwise order. For such points, the condition that three diagonals pass through one point involves only products of differences of $x$-coordinates.
+
+\begin{lemma}\label{lem:parabola}
+Take six points on the parabola $y=x^2$ with $x$-coordinates $x_1<x_2<\dots<x_6$. In the convex hexagon with these vertices, the three diagonals joining opposite vertices pass through one point if and only if
+\begin{equation}\label{eq:parabola}
+(x_2-x_1)(x_4-x_3)(x_6-x_5)=(x_3-x_2)(x_5-x_4)(x_6-x_1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Label the points $1,\dots,6$ in order. For points on the parabola, $[ijk]=(x_j-x_i)(x_k-x_i)(x_k-x_j)$. By Lemma~\ref{lem:concurrent}, the diagonals $14$, $25$, $36$ pass through one point if and only if $[143][256]=[146][253]$. The difference of the two sides factors as
+\begin{multline*}
+[143][256]-[146][253]=-(x_4-x_1)(x_5-x_2)(x_6-x_3)\\
+\times\bigl\{(x_2-x_1)(x_4-x_3)(x_6-x_5)-(x_3-x_2)(x_5-x_4)(x_6-x_1)\bigr\}.
+\end{multline*}
+The first three factors are nonzero, which proves the claim.
+\end{proof}
+
+\begin{proposition}[computer-assisted]\label{prop:parabola}
+Let vertices $0,1,\dots,8$ be the nine points on the parabola $y=x^2$ whose $x$-coordinates are, in increasing order,
+\[
+-5-3\sqrt5,\ \ -5+\sqrt5,\ \ 1-\sqrt5,\ \ 15-7\sqrt5,\ \ 0,\ \ -15+7\sqrt5,\ \ -1+\sqrt5,\ \ 5-\sqrt5,\ \ 5+3\sqrt5 .
+\]
+This nonagon has 96 intersection points. It has 15 multiple points, all of them triple points.
+\end{proposition}
+
+\begin{proof}
+Table~\ref{tab:parabola} lists 15 triple points. For each of them, both sides of \eqref{eq:parabola} are equal to the value in the table. The nine points are symmetric about the line $x=0$, so two triple points exchanged by the reflection taking vertex $i$ to $8-i$ are listed in the same row. That there are no other multiple points was checked by computing the intersections of all 126 crossing pairs of diagonals exactly, as numbers $a+b\sqrt5$ with $a,b$ rational, and grouping equal ones. The defect is $2\cdot15=30$, so there are $126-30=96$ intersection points.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{cc}
+\toprule
+triple points (the three omitted vertices) & value of both sides of \eqref{eq:parabola}\\
+\midrule
+$568,\ 023$ & $400\sqrt5-880$\\
+$356,\ 235$ & $80\sqrt5-80$\\
+$257,\ 136$ & $240-80\sqrt5$\\
+$248,\ 046$ & $2880-1280\sqrt5$\\
+$246$ & $1120\sqrt5-2400$\\
+$158,\ 037$ & $112\sqrt5-240$\\
+$138,\ 057$ & $112\sqrt5-240$\\
+$068,\ 028$ & $2720\sqrt5-6080$\\
+\bottomrule
+\end{tabular}
+\caption{The triple points of the nonagon in Proposition~\ref{prop:parabola}. Each is denoted by the three vertices that are not in its pole. For example, $568$ is the triple point with pole $\{0,1,2,3,4,7\}$, the intersection of the diagonals $03$, $14$ and $27$.}
+\label{tab:parabola}
+\end{table}
+
+The projective transformation
+\[
+(x,y)\longmapsto\left(\frac{4-y}{4+y},\ \frac{4x}{4+y}\right)
+\]
+maps the parabola $y=x^2$ into the unit circle. The line $y=-4$, which is sent to infinity, does not meet the nonagon, so convexity and the number of intersection points are preserved. Hence there is a convex nonagon with 96 intersection points that is inscribed in a circle and whose coordinates are written with rational numbers and $\sqrt5$. Figure~\ref{fig:ninetysix} shows it next to the example of Theorem~\ref{thm:galois}. Both have 96 intersection points, but they differ in the kinds of multiple points and in the numbers needed for their coordinates.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../../figures/ninetysix.pdf}
+\caption{Two convex nonagons with 96 intersection points. Left: the example of Appendix~\ref{app:coords}, with 10 triple points (circles) and 2 quadruple points (squares), so the defect is $2\cdot10+5\cdot2=30$. Its coordinates are written with a root of a quintic equation and cannot be expressed by radicals. Right: the example of Proposition~\ref{prop:parabola}, inscribed in the unit circle. It has 15 triple points, so the defect is $2\cdot15=30$. Its coordinates are written with rational numbers and $\sqrt5$.}
+\label{fig:ninetysix}
+\end{figure}
 
 \section{Open questions}\label{sec:open}
 
+\paragraph{Decagons}
+The case $n=10$ has also been settled, by a computer-assisted proof that develops the method of this paper further. The numbers of intersection points of convex decagons are exactly the integers from $153$ to $206$ together with $208$ and $210$, 56 values in all. The proof will be given in a sequel. The minimum $153$ is smaller than the $161$ of the regular decagon, and also smaller than the $157$ of the decagon obtained from the regular 12-gon by removing two vertices with one vertex between them (G.~Zhou, \cite{A230281}).
+
 \begin{problem}
-Determine $S(10)$. By Proposition~\ref{prop:add} and $S(9)$, every value from $180$ to $210$ except $209$ and $207$ occurs. The decagon obtained from the regular 12-gon by removing two vertices with one vertex between them has 157 intersection points (G.~Zhou, \cite{A230281}), fewer than the 161 of the regular decagon. Is $157$ the minimum?
+Determine $S(n)$ for $n\ge11$. In particular, what is the minimum of $S(11)$?
 \end{problem}
 
 \begin{problem}
@@ -227,11 +295,11 @@ Does the ratio of the minimum of $S(n)$ to $\binom n4$ tend to $1$ as $n\to\inft
 \end{problem}
 
 \begin{problem}
-Apart from $1$ and $3$, the defects that do not occur are clustered near the maximum: $19,20$ for $n=8$, and $31$ and everything from $33$ on for $n=9$. Does this hold for every $n$?
+The defects $1$ and $3$ do not occur for any $n$. The only other defects below the maximum that do not occur are $19$ and $20$ for $n=8$ and $31$ for $n=9$. They lie just below the maximum defect, which is $21$ for $n=8$ and $32$ for $n=9$. By the description of $S(10)$ above, there is no such defect for $n=10$. For $n\ge11$, does every defect below the maximum occur, except $1$ and $3$?
 \end{problem}
 
 \begin{problem}
-Is there an octagon with small integer coordinates realizing 55? Is there a nonagon with integer coordinates realizing any of $\nonInt$?
+Is there an octagon with small integer coordinates realizing 55? Is there a nonagon with integer coordinates realizing any of $\nonInt$? Since denominators can be cleared, the latter is the same as asking for a nonagon with rational coordinates.
 \end{problem}
 
 \begin{problem}

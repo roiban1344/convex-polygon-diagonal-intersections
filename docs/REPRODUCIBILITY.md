@@ -10,7 +10,7 @@ Run commands from the repository root. Proof verification requires Python 3.10 o
 python3 verify/run_all.py
 ```
 
-This checks the data hashes, convexity and intersection counts of the witnesses, all 758 certificates, the combinatorial lower bounds, the nonagon search, the exact regular-subset spectra, and modular factorizations. The claim IDs correspond to [CLAIMS.md](../CLAIMS.md). Exit status 0 means all checks passed. The `--quick` option skips some searches; use the command above for full verification.
+This checks the data hashes, convexity and intersection counts of the witnesses, all 758 certificates, the combinatorial lower bounds, the nonagon search, the exact regular-subset spectra, the modular factorizations, and the nonagon with 96 intersection points inscribed in a circle. The claim IDs correspond to [CLAIMS.md](../CLAIMS.md). Exit status 0 means all checks passed. The `--quick` option skips some searches; use the command above for full verification.
 
 To compute only the regular-subset spectra:
 
